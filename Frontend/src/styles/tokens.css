@@ -88,9 +88,9 @@
   --shadow-layer-2: 0 8px 24px -4px rgba(30, 26, 23, 0.08);
 
   --font-sans:
-    'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
+    'Plus Jakarta Sans', 'Noto Sans', 'Plus Jakarta Sans Fallback', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Playfair Display', 'Noto Sans', 'Playfair Display Fallback', Georgia, serif;
 }
 
 @media (width >= 768px) {

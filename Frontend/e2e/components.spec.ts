@@ -71,6 +71,18 @@ test('renders the price pipe output with the exact space character', async ({ pa
   await expect(page.getByTestId('price')).toHaveText('GH₵ 420.50');
 });
 
+test('loads the Noto Sans fallback for Ɛ and Ɔ only when a page uses them', async ({ page }) => {
+  const fontUrls: string[] = [];
+  page.on('request', (r) => r.resourceType() === 'font' && fontUrls.push(r.url()));
+  await page.reload();
+  await page.evaluate(async () => {
+    document.body.insertAdjacentHTML('beforeend', '<p id="names">Ɛsi Ɔkai ɛɔ</p>');
+    await document.fonts.load('400 16px "Noto Sans"', 'Ɛ');
+    await document.fonts.ready;
+  });
+  expect(fontUrls.some((url) => /noto-sans-latin-ext-400-normal\.woff2$/.test(url))).toBe(true);
+});
+
 test('renders the cedi sign from the web font and requests no other fonts', async ({ page }) => {
   const fontUrls: string[] = [];
   page.on(
@@ -84,7 +96,7 @@ test('renders the cedi sign from the web font and requests no other fonts', asyn
   });
   expect(covered).toBe(true);
   const allowed =
-    /\/fonts\/(plus-jakarta-sans-latin(-ext)?-(400|500|600|700)|playfair-display-latin-(600|700))-normal\.woff2$/;
+    /\/fonts\/(plus-jakarta-sans-latin(-ext)?-(400|500|600|700)|noto-sans-latin-ext-(400|500|600|700)|playfair-display-latin-(600|700))-normal\.woff2$/;
   expect(fontUrls.length).toBeGreaterThan(0);
   fontUrls.forEach((url) => expect(url).toMatch(allowed));
 });

@@ -21,11 +21,11 @@ context:
 
 ## Boundaries & Constraints
 
-**Always:** Light theme only. Tokens come from DESIGN.md hex values. Text and UI-boundary pairs meet 4.5:1 (3:1 large text and boundaries). Fonts are self-hosted, Plus Jakarta Sans 400/500/600/700 and Playfair Display 600/700, `font-display: swap`. Money arrives as integer pesewas and the client never computes money rules. One persistent polite `role="status"` and one `role="alert"` region, written only by the announcement service. Components follow CLAUDE.md (OnPush, signals, separate `.html`, interfaces in model files, spartan.ng first).
+**Always:** Light theme only. Tokens come from DESIGN.md hex values. Text and UI-boundary pairs meet 4.5:1 (3:1 large text and boundaries). Fonts are self-hosted, Plus Jakarta Sans 400/500/600/700 and Playfair Display 600/700, `font-display: swap`, plus a Noto Sans 400/500/600/700 latin-ext fallback limited by `unicode-range` to Ɛ, Ɔ, ɛ and ɔ (human-approved 2026-10-12). Money arrives as integer pesewas and the client never computes money rules. One persistent polite `role="status"` and one `role="alert"` region, written only by the announcement service. Components follow CLAUDE.md (OnPush, signals, separate `.html`, interfaces in model files, spartan.ng first).
 
 **Decisions:** Base components are audited on a dev-only lazy route `/__components`, defined only when `isDevMode()` is true; CI asserts no `__components` chunk exists in the production `dist`. The full story ships as one spec. Standard: axe runs with the `wcag2a`, `wcag2aa`, `wcag21aa` and `wcag22aa` tags; the WCAG 2.2 criteria axe cannot detect (focus not obscured, target size) are covered by the PR checklist. Price format: decimals shown only when not whole, exact space character fixed and asserted in tests. This story ships the admin money input prefix only, no parsing; a later story must parse by string, never float multiplication. Breakpoints use range syntax, `(width < 768px)` and `(width >= 768px)`. Route changes never write to the live regions: focus on the heading is the announcement, and the title strategy only sets `document.title`.
 
-**Never:** Dark theme, extra fonts/weights, extra shadows or gradients, `outline`/`outline-variant` as text colour, `outline: none` without a replacement, `user-scalable=no` or `maximum-scale=1`, a navigation bar or login UI (Stories 1.5+), toast component (Story 2.1), editing generated `api-client`.
+**Never:** Dark theme, fonts or weights beyond those listed, extra shadows or gradients, `outline`/`outline-variant` as text colour, `outline: none` without a replacement, `user-scalable=no` or `maximum-scale=1`, a navigation bar or login UI (Stories 1.5+), toast component (Story 2.1), editing generated `api-client`.
 
 ## I/O & Edge-Case Matrix
 
@@ -67,7 +67,7 @@ context:
 
 **Execution:**
 - [x] `Frontend/src/styles.css` + `src/styles/*.css` -- theme variables, typography, spacing, radius, single shadow, scrim, focus ring, safe-area padding, reduced-motion rules -- DESIGN.md tokens
-- [ ] Font glyph check -- confirm the installed `@fontsource` Latin subsets cover `₵` (U+20B5); if not, add a `unicode-range` or `latin-ext` for it, and `latin-ext` for names with Ɛ/Ɔ -- no fallback-font prices
+- [x] Font glyph check -- confirm the installed `@fontsource` Latin subsets cover `₵` (U+20B5); if not, add a `unicode-range` or `latin-ext` for it, and `latin-ext` for names with Ɛ/Ɔ -- no fallback-font prices
 - [x] `Frontend/package.json` -- self-hosted fonts (`@fontsource`, Latin subset only, body font preloaded, fallback metrics set to limit layout shift), Spartan `hlm` button/input/tooltip/alert sources via the CLI -- no CDN
 - [x] `Frontend/src/app/shared/components/` -- button variants (primary, secondary, WhatsApp, destructive, disabled-with-reason), icon button (required trimmed name, tooltip), text input (required label, unique ids, error + hint `aria-describedby` removed when the error clears), banner alert/notice, error summary (nothing for zero errors, re-focused on each failed submit, links only to existing ids; focused, not live) -- UX-DR10 to 12, 20. Disabled-with-reason uses `aria-disabled="true"` plus `aria-describedby` for the reason and blocks the click in code, never native `disabled`. Long unbroken strings wrap (`overflow-wrap: anywhere`)
 - [x] `Frontend/src/app/shared/pipes/price.pipe.ts` + admin money input prefix -- one shared pesewas formatter used by both, no client business rules

@@ -55,6 +55,10 @@ describe('theme tokens', () => {
     const weight = (face: string) => /font-weight: (\d+)/.exec(face)?.[1];
     const pairs = new Set(webFaces.map((face) => `${family(face)} ${weight(face)}`));
     expect([...pairs].sort()).toEqual([
+      'Noto Sans 400',
+      'Noto Sans 500',
+      'Noto Sans 600',
+      'Noto Sans 700',
       'Playfair Display 600',
       'Playfair Display 700',
       'Plus Jakarta Sans 400',
@@ -66,5 +70,12 @@ describe('theme tokens', () => {
 
   it('covers the cedi sign through the latin-ext face', () => {
     expect(readSource('src/styles/fonts.css')).toMatch(/unicode-range: U\+20B5/);
+  });
+
+  it('limits the Noto Sans fallback to the four Ghanaian letters', () => {
+    const css = readSource('src/styles/fonts.css');
+    const noto = [...css.matchAll(/@font-face\s*{[^}]*Noto Sans[^}]*}/g)].map(([face]) => face);
+    expect(noto).toHaveLength(4);
+    noto.forEach((face) => expect(face).toContain('unicode-range: U+0186, U+0190, U+0254, U+025B'));
   });
 });

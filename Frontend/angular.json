@@ -29,6 +29,11 @@
                 "output": "fonts"
               },
               {
+                "glob": "noto-sans-latin-ext-{400,500,600,700}-normal.woff2",
+                "input": "node_modules/@fontsource/noto-sans/files",
+                "output": "fonts"
+              },
+              {
                 "glob": "playfair-display-latin-{600,700}-normal.woff2",
                 "input": "node_modules/@fontsource/playfair-display/files",
                 "output": "fonts"
