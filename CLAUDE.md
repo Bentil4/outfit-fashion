@@ -200,7 +200,7 @@ The command file lives at `.claude/commands/implement.md`.
 
 ## PR requirements
 
-Every PR to `develop` / `master` must pass:
+Every PR to `develop` / `main` must pass:
 
 1. **PR title & commits** — Conventional Commits: `type(scope)?: description`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`.
 2. **Branch name** — must start with `feat/`, `feature/`, `fix/`, `bugfix/`, `hotfix/`, `refactor/`, `chore/`, `docs/`, or `release/`.

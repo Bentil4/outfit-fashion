@@ -1,7 +1,7 @@
 export const REDACTED = '[REDACTED]';
 
 const SENSITIVE_KEY_PATTERN =
-  /(name|phone|address|landmark|email|password|token|authorization|cookie|secret|sessionid|payer)$|^code$|discountcode|authcode/i;
+  /name|phone|address|landmark|email|password|token|authorization|cookie|secret|sessionid|payer|discountcode|authcode|^code$/i;
 const MAX_DEPTH = 8;
 
 export function redactPii(value: unknown): unknown {
@@ -14,6 +14,13 @@ function redactValue(value: unknown, depth: number): unknown {
   }
   if (Array.isArray(value)) {
     return value.map((item) => redactValue(item, depth + 1));
+  }
+  if (value instanceof Error) {
+    return {
+      type: value.name,
+      message: REDACTED,
+      stack: redactStack(value),
+    };
   }
   if (isPlainObject(value)) {
     return redactObject(value, depth);
@@ -33,4 +40,8 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return (
     typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype
   );
+}
+
+function redactStack(error: Error): string | undefined {
+  return error.message ? error.stack?.replaceAll(error.message, REDACTED) : error.stack;
 }

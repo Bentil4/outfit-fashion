@@ -11,6 +11,7 @@ async function bootstrap(): Promise<void> {
     abortOnError: false,
   });
   configureApp(app);
+  app.enableShutdownHooks();
   await app.listen(app.get(AppConfigService).values.port);
 }
 

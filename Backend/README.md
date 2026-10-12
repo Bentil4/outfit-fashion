@@ -5,9 +5,9 @@ One NestJS application, a modular monolith (AD-1). Layout is described in `/.str
 ## Stack and why
 
 - **NestJS 12.1.x** (Nest CLI 12.0.x). Nest 11 versus 12 was rechecked at the start of Story 1.1:
-  12 is current stable, ESM, and its CLI generates Vitest. We follow its toolchain defaults:
-  **Vitest 4** for unit and integration tests (not Jest), TypeScript 6, `nodenext` modules
-  (relative imports end in `.js`).
+  12 is current stable and ESM. Story 1.1 requires **Jest 30** (with `ts-jest` in ESM mode, run
+  through `--experimental-vm-modules`) for unit and integration tests, so we override the CLI's
+  Vitest default. TypeScript 6, `nodenext` modules (relative imports end in `.js`).
 - **ESLint 10 + typescript-eslint** replaces the Nest 12 default `oxlint`, because the story needs
   ESLint-based boundary and `process.env` rules.
 - **Prisma pinned to exact 7.10.0** (`prisma`, `@prisma/client`, `@prisma/adapter-pg`, no `^`).
@@ -30,20 +30,22 @@ PostgreSQL is published on host port **5433** so it does not clash with a local 
 
 ## Scripts
 
-| Script | What it does |
-| --- | --- |
-| `npm run lint` | ESLint, including module boundaries and the `process.env` rule |
-| `npm run lint:size` | Fails when a file has more than 500 code lines |
-| `npm run build` | `prisma generate` then `nest build` |
-| `npm test` | Unit tests, then integration tests |
-| `npm run test:unit` | Vitest unit tests, no database needed |
+| Script                     | What it does                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`             | ESLint, including module boundaries and the `process.env` rule                                                |
+| `npm run lint:size`        | Fails when a file has more than 500 code lines                                                                |
+| `npm run build`            | `prisma generate` then `nest build`                                                                           |
+| `npm test`                 | Unit tests, then integration tests                                                                            |
+| `npm run test:unit`        | Jest unit tests, no database needed                                                                           |
 | `npm run test:integration` | Creates a throwaway database on the Compose PostgreSQL, applies migrations, runs `test/integration`, drops it |
-| `npm run migrate` | `prisma migrate deploy` (needs `DATABASE_URL`) |
-| `npm run migrate:dev` | `prisma migrate dev` for authoring a new migration |
-| `npm run openapi:generate` | Builds, then writes `openapi/openapi.json` without a database; deterministic, CI diffs it |
+| `npm run migrate`          | `prisma migrate deploy` (needs `DATABASE_URL`)                                                                |
+| `npm run migrate:dev`      | `prisma migrate dev` for authoring a new migration                                                            |
+| `npm run openapi:generate` | Builds, then writes `openapi/openapi.json` without a database; deterministic, CI diffs it                     |
 
 Integration tests use `TEST_DATABASE_ADMIN_URL` (default
-`postgresql://outfits:outfits_local_dev@localhost:5433/postgres`).
+`postgresql://outfits:outfits_local_dev@localhost:5433/postgres`). Those are the Compose
+defaults (user `outfits`, password `outfits_local_dev`); use them for `USER` and `PASSWORD` in
+`.env` unless you changed `POSTGRES_PASSWORD`.
 
 ## Rules
 

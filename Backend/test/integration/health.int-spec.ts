@@ -1,7 +1,7 @@
 import type { INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import request from 'supertest';
-import { inject } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
 import { AppModule } from '../../src/app.module.js';
 import { configureApp } from '../../src/app.setup.js';
 import { buildTestEnvironment } from '../support/test-environment.js';
@@ -11,7 +11,7 @@ describe('GET /api/v1/health (real PostgreSQL)', () => {
   let unreachableApp: INestApplication;
 
   beforeAll(async () => {
-    app = await createApp(inject('databaseUrl'));
+    app = await createApp(process.env.THROWAWAY_DATABASE_URL as string);
     unreachableApp = await createApp('postgresql://nobody:nothing@127.0.0.1:1/none');
   });
 

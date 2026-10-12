@@ -26,9 +26,9 @@ npm start                       # http://localhost:4200
 
 ## Checks (the same ones CI runs)
 
-| Where | Command |
-|---|---|
-| Backend | `npm run lint`, `npm run lint:size`, `npm run build`, `npm test` |
+| Where    | Command                                                                                               |
+| -------- | ----------------------------------------------------------------------------------------------------- |
+| Backend  | `npm run lint`, `npm run lint:size`, `npm run build`, `npm test`                                      |
 | Frontend | `npm run lint`, `npm run lint:size`, `npm test -- --no-watch`, `npm run build`, `npx playwright test` |
 
 ## The API contract
@@ -44,7 +44,7 @@ CI fails when either generated output is out of date.
 
 ## Decisions to know
 
-- **NestJS 12** was chosen at scaffold because it is the current stable line and 11.x is marked legacy. Tests use Vitest, the Nest 12 default.
+- **NestJS 12** was chosen at scaffold because it is the current stable line and 11.x is marked legacy. Backend tests use Jest (Story 1.1 requires it); the Angular app uses Vitest.
 - **Prisma is pinned to exactly 7.10.0.** Do not run `npm install prisma` unpinned: the `latest` tag now points at the 8.x release candidate, whose CLI no longer reads `schema.prisma`.
 - **Raw SQL** is allowed only in the stock module's guarded updates, the health check, and hand-written SQL inside committed migrations. No manual schema edits.
 - **Module boundaries** are enforced by ESLint: modules import each other only through `index.ts`, never another module's `data` layer, and `payments` and `stock` never import `orders`. The storefront and admin never import each other.

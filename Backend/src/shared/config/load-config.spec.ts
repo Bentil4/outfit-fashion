@@ -46,4 +46,9 @@ describe('loadConfig', () => {
     };
     expect(loadConfig(production).nodeEnv).toBe('production');
   });
+
+  it('requires SENTRY_DSN in production', () => {
+    const production = { ...VALID_ENV, NODE_ENV: 'production', NOTIFICATION_ADAPTER: 'whatsapp' };
+    expect(() => loadConfig(production)).toThrow(/SENTRY_DSN/);
+  });
 });
