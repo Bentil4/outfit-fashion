@@ -23,9 +23,44 @@ describe('redactPii', () => {
     });
   });
 
+  it('masks keys that merely contain a sensitive word', () => {
+    expect(
+      redactPii({
+        phoneNumber: '1',
+        address_line_1: 'x',
+        addressLine2: 'y',
+        tokenHash: 'z',
+        ok: 1,
+      }),
+    ).toEqual({
+      phoneNumber: REDACTED,
+      address_line_1: REDACTED,
+      addressLine2: REDACTED,
+      tokenHash: REDACTED,
+      ok: 1,
+    });
+  });
+
+  it('keeps the error type and stack frames but hides its message', () => {
+    const error = new TypeError('no customer Ama Mensah');
+    const result = redactPii({ err: error }) as { err: Record<string, unknown> };
+    expect(result.err).toMatchObject({ type: 'TypeError', message: REDACTED });
+    expect(result.err.stack).not.toContain('Ama Mensah');
+  });
+
   it('does not mutate its input', () => {
     const input = { phone: '+233201234567' };
     redactPii(input);
     expect(input.phone).toBe('+233201234567');
+  });
+
+  it('hides a repeated message everywhere in the stack and tolerates an empty one', () => {
+    const repeated = new Error('Ama Mensah');
+    repeated.stack = 'Error: Ama Mensah\n    at Ama Mensah (file.ts:1:1)';
+    const empty = redactPii({ err: new Error('') }) as { err: { stack: string } };
+    expect((redactPii({ err: repeated }) as { err: { stack: string } }).err.stack).not.toContain(
+      'Ama',
+    );
+    expect(empty.err.stack).not.toContain(REDACTED);
   });
 });

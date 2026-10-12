@@ -1,24 +1,22 @@
 import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import pg from 'pg';
-import type { TestProject } from 'vitest/node';
-import { generateUuidV7 } from '../../src/shared/ids/index.js';
 
 const DEFAULT_ADMIN_URL = 'postgresql://outfits:outfits_local_dev@localhost:5433/postgres';
 
-declare module 'vitest' {
-  export interface ProvidedContext {
-    databaseUrl: string;
-  }
-}
-
-export default async function setup(project: TestProject): Promise<() => Promise<void>> {
+export default async function createMigratedDatabase(): Promise<void> {
   const adminUrl = process.env.TEST_DATABASE_ADMIN_URL ?? DEFAULT_ADMIN_URL;
-  const databaseName = `outfits_test_${generateUuidV7().replaceAll('-', '')}`;
+  const databaseName = `outfits_test_${randomUUID().replaceAll('-', '')}`;
   await runAdminStatement(adminUrl, `CREATE DATABASE ${databaseName}`);
-  const databaseUrl = withDatabase(adminUrl, databaseName);
-  applyMigrations(databaseUrl);
-  project.provide('databaseUrl', databaseUrl);
-  return () => runAdminStatement(adminUrl, `DROP DATABASE IF EXISTS ${databaseName} WITH (FORCE)`);
+  process.env.THROWAWAY_ADMIN_URL = adminUrl;
+  process.env.THROWAWAY_DATABASE_NAME = databaseName;
+  process.env.THROWAWAY_DATABASE_URL = withDatabase(adminUrl, databaseName);
+  try {
+    applyMigrations(process.env.THROWAWAY_DATABASE_URL);
+  } catch (error) {
+    await runAdminStatement(adminUrl, `DROP DATABASE IF EXISTS ${databaseName} WITH (FORCE)`);
+    throw error;
+  }
 }
 
 function withDatabase(adminUrl: string, databaseName: string): string {

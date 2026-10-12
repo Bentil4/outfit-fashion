@@ -58,7 +58,12 @@ jobs:
       - name: Regenerate the OpenAPI spec
         run: npm run openapi:generate
       - name: Fail when the committed OpenAPI spec is stale
-        run: git diff --exit-code -- openapi/openapi.json
+        run: |
+          changes=$(git status --porcelain -- openapi/openapi.json)
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: openapi
@@ -83,11 +88,27 @@ jobs:
       - name: Regenerate the API client
         run: npm run api:generate
       - name: Fail when the committed API client is stale
-        run: git diff --exit-code -- src/app/api-client
+        run: |
+          changes=$(git status --porcelain -- src/app/api-client)
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            exit 1
+          fi
       - run: npm run build
       - name: Admin must be a separate lazy chunk
         run: |
-          if grep -q "Admin" dist/*/browser/main-*.js; then
+          shopt -s nullglob
+          mains=(dist/*/browser/main-*.js)
+          chunks=(dist/*/browser/chunk-*.js)
+          if [ ${#mains[@]} -eq 0 ]; then
+            echo "Main bundle not found"
+            exit 1
+          fi
+          if [ ${#chunks[@]} -eq 0 ] || ! grep -q "Admin" "${chunks[@]}"; then
+            echo "No lazy chunk containing admin code was emitted"
+            exit 1
+          fi
+          if grep -q "Admin" "${mains[@]}"; then
             echo "Admin code leaked into the storefront initial bundle"
             exit 1
           fi
