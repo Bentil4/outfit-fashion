@@ -1,0 +1,78 @@
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--on-surface);
+    font-size: 1rem;
+    line-height: 1.625rem;
+    overflow-wrap: anywhere;
+    padding-bottom: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom));
+  }
+
+  main:focus,
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  main:focus-visible,
+  [tabindex='-1']:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    inset-inline-start: var(--space-sm);
+    top: var(--space-sm);
+    z-index: 100;
+    min-height: var(--tap-target-min);
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--space-lg);
+    border-radius: var(--radius-default);
+    background-color: var(--surface-container-lowest);
+    color: var(--primary);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .bottom-bar {
+    min-height: 4.5rem;
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: var(--surface-container-lowest);
+    border-top: 1px solid var(--outline-variant);
+    box-shadow: var(--shadow-layer-2);
+  }
+
+  .on-dark {
+    --focus-ring: var(--focus-ring-on-dark);
+  }
+}
+
+/* Unlayered so the focus ring always beats utility-layer outline and ring resets. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

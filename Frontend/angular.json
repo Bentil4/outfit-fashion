@@ -22,6 +22,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "plus-jakarta-sans-latin{,-ext}-{400,500,600,700}-normal.woff2",
+                "input": "node_modules/@fontsource/plus-jakarta-sans/files",
+                "output": "fonts"
+              },
+              {
+                "glob": "playfair-display-latin-{600,700}-normal.woff2",
+                "input": "node_modules/@fontsource/playfair-display/files",
+                "output": "fonts"
               }
             ],
             "styles": ["src/styles.css"],
@@ -48,7 +58,13 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/dev/dev-routes.ts",
+                  "with": "src/app/dev/dev-routes.prod.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,
