@@ -1,0 +1,1 @@
+-- Baseline migration. Intentionally empty: Story 1.1 creates no tables.

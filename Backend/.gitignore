@@ -1,0 +1,3 @@
+# Prisma-generated client (npm run prisma:generate)
+src/generated/
+openapi/*.tmp
