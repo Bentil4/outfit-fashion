@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Outfit Fashion - Mobile Catalog &amp; Filters</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#281900",
+            "on-surface": "#1f1b18",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#ffb59a",
+            "error": "#ba1a1a",
+            "tertiary-container": "#46835e",
+            "surface-container": "#f6ece7",
+            "surface-bright": "#fff8f5",
+            "on-tertiary-fixed": "#002110",
+            "on-tertiary-fixed-variant": "#0f5131",
+            "on-primary": "#ffffff",
+            "surface-variant": "#eae1db",
+            "primary-fixed": "#ffdbce",
+            "secondary": "#7f5700",
+            "outline-variant": "#dbc1b8",
+            "on-error": "#ffffff",
+            "outline": "#88726b",
+            "on-surface-variant": "#55433c",
+            "on-background": "#1f1b18",
+            "surface-container-low": "#fbf2ec",
+            "primary": "#994522",
+            "tertiary-fixed": "#b0f1c5",
+            "error-container": "#ffdad6",
+            "surface": "#fff8f5",
+            "on-primary-fixed-variant": "#7b2f0d",
+            "on-primary-fixed": "#370e00",
+            "surface-dim": "#e1d8d3",
+            "secondary-fixed": "#ffdeae",
+            "tertiary-fixed-dim": "#95d5aa",
+            "on-tertiary-container": "#000602",
+            "inverse-surface": "#342f2c",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#6f4b00",
+            "primary-fixed-dim": "#ffb59a",
+            "on-secondary-fixed-variant": "#604100",
+            "secondary-fixed-dim": "#fdba45",
+            "inverse-on-surface": "#f9efe9",
+            "surface-container-highest": "#eae1db",
+            "on-secondary": "#ffffff",
+            "tertiary": "#2c6947",
+            "surface-tint": "#994623",
+            "on-primary-container": "#ffffff",
+            "secondary-container": "#fdba45",
+            "surface-container-high": "#f0e6e1",
+            "background": "#fff8f5",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#b85d38"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin": "1rem",
+            "margin-desktop": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Playfair Display"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "display-hero": ["Playfair Display"],
+            "display-hero-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-currency": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-currency": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased flex justify-center min-h-screen">
+<!-- Mobile Simulator Frame (Strict 360px viewport experience) -->
+<div class="w-full max-w-[360px] min-h-screen relative flex flex-col bg-surface shadow-2xl overflow-x-hidden border-x border-outline-variant/30">
+<!-- TopAppBar Component (from Shared Components JSON) -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-margin h-14 bg-surface shadow-sm">
+<button aria-label="Open Navigation Menu" class="w-10 h-10 flex items-center justify-center text-primary active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<span class="font-display-hero-mobile text-display-hero-mobile tracking-wider uppercase text-primary">
+        OUTFIT
+      </span>
+<button aria-label="View Shopping Bag" class="w-10 h-10 relative flex items-center justify-center text-primary active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+<span class="absolute top-2 right-1.5 w-2 h-2 rounded-full bg-secondary"></span>
+</button>
+</header>
+<!-- Subheader & Search Canvas -->
+<div class="px-margin pt-space-xs pb-space-sm bg-surface">
+<!-- Search Input with Afro-Chic Styling -->
+<div class="relative w-full mb-space-sm">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-12 pl-10 pr-4 bg-surface-container-lowest text-on-surface font-body-md text-body-md border border-outline-variant rounded-lg focus:outline-none focus:border-primary-container focus:ring-0 placeholder:text-outline" placeholder="Search dresses, batiks, shirts..." type="search"/>
+</div>
+<!-- Item Count Indicator -->
+<div class="flex items-center justify-between py-1">
+<p class="font-label-md text-label-md text-on-surface-variant font-medium">
+          Showing <span class="font-bold text-on-surface">148</span> handcrafted pieces
+        </p>
+<span class="font-label-md text-label-md text-primary font-bold">Accra Studio</span>
+</div>
+<!-- Active Filter Pills Horizontal Track -->
+<div class="flex items-center gap-space-xs overflow-x-auto py-1 scrollbar-none">
+<!-- Pill 1 -->
+<button class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md whitespace-nowrap active:scale-95 transition-transform">
+<span>Women</span>
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<!-- Pill 2 -->
+<button class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md whitespace-nowrap active:scale-95 transition-transform">
+<span>In Stock</span>
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<!-- Add Filter Pill Trigger -->
+<button class="inline-flex items-center gap-1 h-8 px-2.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md whitespace-nowrap active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add Filter</span>
+</button>
+</div>
+</div>
+<!-- Sort & Filter Sticky/Fixed Action Strip -->
+<div class="sticky top-14 z-30 flex items-center justify-between px-margin py-2.5 bg-surface-container-low/95 backdrop-blur-md border-y border-outline-variant/40">
+<!-- Sort Dropdown Trigger -->
+<button class="flex items-center gap-1.5 px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface font-label-md text-label-md min-h-[40px] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px] text-outline">swap_vert</span>
+<span>Sort by: <span class="font-bold">Newest</span></span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<!-- Prominent Filter Button with Badge -->
+<button class="flex items-center gap-2 px-3.5 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md min-h-[40px] shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Filters</span>
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary-container text-on-secondary-fixed font-bold text-[11px]">2</span>
+</button>
+</div>
+<!-- Product Grid Background Viewport (Partially visible behind modal) -->
+<main class="px-margin pt-space-md pb-44 flex-1">
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Product Card 1 -->
+<article class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden flex flex-col">
+<div class="relative w-full aspect-[3/4] bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A Ghanaian fashion model posing gracefully wearing a handcrafted rust terracotta Adinkra silk wrap dress in a sunlit Accra courtyard with clay pottery and lush tropical palms. Warm midday sunlight highlights the organic sheen of the silk textile. Rich earthy terracotta, sand cream, and warm amber tones evoke high-fashion Afro-chic tailoring." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtE95bDaMBK5Zxo3yfoMs-XYsOlvUr5LGo4F4yW6A_2NH-Rzr5cS6A4RP5uuS5sap86Hiv6s5S91uz9IyPvmh-lIdr9dPD23on3I-YMD796EGlF-ZEGqmzvdPz7nshwWwfRtVfevAhQUO3KZ9nCZ1CLLGwlU4CDTTmgU4NNrGhFudMez3mxFsDXuIiplNfpoMslx9bBFk5BQdIHUTUJgSVy_WkVjLP_sJtNRQmJ6JlT6XiSXbu7y4SEA"/>
+<span class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-md text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+              Exclusive
+            </span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-on-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+</button>
+</div>
+<div class="p-2.5 flex flex-col justify-between flex-1 bg-surface-container">
+<div>
+<span class="text-[10px] font-bold text-error uppercase tracking-wider block mb-0.5">Only 3 left in M</span>
+<h3 class="font-title-md text-body-sm font-bold text-on-surface line-clamp-1 leading-snug">Adinkra Silk Wrap Dress</h3>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<p class="font-label-currency text-label-currency text-primary">GH₵ 550</p>
+<span class="font-body-sm text-[11px] text-outline line-through">GH₵ 620</span>
+</div>
+</div>
+</article>
+<!-- Product Card 2 -->
+<article class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden flex flex-col">
+<div class="relative w-full aspect-[3/4] bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A modern West African man styled in a crisp earth-toned Asante linen tunic with subtle embroidery detailing along the collar, standing against an earthy textured sand plaster wall in Osu. Bright natural ambient lighting illuminates the rich tactile weave of the linen cloth. Warm minimalist Afrocentric menswear editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUGg4rKBi58W40c9IUuCUjModdSvajmPO_N5USWozEHk9y0lVzEbgQHICon9VcdXznQykAj1aviQIeM_xMh-wOFq-Jv9vjxeI5FpHAzE9l-uxq7zaoYpEhpmF_6eA6LimYoP-_H4cxj2asbHbTTaZFl9xkZbU5uH9OWu5XsPuf_9ZqO-ySy-cFqBTejMxLycKyD8lDG_0JRpHaWtz322GKlLhvZi9QQ56KrXNJ1mqBgJ61dUeXqsXAnw"/>
+<span class="absolute top-2 left-2 bg-tertiary text-on-tertiary font-label-md text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+              Bespoke
+            </span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-on-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+</button>
+</div>
+<div class="p-2.5 flex flex-col justify-between flex-1 bg-surface-container">
+<div>
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-wider block mb-0.5">Ready to Ship</span>
+<h3 class="font-title-md text-body-sm font-bold text-on-surface line-clamp-1 leading-snug">Asante Linen Tunic</h3>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<p class="font-label-currency text-label-currency text-primary">GH₵ 420</p>
+</div>
+</div>
+</article>
+<!-- Product Card 3 (Peeked under sheet) -->
+<article class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden flex flex-col opacity-60">
+<div class="relative w-full aspect-[3/4] bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="An elegant fashion portrait of a female model wearing a tailored indigo tie-dye batik co-ord ensemble, accessorized with handcrafted brass jewelry. Set inside an Accra modernist architectural studio with soft diffused skylight. The color scheme blends rich deep indigo, warm gold, and sunbaked terracotta." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI7Zto9XYDI3kRVZZMQWnmw_vYCG8SOOaR1Xu2KhU4kKhUbgxlSZrPkNwVy4IqEatO0Ub7mWFmw33EpUpJPPN16OkauM5IHsJZeX0asf4ByGKoUdMXLLpfvmxkAZmhopKmrDGo675FstnbihMi3MiDcxpHWqJPQdCiJdBj3izDPeGibSMO4EPJVMckFDC510YSPqgsiR5yFHSKFAKp1Fg7ASSX9JX0WFeTXxaAYOhzPjaUDUhJ9Qw5gw"/>
+</div>
+<div class="p-2.5 bg-surface-container">
+<h3 class="font-title-md text-body-sm font-bold text-on-surface line-clamp-1">Volta Indigo Co-ord</h3>
+<p class="font-label-currency text-label-currency text-primary mt-1">GH₵ 680</p>
+</div>
+</article>
+<!-- Product Card 4 (Peeked under sheet) -->
+<article class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden flex flex-col opacity-60">
+<div class="relative w-full aspect-[3/4] bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up editorial shot of hammered West African lost-wax cast brass choker and matching earrings worn by a model in soft ambient indoor lighting. Warm bronze, polished gold tones and sand colored linen garments creating a luxurious contemporary Ghanaian artisanal feeling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmgchGzI2vEkSreSVzN5GiUH2kLfjWwsGkLZijjkred30AAYawXxv0tN224TS--PSL9mCbkI-1pQgZtvtLkPY7e5LOhO5P1PV0QrTnBfMvWigJkEPvoBttaahoVnkQdqOejipr8e43eDEfaXXKl6UiGd8J3xeCUs7QS923vds9MhpOR1yixpRWbVOiV6Qb9qeEAnlM4CLe26o-molkI_R3a3UHJ6Yg1eJBXvwSlYln_htAXQWNiiay1w"/>
+</div>
+<div class="p-2.5 bg-surface-container">
+<h3 class="font-title-md text-body-sm font-bold text-on-surface line-clamp-1">Baobab Brass Collar</h3>
+<p class="font-label-currency text-label-currency text-primary mt-1">GH₵ 290</p>
+</div>
+</article>
+</div>
+</main>
+<!-- BACKDROP DIMMER for Bottom Sheet (Covering background behind sheet) -->
+<div class="fixed inset-0 z-40 bg-inverse-surface/40 backdrop-blur-[2px] transition-opacity"></div>
+<!-- INTERACTIVE BOTTOM SHEET FILTER MODAL (Active State: Covering lower 65% of screen) -->
+<div class="fixed inset-x-0 bottom-0 z-50 flex flex-col h-[574px] max-w-[360px] mx-auto bg-surface-container-lowest rounded-t-xl shadow-[0px_8px_32px_0px_rgba(30,26,23,0.22)] border-t border-outline-variant/60 overflow-hidden">
+<!-- Drag Handle & Modal Header -->
+<div class="flex-shrink-0 pt-2 px-margin pb-3 border-b border-outline-variant/40 bg-surface-container-lowest">
+<!-- Pill Drag Handle -->
+<div class="w-10 h-1.2 rounded-full bg-outline-variant mx-auto mb-2.5"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Filter Products</h2>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-[11px] font-bold">2 Active</span>
+</div>
+<button class="font-label-md text-label-md text-primary font-bold hover:underline active:scale-95 transition-transform">
+            Clear All
+          </button>
+</div>
+</div>
+<!-- Scrollable Filter Content Deck -->
+<div class="flex-1 overflow-y-auto px-margin py-3.5 space-y-5">
+<!-- Section 1: Categories -->
+<fieldset>
+<legend class="font-title-md text-body-md font-bold text-on-surface mb-2.5 flex items-center justify-between w-full">
+<span>Category</span>
+<span class="font-label-md text-body-sm text-outline font-normal">Select one</span>
+</legend>
+<div class="flex flex-wrap gap-1.5">
+<!-- Chip: All -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md active:scale-95 transition-all" type="button">
+              All
+            </button>
+<!-- Chip: Dresses (Active) -->
+<button class="h-9 px-3.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-sm active:scale-95 transition-all flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>Dresses</span>
+</button>
+<!-- Chip: Co-ords -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md active:scale-95 transition-all" type="button">
+              Co-ords
+            </button>
+<!-- Chip: Men's Kaftans -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md active:scale-95 transition-all" type="button">
+              Men's Kaftans
+            </button>
+<!-- Chip: Jumpsuits -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md active:scale-95 transition-all" type="button">
+              Jumpsuits
+            </button>
+<!-- Chip: Brass Accessories -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md active:scale-95 transition-all" type="button">
+              Brass Accessories
+            </button>
+</div>
+</fieldset>
+<!-- Section 2: Size Selector (48px Touch Targets) -->
+<fieldset>
+<legend class="font-title-md text-body-md font-bold text-on-surface mb-2.5 flex items-center justify-between w-full">
+<span>Size</span>
+<span class="font-label-md text-body-sm text-primary font-semibold">Ghanaian Fit Guide</span>
+</legend>
+<div class="grid grid-cols-6 gap-1.5">
+<button class="h-12 flex items-center justify-center rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg active:scale-95 transition-all" type="button">
+              XS
+            </button>
+<button class="h-12 flex items-center justify-center rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg active:scale-95 transition-all" type="button">
+              S
+            </button>
+<!-- Selected Size M -->
+<button class="h-12 flex items-center justify-center rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-bold shadow-sm ring-2 ring-primary ring-offset-1 active:scale-95 transition-all" type="button">
+              M
+            </button>
+<button class="h-12 flex items-center justify-center rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg active:scale-95 transition-all" type="button">
+              L
+            </button>
+<button class="h-12 flex items-center justify-center rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg active:scale-95 transition-all" type="button">
+              XL
+            </button>
+<button class="h-12 flex items-center justify-center rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg active:scale-95 transition-all" type="button">
+              XXL
+            </button>
+</div>
+</fieldset>
+<!-- Section 3: Color Swatches -->
+<fieldset>
+<legend class="font-title-md text-body-md font-bold text-on-surface mb-2.5">
+            Palette &amp; Tones
+          </legend>
+<div class="flex items-center justify-between gap-1">
+<!-- Terracotta Rust (Selected) -->
+<button class="flex flex-col items-center gap-1.5 group active:scale-95 transition-transform" title="Terracotta Rust" type="button">
+<span class="w-10 h-10 rounded-full bg-primary flex items-center justify-center ring-2 ring-primary ring-offset-2">
+<span class="material-symbols-outlined text-on-primary text-[18px]">check</span>
+</span>
+<span class="font-label-md text-[10px] text-on-surface font-bold">Terracotta</span>
+</button>
+<!-- Kente Gold -->
+<button class="flex flex-col items-center gap-1.5 group active:scale-95 transition-transform" title="Kente Gold" type="button">
+<span class="w-10 h-10 rounded-full bg-secondary-fixed-dim border border-outline-variant flex items-center justify-center"></span>
+<span class="font-label-md text-[10px] text-on-surface-variant font-medium">Kente Gold</span>
+</button>
+<!-- Indigo Blue -->
+<button class="flex flex-col items-center gap-1.5 group active:scale-95 transition-transform" title="Indigo Blue" type="button">
+<span class="w-10 h-10 rounded-full bg-on-background border border-outline-variant flex items-center justify-center"></span>
+<span class="font-label-md text-[10px] text-on-surface-variant font-medium">Indigo</span>
+</button>
+<!-- Ebony Black -->
+<button class="flex flex-col items-center gap-1.5 group active:scale-95 transition-transform" title="Ebony Black" type="button">
+<span class="w-10 h-10 rounded-full bg-inverse-surface border border-outline-variant flex items-center justify-center"></span>
+<span class="font-label-md text-[10px] text-on-surface-variant font-medium">Ebony</span>
+</button>
+<!-- Olive Moss -->
+<button class="flex flex-col items-center gap-1.5 group active:scale-95 transition-transform" title="Olive Moss" type="button">
+<span class="w-10 h-10 rounded-full bg-tertiary border border-outline-variant flex items-center justify-center"></span>
+<span class="font-label-md text-[10px] text-on-surface-variant font-medium">Olive</span>
+</button>
+</div>
+</fieldset>
+<!-- Section 4: Price Range Chips -->
+<fieldset class="pb-2">
+<legend class="font-title-md text-body-md font-bold text-on-surface mb-2.5 flex items-center justify-between w-full">
+<span>Price Range (GH₵)</span>
+<span class="font-label-md text-body-sm text-outline">GHS Cedi</span>
+</legend>
+<div class="grid grid-cols-2 gap-2">
+<button class="h-10 px-3 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md text-center active:scale-95 transition-all" type="button">
+              Under GH₵300
+            </button>
+<button class="h-10 px-3 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md text-center font-bold shadow-sm active:scale-95 transition-all" type="button">
+              GH₵300 - GH₵600
+            </button>
+<button class="h-10 px-3 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md text-center active:scale-95 transition-all" type="button">
+              GH₵600 - GH₵1,000
+            </button>
+<button class="h-10 px-3 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md text-center active:scale-95 transition-all" type="button">
+              GH₵1,000+
+            </button>
+</div>
+</fieldset>
+</div>
+<!-- Sticky Action Bar in Filter Sheet -->
+<div class="flex-shrink-0 p-margin bg-surface-container-lowest border-t border-outline-variant/40 flex items-center gap-3">
+<button aria-label="Reset All Filters" class="w-12 h-12 flex items-center justify-center rounded-lg border border-outline-variant bg-surface text-on-surface active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">restart_alt</span>
+</button>
+<button class="flex-1 h-12 min-h-[48px] rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-md active:scale-98 transition-transform" type="button">
+<span>Show 42 Results</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar Component (from Shared Components JSON: Active on 'Catalog') -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-xs py-1 bg-surface min-h-[48px] pb-safe shadow-[0px_8px_24px_-4px_rgba(30,26,23,0.08)] border-t-0">
+<!-- Tab 1: Shop -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#shop">
+<span class="material-symbols-outlined text-[22px]">storefront</span>
+<span class="text-label-md font-label-md">Shop</span>
+</a>
+<!-- Tab 2: Catalog (ACTIVE MATCH) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#catalog">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="text-label-md font-label-md">Catalog</span>
+</a>
+<!-- Tab 3: Lookbook -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#lookbook">
+<span class="material-symbols-outlined text-[22px]">auto_awesome</span>
+<span class="text-label-md font-label-md">Lookbook</span>
+</a>
+<!-- Tab 4: Saved -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#saved">
+<span class="material-symbols-outlined text-[22px]">favorite</span>
+<span class="text-label-md font-label-md">Saved</span>
+</a>
+<!-- Tab 5: Cart -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#cart">
+<div class="relative">
+<span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+<span class="absolute -top-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-primary text-on-primary text-[9px] font-bold flex items-center justify-center">2</span>
+</div>
+<span class="text-label-md font-label-md">Cart</span>
+</a>
+</nav>
+</div>
+</body></html>

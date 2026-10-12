@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Your Shopping Bag — Outfit Fashion Ghana</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#ffffff",
+            "on-primary-fixed-variant": "#7b2f0d",
+            "primary-fixed": "#ffdbce",
+            "inverse-primary": "#ffb59a",
+            "inverse-on-surface": "#f9efe9",
+            "tertiary-fixed": "#b0f1c5",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#55433c",
+            "surface-bright": "#fff8f5",
+            "surface-container-highest": "#eae1db",
+            "surface-container": "#f6ece7",
+            "surface-container-high": "#f0e6e1",
+            "on-tertiary-fixed-variant": "#0f5131",
+            "on-primary-fixed": "#370e00",
+            "outline-variant": "#dbc1b8",
+            "primary": "#994522",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#95d5aa",
+            "secondary-fixed": "#ffdeae",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#6f4b00",
+            "on-tertiary-fixed": "#002110",
+            "surface": "#fff8f5",
+            "surface-dim": "#e1d8d3",
+            "error": "#ba1a1a",
+            "surface-container-low": "#fbf2ec",
+            "on-tertiary-container": "#000602",
+            "on-surface": "#1f1b18",
+            "on-secondary-fixed-variant": "#604100",
+            "secondary-fixed-dim": "#fdba45",
+            "primary-container": "#b85d38",
+            "surface-tint": "#994623",
+            "background": "#fff8f5",
+            "on-secondary-fixed": "#281900",
+            "outline": "#88726b",
+            "tertiary": "#2c6947",
+            "secondary": "#7f5700",
+            "on-background": "#1f1b18",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#eae1db",
+            "inverse-surface": "#342f2c",
+            "primary-fixed-dim": "#ffb59a",
+            "secondary-container": "#fdba45",
+            "tertiary-container": "#46835e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin-desktop": "2.5rem",
+            "gutter-desktop": "1.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "label-currency": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "display-hero-mobile": [
+              "Playfair Display"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ],
+            "display-hero": [
+              "Playfair Display"
+            ],
+            "label-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "label-md": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "title-md": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-currency": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-hero-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "34px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-hero": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-full flex justify-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Screen Shell Container (360-390px simulated preview context) -->
+<div class="w-full max-w-[412px] bg-surface min-h-screen relative flex flex-col shadow-2xl">
+<!-- Top AppBar (From Shared Components JSON) -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin h-14 bg-surface dark:bg-inverse-surface border-b border-outline-variant shadow-sm">
+<button aria-label="Open menu" class="min-h-[48px] min-w-[48px] flex items-center justify-center text-primary active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<div class="font-display-hero-mobile text-headline-sm font-headline-sm tracking-wider uppercase text-primary">
+        OUTFIT
+      </div>
+<button aria-label="Cart" class="min-h-[48px] min-w-[48px] relative flex items-center justify-center text-primary active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+<span class="absolute top-2 right-2 w-4 h-4 rounded-full bg-primary-container text-on-primary text-[10px] font-bold flex items-center justify-center">2</span>
+</button>
+</header>
+<!-- Main Content Canvas: Cart Drawer Overlay Interface -->
+<main class="flex-1 flex flex-col pb-44">
+<!-- Drawer Header Bar -->
+<section class="bg-surface-container-low px-margin pt-4 pb-3 border-b border-outline-variant flex items-center justify-between">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Your Shopping Bag</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2 handcrafted items reserved</p>
+</div>
+<button aria-label="Close cart tray" class="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-lg hover:bg-surface-container active:scale-95 transition-transform text-on-surface" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</section>
+<!-- Accra Express Free Nationwide Dispatch Threshold Indicator -->
+<section class="px-margin pt-4 pb-2">
+<div class="bg-surface-container rounded-lg p-3 border border-outline-variant/60">
+<div class="flex items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-1.5 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+<span>Complimentary Delivery Progress</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">87%</span>
+</div>
+<!-- Progress bar -->
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary-container h-2 rounded-full w-[87%] transition-all duration-300"></div>
+</div>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">bolt</span>
+<span>Add <strong class="text-on-surface font-title-md text-[13px]">GH₵ 150.00</strong> for complimentary Accra express delivery</span>
+</p>
+</div>
+</section>
+<!-- Cart Line Items Bento Group -->
+<section class="px-margin py-3 space-y-3">
+<!-- Line Item 1: Akoma Terracotta Maxi Dress -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/70 shadow-sm flex gap-3 relative">
+<div class="w-24 h-32 flex-shrink-0 rounded-lg overflow-hidden relative bg-surface-container">
+<img class="w-full h-full object-cover object-center" data-alt="An editorial high-fashion Ghanaian woman wearing an elegant flowing terracotta maxi dress in Accra with golden light catching the draped organic fabric and earthy minimalist architectural backdrop. The shot is captured in warm linen and rust clay tones with soft sun-baked textures reflecting West African luxury craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtTcDw_4BmCgOtenh95cDnzE4OvGwLBKnSMykuplk0dgInaRTgTtORbw58Yr_Kgsnl0VjX5q3G19OFbYqJWBIuhLQZ2hiNJAzx5ubN6-x3uWfCAJWkyLZDCPhWZPBqmTzyGAZ_p12OZd-aa6fbFd5Wv7FXpUPIvGn9ReReAlOMrA_NWOwPvfngAEQaUAG5f7SkLrpaUNCrjx_Gvyb8tzJ1ad7lK9FNTmc69fj_w-qYVJ-BTXG0e1-Z2A"/>
+<span class="absolute top-1 left-1 bg-secondary text-on-secondary px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">
+              Bespoke
+            </span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="pr-6">
+<h2 class="font-headline-sm text-[16px] leading-snug text-on-surface line-clamp-1">Akoma Terracotta Maxi Dress</h2>
+<div class="flex items-center gap-2 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Size: <strong class="text-on-surface font-medium">M</strong></span>
+<span>•</span>
+<span>Colour: <strong class="text-on-surface font-medium">Sun Terracotta</strong></span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-label-currency text-label-currency text-primary">GH₵ 650.00</span>
+</div>
+<!-- Stepper and Actions -->
+<div class="flex items-center justify-between pt-1">
+<div class="inline-flex items-center bg-surface-container-low rounded-lg border border-outline-variant p-0.5">
+<button aria-label="Decrease quantity" class="min-w-[34px] min-h-[34px] flex items-center justify-center rounded text-on-surface hover:bg-surface-container-highest active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-7 text-center font-title-md text-[14px] text-on-surface select-none">1</span>
+<button aria-label="Increase quantity" class="min-w-[34px] min-h-[34px] flex items-center justify-center rounded text-on-surface hover:bg-surface-container-highest active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button aria-label="Remove item" class="min-h-[48px] min-w-[48px] flex items-center justify-center text-outline hover:text-error active:scale-95 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Line Item 2: Sankofa Handcrafted Brass Choker -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/70 shadow-sm flex gap-3 relative">
+<div class="w-24 h-32 flex-shrink-0 rounded-lg overflow-hidden relative bg-surface-container">
+<img class="w-full h-full object-cover object-center" data-alt="Close up artisanal product photography of an authentic West African handcrafted brass choker inspired by Sankofa motifs resting on raw woven Ghanaian textile in warm afternoon studio sunlight. Sand and terracotta color palette with gleaming polished gold highlights and tactile handcrafted edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0VCA5ajjVFZAD8yqv2drDS4Q5_1ez-C8tiHweEnAaNFiQXpC0_o4RpLQY1RcsXqVxVAwBH2pghTm6nKN_gWvYd2PmdWVkBiInXe4Tq73p11okxtB_zAQwzoL68ANecAMY5p_0TGCPh5B9DEECYxTGoxbecDrdvkxLlkkd8cEfLqSfmvG7c6e0KpE2FRS4e70_WPwwUn2ZUfVWcDPuKE-h87cVkFAlK1TpDt_ByI5frs1RRTzXAqk4TA"/>
+<span class="absolute top-1 left-1 bg-primary text-on-primary px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">
+              Artisan
+            </span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="pr-6">
+<h2 class="font-headline-sm text-[16px] leading-snug text-on-surface line-clamp-1">Sankofa Handcrafted Brass Choker</h2>
+<div class="flex items-center gap-2 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Size: <strong class="text-on-surface font-medium">One Size</strong></span>
+<span>•</span>
+<span>Finish: <strong class="text-on-surface font-medium">Cast Brass</strong></span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-label-currency text-label-currency text-primary">GH₵ 320.00</span>
+</div>
+<!-- Stepper and Actions -->
+<div class="flex items-center justify-between pt-1">
+<div class="inline-flex items-center bg-surface-container-low rounded-lg border border-outline-variant p-0.5">
+<button aria-label="Decrease quantity" class="min-w-[34px] min-h-[34px] flex items-center justify-center rounded text-on-surface hover:bg-surface-container-highest active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-7 text-center font-title-md text-[14px] text-on-surface select-none">1</span>
+<button aria-label="Increase quantity" class="min-w-[34px] min-h-[34px] flex items-center justify-center rounded text-on-surface hover:bg-surface-container-highest active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button aria-label="Remove item" class="min-h-[48px] min-w-[48px] flex items-center justify-center text-outline hover:text-error active:scale-95 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- Promo / Voucher Code Section -->
+<section class="px-margin py-2">
+<div class="bg-surface-container-low rounded-xl p-3 border border-outline-variant">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Boutique Promo or Diaspora Voucher</label>
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<input aria-label="Voucher code applied" class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-lg pl-3 pr-24 font-label-lg text-label-lg text-on-surface tracking-wider uppercase focus:outline-none focus:border-primary-container" readonly="" type="text" value="WELCOME10"/>
+<div class="absolute right-2 top-2 bottom-2 flex items-center gap-1 bg-tertiary/10 text-tertiary px-2 rounded font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Applied</span>
+</div>
+</div>
+<button class="min-h-[48px] px-3 font-label-md text-label-md text-outline hover:text-on-surface active:scale-95 transition-transform" type="button">
+              Change
+            </button>
+</div>
+<p class="mt-2 text-[12px] text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span>Accra VIP Welcome Perk: 10% taken off bespoke apparel!</span>
+</p>
+</div>
+</section>
+<!-- Ghana Delivery Advisory Note -->
+<section class="px-margin py-2">
+<div class="rounded-xl border border-secondary/30 bg-secondary-fixed/30 p-3 flex gap-2.5 items-start">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">info</span>
+<div>
+<h3 class="font-title-md text-[13px] text-on-secondary-container">Ghana Dispatch Advisory</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-relaxed">
+              Delivery fee: confirmed by rider call after order (usually GH₵15–35 across Accra &amp; Kumasi hubs).
+            </p>
+</div>
+</div>
+</section>
+<!-- Order Cost Breakdown Bento Box -->
+<section class="px-margin py-3">
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/80 space-y-2.5">
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Subtotal (2 items)</span>
+<span class="font-title-md text-on-surface">GH₵ 970.00</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-tertiary">
+<span class="flex items-center gap-1">
+<span>Promo Discount</span>
+<span class="text-[11px] bg-tertiary/10 px-1.5 py-0.5 rounded font-mono font-bold">WELCOME10</span>
+</span>
+<span class="font-title-md text-tertiary">- GH₵ 65.00</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span>Rider Dispatch</span>
+<span class="text-[11px] text-outline">(Pay on arrival)</span>
+</div>
+<span class="font-body-md italic text-on-surface-variant">Calculated at dispatch</span>
+</div>
+<div class="pt-2 border-t border-outline-variant flex justify-between items-baseline">
+<div>
+<span class="font-title-md text-title-md text-on-surface block">Estimated Total</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Taxes included</span>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-primary">GH₵ 905.00</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Docked Bottom Action Drawer (Fast Checkout & Reassurance) -->
+<div class="fixed bottom-[58px] left-0 right-0 max-w-[412px] mx-auto z-40 bg-surface/95 backdrop-blur-md border-t border-outline-variant px-margin pt-3 pb-3 shadow-[0px_-8px_24px_-4px_rgba(30,26,23,0.08)]">
+<!-- Primary Checkout CTA Button (48px Touch Target) -->
+<a class="w-full min-h-[48px] bg-primary-container text-on-primary-container rounded-lg font-label-lg text-label-lg flex items-center justify-between px-4 active:scale-[0.99] transition-transform duration-150 shadow-md hover:bg-primary" href="#checkout">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span>Proceed to Fast Guest Checkout</span>
+</span>
+<span class="font-label-currency text-label-currency font-bold">GH₵ 905.00</span>
+</a>
+<!-- WhatsApp Direct Action (Afro-Commerce Standard) -->
+<div class="mt-2.5 text-center">
+<a class="inline-flex items-center justify-center gap-1.5 text-tertiary hover:underline font-label-md text-label-md min-h-[36px] px-2 active:scale-95 transition-transform" href="https://wa.me/233240000000?text=Hello%20Outfit%20Accra%2C%20I%20would%20like%20to%20order%20my%20bag%20of%20GH₵905">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Order directly via WhatsApp Concierge</span>
+</a>
+</div>
+<!-- Payment Reassurance Badges -->
+<div class="mt-2 pt-2 border-t border-outline-variant/50 flex items-center justify-between text-[11px] text-on-surface-variant">
+<span class="flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+<span>Secured by Paystack</span>
+</span>
+<div class="flex items-center gap-2 text-outline font-semibold">
+<span class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] text-on-surface">MTN MoMo</span>
+<span class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] text-on-surface">Telecel</span>
+<span class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] text-on-surface">COD</span>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (From Shared Components JSON) with Cart Tab Active -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-xs py-1 bg-surface dark:bg-inverse-surface min-h-[48px] pb-safe border-t border-outline-variant shadow-[0px_8px_24px_-4px_rgba(30,26,23,0.08)] max-w-[412px] mx-auto right-0">
+<!-- Tab 1: Shop -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#shop">
+<span class="material-symbols-outlined text-[22px]">storefront</span>
+<span class="font-label-md text-label-md">Shop</span>
+</a>
+<!-- Tab 2: Catalog -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#catalog">
+<span class="material-symbols-outlined text-[22px]">grid_view</span>
+<span class="font-label-md text-label-md">Catalog</span>
+</a>
+<!-- Tab 3: Lookbook -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#lookbook">
+<span class="material-symbols-outlined text-[22px]">auto_awesome</span>
+<span class="font-label-md text-label-md">Lookbook</span>
+</a>
+<!-- Tab 4: Saved -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#saved">
+<span class="material-symbols-outlined text-[22px]">favorite</span>
+<span class="font-label-md text-label-md">Saved</span>
+</a>
+<!-- Tab 5: Cart (ACTIVE) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary font-bold py-1 min-h-[48px] active:scale-95 transition-transform duration-150 relative" href="#cart">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="font-label-md text-label-md">Cart</span>
+<span class="absolute top-1 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</a>
+</nav>
+</div>
+</body></html>

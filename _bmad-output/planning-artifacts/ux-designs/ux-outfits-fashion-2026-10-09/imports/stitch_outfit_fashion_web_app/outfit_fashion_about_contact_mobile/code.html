@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About &amp; Contact | OUTFIT Fashion Accra</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#ffffff",
+            "on-primary-fixed-variant": "#7b2f0d",
+            "primary-fixed": "#ffdbce",
+            "inverse-primary": "#ffb59a",
+            "inverse-on-surface": "#f9efe9",
+            "tertiary-fixed": "#b0f1c5",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#55433c",
+            "surface-bright": "#fff8f5",
+            "surface-container-highest": "#eae1db",
+            "surface-container": "#f6ece7",
+            "surface-container-high": "#f0e6e1",
+            "on-tertiary-fixed-variant": "#0f5131",
+            "on-primary-fixed": "#370e00",
+            "outline-variant": "#dbc1b8",
+            "primary": "#994522",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#95d5aa",
+            "secondary-fixed": "#ffdeae",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#6f4b00",
+            "on-tertiary-fixed": "#002110",
+            "surface": "#fff8f5",
+            "surface-dim": "#e1d8d3",
+            "error": "#ba1a1a",
+            "surface-container-low": "#fbf2ec",
+            "on-tertiary-container": "#000602",
+            "on-surface": "#1f1b18",
+            "on-secondary-fixed-variant": "#604100",
+            "secondary-fixed-dim": "#fdba45",
+            "primary-container": "#b85d38",
+            "surface-tint": "#994623",
+            "background": "#fff8f5",
+            "on-secondary-fixed": "#281900",
+            "outline": "#88726b",
+            "tertiary": "#2c6947",
+            "secondary": "#7f5700",
+            "on-background": "#1f1b18",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#eae1db",
+            "inverse-surface": "#342f2c",
+            "primary-fixed-dim": "#ffb59a",
+            "secondary-container": "#fdba45",
+            "tertiary-container": "#46835e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin-desktop": "2.5rem",
+            "gutter-desktop": "1.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Playfair Display"],
+            "label-currency": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "display-hero": ["Playfair Display"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Playfair Display"],
+            "title-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-currency": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }],
+            "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Side Navigation Drawer (Admin & Boutique Navigation) -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 hidden transition-opacity duration-300" id="drawerOverlay">
+<aside class="fixed inset-y-0 left-0 z-50 flex flex-col w-80 max-w-[85vw] p-margin bg-surface-container-low dark:bg-inverse-surface shadow-xl border-r border-outline-variant">
+<!-- Header Profile -->
+<div class="flex items-center gap-space-md pb-space-lg mb-space-md border-b border-outline-variant">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-headline-sm">
+          OF
+        </div>
+<div>
+<h2 class="text-title-md font-title-md text-primary">Outfit Fashion Accra</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Boutique Store Manager</p>
+<span class="inline-block text-label-md font-label-md text-secondary">Accra &amp; Kumasi Hubs</span>
+</div>
+<button aria-label="Close Drawer" class="ml-auto min-w-[48px] min-h-[48px] flex items-center justify-center text-on-surface-variant" id="closeDrawer">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Drawer Tabs -->
+<nav class="flex flex-col gap-space-sm flex-1 overflow-y-auto">
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="storefront">storefront</span>
+<span class="text-label-lg font-label-lg">Storefront</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="local_shipping">local_shipping</span>
+<span class="text-label-lg font-label-lg">Orders Dispatch</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="inventory_2">inventory_2</span>
+<span class="text-label-lg font-label-lg">Inventory SKUs</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="photo_library">photo_library</span>
+<span class="text-label-lg font-label-lg">Lookbook Curations</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="chat">chat</span>
+<span class="text-label-lg font-label-lg">Customer Messages</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="settings">settings</span>
+<span class="text-label-lg font-label-lg">Boutique Settings</span>
+</a>
+</nav>
+<div class="pt-space-md border-t border-outline-variant">
+<div class="p-space-md bg-surface-container rounded-lg">
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider mb-1">Customer Support Direct</p>
+<p class="text-body-md font-body-md font-bold text-primary">+233 24 000 1234</p>
+</div>
+</div>
+</aside>
+</div>
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-margin h-14 bg-surface shadow-sm">
+<button aria-label="Open Navigation Menu" class="min-w-[48px] min-h-[48px] flex items-center justify-center text-primary active:scale-95 transition-transform duration-150" id="openDrawer">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="flex items-center">
+<span class="font-display-hero-mobile text-headline-sm font-headline-sm tracking-wider uppercase text-primary">OUTFIT</span>
+</div>
+<a aria-label="Shopping Bag" class="min-w-[48px] min-h-[48px] flex items-center justify-center text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</a>
+</header>
+<!-- Main Canvas -->
+<main class="w-full pb-28">
+<!-- Hero Editorial Header Section -->
+<section class="px-margin pt-space-lg pb-space-md">
+<div class="inline-flex items-center gap-space-xs px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed mb-space-sm">
+<span class="material-symbols-outlined text-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-label-md font-label-md">Accra Heritage Atelier</span>
+</div>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface tracking-tight mb-space-sm">
+        Artisanal Craft Rooted in Osu, Accra
+      </h1>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+        Preserving West African slow couture through tactile sustainability, indigenous hand-dyed textiles, and Ghanaian artisan sovereignty.
+      </p>
+<!-- Editorial Photograph Container -->
+<div class="mt-space-md rounded-xl overflow-hidden border border-outline-variant bg-surface-container relative shadow-sm">
+<img class="w-full h-72 object-cover" data-alt="Editorial portrait of Ghanaian master artisans hand-dyeing organic cotton fabrics and tailoring bespoke couture garments in a warm sunlit Osu Accra atelier. The room features terracotta accents, woven kente swatches, and rich mahogany cutting tables illuminated by soft golden morning sun. The color palette blends deep rust clay, warm sand, ochre, and deep natural textiles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKEqEhlfVrH0bYKP-fA0vJZfc7DvmvHo8k_PnEyMTxAENks1bcyYbogq6fcyJ77wG5DK6GwmlW5nGfjQVmsnmduiwSMuQ71sdvNcTCqttKSAvyBydl-zW2b8ywSWR0CaNCEAb7uhQKgui-oh-hrMoKbooIasmUhsalJXxox0cBXFnkMmpEaD-c44jm6fyLi0S1lja6ZCXoa2xxkyEQeo7kVmnt74wQ6zXeGHiMhGZpGYHUkp7ftFcbgQ"/>
+<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-inverse-surface/85 via-inverse-surface/40 to-transparent p-space-md text-inverse-on-surface">
+<p class="text-label-md font-label-md text-secondary-fixed tracking-wide">OSU CRAFT ATELIER</p>
+<p class="text-body-sm font-body-sm text-surface-container-low">Tailoring masterclasses and hand-dyeing vat vessels in Greater Accra.</p>
+</div>
+</div>
+</section>
+<!-- Brand Story & Core Values Section -->
+<section class="px-margin py-space-md">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center gap-space-xs text-primary mb-space-xs">
+<span class="material-symbols-outlined" data-icon="flare">flare</span>
+<span class="text-label-md font-label-md tracking-wider uppercase font-bold">Our Heritage Narrative</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">Woven from the Roots of West Africa</h2>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed mb-space-md">
+          Founded in Accra’s cultural epicenter, Outfit Fashion marries time-honored artisanal methods with contemporary Afro-chic silhouettes. We exclusively partner with organic cotton farmers along the Volta River basin and generational indigo and batik craftspeople in Kumasi. Every garment is crafted under fair-wage dignity, rejecting fast-fashion disposability for garments meant to be treasured across generations.
+        </p>
+<!-- 3 Core Values Cards Bento -->
+<div class="grid grid-cols-1 gap-space-md pt-space-xs">
+<!-- Value 1 -->
+<div class="p-space-md bg-surface border border-outline-variant rounded-lg flex items-start gap-space-md">
+<div class="w-11 h-11 rounded-lg bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined" data-icon="handshake" style="font-variation-settings: 'FILL' 1;">handshake</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface mb-0.5">100% Ghanaian Craft</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                Every thread, loom warp, and tailored seam originates within Ghanaian artisan guilds with guaranteed living wages.
+              </p>
+</div>
+</div>
+<!-- Value 2 -->
+<div class="p-space-md bg-surface border border-outline-variant rounded-lg flex items-start gap-space-md">
+<div class="w-11 h-11 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined" data-icon="eco" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface mb-0.5">Zero Fast-Fashion Waste</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                We operate on micro-batch drops and zero-scrap upcycling, transforming offcuts into luxury hair accessories and patchwork accents.
+              </p>
+</div>
+</div>
+<!-- Value 3 -->
+<div class="p-space-md bg-surface border border-outline-variant rounded-lg flex items-start gap-space-md">
+<div class="w-11 h-11 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined" data-icon="straighten" style="font-variation-settings: 'FILL' 1;">straighten</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface mb-0.5">Bespoke Made-to-Measure</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                In-atelier body profiling ensuring an impeccable drape tailored to your posture and individual aesthetic.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Physical Flagship Store & Atelier Card -->
+<section class="px-margin py-space-md">
+<div class="border border-outline-variant bg-surface-container rounded-xl overflow-hidden shadow-sm">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-2.5 py-1 rounded bg-primary text-on-primary text-label-md font-label-md">Flagship &amp; Atelier</span>
+<span class="inline-flex items-center gap-1 text-label-md font-label-md text-tertiary font-bold">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span> Open Today
+            </span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-space-xs">Osu Flagship Boutique</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mb-space-md">
+            Come touch the Volta organic cotton textures, experience custom drape fittings, and consult directly with our master tailors.
+          </p>
+<!-- Detail Items -->
+<div class="space-y-space-md">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary mt-0.5 shrink-0" data-icon="location_on">location_on</span>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface">Address</p>
+<p class="text-body-md font-body-md text-on-surface-variant">Oxford Street (Opposite Woodin), Osu, Accra, Ghana</p>
+<p class="text-body-sm font-body-sm text-secondary font-medium mt-0.5">Near Danquah Circle, 2 mins from Osu Mall.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary mt-0.5 shrink-0" data-icon="schedule">schedule</span>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface">Operating Hours</p>
+<p class="text-body-md font-body-md text-on-surface-variant">Monday – Saturday: 9:00 AM – 7:00 PM</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Sunday: Closed (Atelier Private Fittings by Request)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Integrated Visual Map Card -->
+<div class="relative w-full h-44 bg-surface-variant border-t border-b border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Graphic map visualization showing Oxford Street in Osu Accra near Danquah Circle and Osu Mall. The map is rendered in an elegant minimalist aesthetic using warm sand tones, terracotta street markings, and an artisanal marker pin emphasizing Outfit Fashion flagship store." data-location="Accra, Ghana" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdoRkhwdjBQX8rtMc3ql7gD4n6tsHU3XxvX5mJhmBOXP2ZYniaFP5_5BywSsLhGIemPMI6oBsuRMZQZ6jx6phOJXusyLeRTAl0jSgTtgXje2LxDw1vxE463tvsI29OdaQABiwK8fIUAsbrV8y2MhMzxcSdo8m0q9Tmvi1cWuVarqe4p3L9Yzbd5dCRhnpZTqh3jEfylGjLsxC4rJjUAdvkoF1h49uVqRb7cZKdAwOXkVBrI4LFTDymFQ"/>
+<div class="absolute inset-0 bg-primary/10 pointer-events-none"></div>
+<div class="absolute bottom-3 left-3 bg-surface/95 px-3 py-1.5 rounded border border-outline-variant flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="pin_drop" style="font-variation-settings: 'FILL' 1;">pin_drop</span>
+<span class="text-label-md font-label-md font-bold text-on-surface">Oxford St, Osu</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-low">
+<a class="w-full min-h-[48px] px-space-lg rounded-lg bg-surface border-2 border-primary text-primary hover:bg-primary hover:text-on-primary transition-colors duration-150 flex items-center justify-center gap-space-sm text-label-lg font-label-lg active:scale-98" href="https://maps.google.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined" data-icon="directions">directions</span>
+<span>Get Google Maps Directions</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Contact & Concierge Section -->
+<section class="px-margin py-space-md">
+<div class="mb-space-sm">
+<span class="text-label-md font-label-md uppercase tracking-wider text-primary font-bold">Personal Assistance</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Contact &amp; Concierge</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Direct channels for expedited fitting appointments, bridal consultations, and courier tracking.</p>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- WhatsApp Direct Card (Primary Action) -->
+<a class="min-h-[56px] p-space-md bg-tertiary text-on-tertiary rounded-lg flex items-center justify-between shadow-sm active:scale-98 transition-transform" href="https://wa.me/233240001234" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<div>
+<p class="text-label-lg font-label-lg font-bold">Chat with Boutique Concierge</p>
+<p class="text-body-sm font-body-sm text-tertiary-fixed font-medium">+233 24 000 1234 • Avg response: 5 mins</p>
+</div>
+</div>
+<span class="material-symbols-outlined shrink-0" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<!-- Phone Direct Card -->
+<a class="min-h-[56px] p-space-md bg-surface-container border border-outline-variant rounded-lg flex items-center justify-between hover:bg-surface-container-high transition-colors active:scale-98" href="tel:+233240001234">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined" data-icon="call" style="font-variation-settings: 'FILL' 1;">call</span>
+</div>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface font-bold">Direct Phone Call</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">+233 24 000 1234 (Kumasi &amp; Accra Lines)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="phone_forwarded">phone_forwarded</span>
+</a>
+<!-- Email Card -->
+<a class="min-h-[56px] p-space-md bg-surface-container border border-outline-variant rounded-lg flex items-center justify-between hover:bg-surface-container-high transition-colors active:scale-98" href="mailto:concierge@outfitfashion.com">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined" data-icon="mail" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface font-bold">Email Inquiries</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">concierge@outfitfashion.com</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="outgoing_mail">outgoing_mail</span>
+</a>
+</div>
+</section>
+<!-- Quick Inquiry Form -->
+<section class="px-margin py-space-md">
+<div class="bg-surface border border-outline-variant rounded-xl p-space-lg shadow-sm">
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-1">Quick Atelier Inquiry</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-space-lg">Leave a note for custom drapes, bridal party sizing, or private showroom walk-throughs.</p>
+<form class="space-y-space-md" id="inquiryForm" onsubmit="event.preventDefault(); alert('Medaase! Your message has reached our Osu Atelier team. We will WhatsApp or call you shortly.');">
+<!-- Name Field -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1" for="fullName">Full Name</label>
+<input class="w-full h-12 px-space-md bg-surface-container-lowest border border-outline-variant rounded text-on-surface focus:outline-none focus:border-primary-container transition-colors text-body-md font-body-md" id="fullName" placeholder="e.g. Akosua Mensah" required="" type="text"/>
+</div>
+<!-- Phone/WhatsApp Number -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1" for="contactNumber">Phone / WhatsApp Number</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-label-md font-label-md text-on-surface-variant">
+                🇬🇭 +233
+              </div>
+<input class="w-full h-12 pl-20 pr-space-md bg-surface-container-lowest border border-outline-variant rounded text-on-surface focus:outline-none focus:border-primary-container transition-colors text-body-md font-body-md" id="contactNumber" placeholder="24 123 4567" required="" type="tel"/>
+</div>
+</div>
+<!-- Subject Field -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1" for="inquirySubject">Subject</label>
+<select class="w-full h-12 px-space-md bg-surface-container-lowest border border-outline-variant rounded text-on-surface focus:outline-none focus:border-primary-container transition-colors text-body-md font-body-md" id="inquirySubject">
+<option value="Bespoke Fitting">Bespoke Fitting (Accra Atelier)</option>
+<option value="Order Inquiry">Order Inquiry &amp; Dispatch</option>
+<option value="Wholesale">Wholesale &amp; Diaspora Export</option>
+<option value="Other">General Stylist Inquiry</option>
+</select>
+</div>
+<!-- Message Field -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1" for="userMessage">Message</label>
+<textarea class="w-full p-space-md bg-surface-container-lowest border border-outline-variant rounded text-on-surface focus:outline-none focus:border-primary-container transition-colors text-body-md font-body-md resize-none" id="userMessage" placeholder="Tell us your measurements, preferred fabrics, or event timeline..." required="" rows="4"></textarea>
+</div>
+<!-- Submit Button -->
+<button class="w-full min-h-[48px] px-space-lg rounded bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-sm shadow-sm active:scale-98 transition-all" type="submit">
+<span class="material-symbols-outlined text-lg" data-icon="send">send</span>
+<span>Send Message</span>
+</button>
+</form>
+</div>
+</section>
+<!-- Brand Footer -->
+<footer class="px-margin pt-space-lg pb-space-md text-center bg-surface-container-low border-t border-outline-variant mt-space-lg">
+<div class="mb-space-sm">
+<span class="font-display-hero-mobile text-headline-sm font-headline-sm tracking-wider uppercase text-primary">OUTFIT</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Accra • Kumasi • Worldwide Delivery</p>
+</div>
+<div class="flex justify-center gap-space-lg py-space-sm text-label-md font-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="hover:text-primary transition-colors" href="#">TikTok</a>
+<a class="hover:text-primary transition-colors" href="#">WhatsApp</a>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-space-sm">
+        © 2025 Outfit Fashion Ghana. Handcrafted in West Africa.
+      </p>
+</footer>
+</main>
+<!-- Docked Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-xs py-1 bg-surface min-h-[48px] pb-safe shadow-[0px_8px_24px_-4px_rgba(30,26,23,0.08)]">
+<!-- Tab 1: Shop -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95 flex-1" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="text-label-md font-label-md mt-0.5">Shop</span>
+</a>
+<!-- Tab 2: Catalog -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95 flex-1" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-label-md font-label-md mt-0.5">Catalog</span>
+</a>
+<!-- Tab 3: Lookbook -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95 flex-1" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-label-md font-label-md mt-0.5">Lookbook</span>
+</a>
+<!-- Tab 4: Saved -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95 flex-1" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="text-label-md font-label-md mt-0.5">Saved</span>
+</a>
+<!-- Tab 5: Cart -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95 flex-1" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="text-label-md font-label-md mt-0.5">Cart</span>
+</a>
+</nav>
+<script>
+    // Lightweight Drawer Micro-interactions
+    const openDrawerBtn = document.getElementById('openDrawer');
+    const closeDrawerBtn = document.getElementById('closeDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+
+    function toggleDrawer(show) {
+      if (show) {
+        drawerOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawerOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (openDrawerBtn && closeDrawerBtn && drawerOverlay) {
+      openDrawerBtn.addEventListener('click', () => toggleDrawer(true));
+      closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+      drawerOverlay.addEventListener('click', (e) => {
+        if (e.target === drawerOverlay) toggleDrawer(false);
+      });
+    }
+  </script>
+</body></html>

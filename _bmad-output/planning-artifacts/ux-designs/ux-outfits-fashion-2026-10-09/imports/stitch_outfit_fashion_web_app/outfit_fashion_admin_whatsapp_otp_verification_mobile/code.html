@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Outfit Fashion — Admin WhatsApp OTP Verification</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#ffdbce",
+            "secondary-fixed": "#ffdeae",
+            "on-tertiary-fixed": "#002110",
+            "surface-bright": "#fff8f5",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#604100",
+            "outline-variant": "#dbc1b8",
+            "surface": "#fff8f5",
+            "surface-container-highest": "#eae1db",
+            "on-background": "#1f1b18",
+            "tertiary-fixed": "#b0f1c5",
+            "on-surface": "#1f1b18",
+            "tertiary": "#2c6947",
+            "inverse-primary": "#ffb59a",
+            "primary-fixed-dim": "#ffb59a",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#fdba45",
+            "on-tertiary-fixed-variant": "#0f5131",
+            "surface-container-low": "#fbf2ec",
+            "on-secondary": "#ffffff",
+            "primary": "#994522",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#281900",
+            "on-secondary-container": "#6f4b00",
+            "surface-container-high": "#f0e6e1",
+            "secondary": "#7f5700",
+            "outline": "#88726b",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#342f2c",
+            "surface-tint": "#994623",
+            "error": "#ba1a1a",
+            "tertiary-container": "#46835e",
+            "on-tertiary-container": "#000602",
+            "on-primary-fixed-variant": "#7b2f0d",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#ffffff",
+            "background": "#fff8f5",
+            "surface-variant": "#eae1db",
+            "secondary-container": "#fdba45",
+            "surface-container": "#f6ece7",
+            "primary-container": "#b85d38",
+            "tertiary-fixed-dim": "#95d5aa",
+            "surface-dim": "#e1d8d3",
+            "on-surface-variant": "#55433c",
+            "inverse-on-surface": "#f9efe9",
+            "on-primary-fixed": "#370e00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin-desktop": "2.5rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "gutter-desktop": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "display-hero-mobile": [
+              "Playfair Display"
+            ],
+            "title-md": [
+              "Plus Jakarta Sans"
+            ],
+            "display-hero": [
+              "Playfair Display"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "label-currency": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "label-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ]
+          },
+          "fontSize": {
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-hero-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "700"
+              }
+            ],
+            "title-md": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "700"
+              }
+            ],
+            "display-hero": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-currency": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "34px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    @keyframes subtle-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.96); }
+    }
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary min-h-screen flex flex-col items-center justify-start">
+<!-- Mobile Frame Container (Strict 390px-440px Handheld Width) -->
+<div class="w-full max-w-md bg-surface min-h-screen flex flex-col justify-between border-x border-outline-variant/30 shadow-[0px_8px_24px_-4px_rgba(30,26,23,0.08)] relative">
+<!-- Top Status & Terminal Security Bar -->
+<header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md px-margin pt-4 pb-3 border-b border-outline-variant/40">
+<div class="flex items-center justify-between">
+<!-- Back Navigation to PIN screen -->
+<button aria-label="Back to Staff PIN" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150 py-1 min-h-[48px] -ml-2 px-2" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span class="font-label-md text-label-md">Staff PIN</span>
+</button>
+<!-- Live Terminal Identifier Badge -->
+<div class="inline-flex items-center gap-1.5 bg-surface-container-high px-2.5 py-1 rounded-full border border-outline-variant/50">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium tracking-wide">POS-04 • OSU</span>
+</div>
+<!-- 2FA Security Pill -->
+<div class="flex items-center gap-1 text-tertiary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span>2FA</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas: Linear Transactional Task (Bottom Navigation Suppressed) -->
+<main class="flex-1 px-margin pt-5 pb-8 flex flex-col gap-6">
+<!-- Hero Header & Identity Verification Block -->
+<section class="flex flex-col items-center text-center">
+<!-- Brand / WhatsApp Hybrid Emblem -->
+<div class="relative mb-3">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[34px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center border-2 border-surface shadow-xs">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+</div>
+<!-- Section Titles in Playfair Display -->
+<div class="inline-block px-2.5 py-0.5 mb-2 bg-secondary-fixed text-on-secondary-fixed rounded-full font-label-md text-label-md tracking-wider">
+          OUTFIT ACCRA &amp; KUMASI
+        </div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-semibold tracking-tight">
+          WhatsApp Verification
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-[320px]">
+          We sent a 6-digit one-time passcode to <strong class="font-bold text-on-surface">Kofi Mensah</strong>'s registered line:
+        </p>
+<!-- Recipient & Change Action Strip -->
+<div class="mt-2.5 inline-flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg border border-outline-variant/60">
+<span class="material-symbols-outlined text-tertiary text-[18px]">verified_user</span>
+<span class="font-title-md text-body-md text-on-surface font-bold tracking-tight">+233 24 889 1234</span>
+<span class="text-outline-variant text-body-sm">•</span>
+<button class="font-label-md text-label-md text-primary font-bold hover:underline min-h-[48px] flex items-center" type="button">
+            Not Kofi?
+          </button>
+</div>
+</section>
+<!-- Auto-Fill / Official WhatsApp Bot Notice Card -->
+<section class="bg-surface-container-low border border-outline-variant/70 rounded-xl p-3.5 flex items-start gap-3">
+<div class="w-7 h-7 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed-variant flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Official Outfit Fashion Bot</span>
+<span class="font-label-md text-label-md text-tertiary font-bold tracking-wide">VERIFIED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+            Check WhatsApp app for dispatch token. Code expires in <span class="font-semibold text-primary">09:58</span>.
+          </p>
+</div>
+</section>
+<!-- 6-Digit OTP Interactive Matrix -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<label class="font-label-md text-label-md text-on-surface-variant tracking-wider uppercase">
+            Passcode (6 Digits)
+          </label>
+<span class="font-label-md text-label-md text-tertiary flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Auto-fill active
+          </span>
+</div>
+<!-- Digit Cells: 3 Filled, 1 Active blinking cursor, 2 Unfilled -->
+<div aria-label="One-Time Passcode Input" class="grid grid-cols-6 gap-2 w-full justify-between" role="group">
+<!-- Box 1: Filled -->
+<div class="h-14 bg-surface-container-lowest border-2 border-primary-container rounded-lg flex items-center justify-center shadow-xs transition-all">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">4</span>
+</div>
+<!-- Box 2: Filled -->
+<div class="h-14 bg-surface-container-lowest border-2 border-primary-container rounded-lg flex items-center justify-center shadow-xs transition-all">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">8</span>
+</div>
+<!-- Box 3: Filled -->
+<div class="h-14 bg-surface-container-lowest border-2 border-primary-container rounded-lg flex items-center justify-center shadow-xs transition-all">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">2</span>
+</div>
+<!-- Box 4: Active with Blinking Cursor -->
+<div class="h-14 bg-surface-container-lowest border-2 border-primary ring-2 ring-primary-fixed rounded-lg flex items-center justify-center shadow-sm relative">
+<span class="w-0.5 h-6 bg-primary cursor-blink rounded-full"></span>
+</div>
+<!-- Box 5: Unfilled Pending -->
+<div class="h-14 bg-surface-container-low border border-outline-variant rounded-lg flex items-center justify-center transition-all">
+<span class="w-2 h-2 rounded-full bg-outline-variant/60"></span>
+</div>
+<!-- Box 6: Unfilled Pending -->
+<div class="h-14 bg-surface-container-low border border-outline-variant rounded-lg flex items-center justify-center transition-all">
+<span class="w-2 h-2 rounded-full bg-outline-variant/60"></span>
+</div>
+</div>
+<div class="flex items-center justify-center gap-1.5 text-on-surface-variant font-label-md text-label-md pt-1">
+<span class="material-symbols-outlined text-[15px]">enhanced_encryption</span>
+<span>End-to-end encrypted session token</span>
+</div>
+</section>
+<!-- Quick Action CTA Buttons -->
+<section class="flex flex-col gap-3 pt-2">
+<!-- Primary Action: Verify Button -->
+<button class="w-full h-12 min-h-[48px] bg-primary text-on-primary font-label-lg text-label-lg font-bold rounded-lg shadow-sm hover:bg-primary-container active:scale-98 transition-all duration-150 flex items-center justify-center gap-2" type="button">
+<span>Verify &amp; Access Boutique Portal</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- WhatsApp Quick-Open Fallback Action -->
+<button class="w-full h-12 min-h-[48px] bg-tertiary text-on-tertiary font-label-lg text-label-lg font-bold rounded-lg hover:bg-tertiary-container active:scale-98 transition-all duration-150 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">open_in_new</span>
+<span>Launch WhatsApp App</span>
+</button>
+<!-- Resend and Fallback Channels Block -->
+<div class="bg-surface-container-low border border-outline-variant/60 rounded-xl p-3 flex flex-col gap-2.5 mt-1">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Didn't receive the code?</span>
+<span class="font-label-md text-label-md text-outline font-semibold">Resend in 00:42</span>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<!-- Secondary Channel: SMS -->
+<button class="min-h-[48px] px-3 py-2 border border-outline-variant bg-surface rounded-lg font-label-md text-label-md text-on-surface font-semibold hover:border-primary active:scale-95 transition-all flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">sms</span>
+<span>Send via SMS</span>
+</button>
+<!-- Secondary Channel: Voice Call -->
+<button class="min-h-[48px] px-3 py-2 border border-outline-variant bg-surface rounded-lg font-label-md text-label-md text-on-surface font-semibold hover:border-primary active:scale-95 transition-all flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">phone_in_talk</span>
+<span>Call WhatsApp</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Staff Support & Atelier Fallback Accordion / Card -->
+<section class="border border-outline-variant/60 bg-surface-container rounded-xl p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">support_agent</span>
+<span class="font-title-md text-title-md text-on-surface">Atelier Floor Assistance</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface px-2 py-0.5 rounded border border-outline-variant/40">
+            Hub Desk
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Having network delays on MTN or Telecel? Reach head administrator directly:
+        </p>
+<div class="flex flex-col gap-2">
+<!-- Contact Boutique Owner (Ama) -->
+<a class="min-h-[48px] px-3 py-2 bg-surface-container-lowest border border-outline-variant/70 rounded-lg flex items-center justify-between hover:border-primary transition-colors" href="#">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold font-title-md text-body-sm">
+                AO
+              </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold leading-tight">Ama Osei (Creative Director)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Direct WhatsApp Verification Grant</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[18px]">chat</span>
+</a>
+<!-- Switch to Another Staff Member -->
+<button class="min-h-[48px] w-full py-2 px-3 border border-dashed border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-primary active:scale-95 transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">switch_account</span>
+<span>Switch Staff Account (Abena / Kwesi)</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Terminal Footer & Audit Compliance -->
+<footer class="bg-surface-container-high/60 border-t border-outline-variant/40 px-margin py-4 text-center flex flex-col items-center gap-1.5">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-tertiary">lock</span>
+<span>Encrypted Accra Osu Hub Terminal</span>
+<span>•</span>
+<span>SSL 256-Bit</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant/80">
+        Outfit Fashion Ghana Limited • Kumasi &amp; Accra Hubs © 2025
+      </p>
+</footer>
+</div>
+<script>
+    // Lightweight interactive simulation for OTP typing feel
+    document.addEventListener('DOMContentLoaded', () => {
+      // Simulate input click focus
+      const otpContainer = document.querySelector('[role="group"]');
+      if (otpContainer) {
+        otpContainer.addEventListener('click', () => {
+          // Subtle touch feedback
+          otpContainer.classList.add('scale-[0.99]');
+          setTimeout(() => otpContainer.classList.remove('scale-[0.99]'), 120);
+        });
+      }
+    });
+  </script>
+</body></html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Staff Portal PIN Authentication | Outfit Fashion Accra</title>
+<!-- Material Symbols & Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Injected Tailwind Design Tokens -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#7b2f0d",
+            "secondary-fixed": "#ffdeae",
+            "surface-dim": "#e1d8d3",
+            "on-secondary-container": "#6f4b00",
+            "surface-variant": "#eae1db",
+            "surface-container-low": "#fbf2ec",
+            "on-tertiary-fixed-variant": "#0f5131",
+            "inverse-surface": "#342f2c",
+            "on-error": "#ffffff",
+            "outline": "#88726b",
+            "on-secondary-fixed": "#281900",
+            "on-surface": "#1f1b18",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#370e00",
+            "surface": "#fff8f5",
+            "primary-fixed-dim": "#ffb59a",
+            "inverse-primary": "#ffb59a",
+            "on-primary-container": "#ffffff",
+            "on-secondary-fixed-variant": "#604100",
+            "secondary-fixed-dim": "#fdba45",
+            "tertiary-fixed-dim": "#95d5aa",
+            "primary-container": "#b85d38",
+            "surface-tint": "#994623",
+            "on-secondary": "#ffffff",
+            "surface-container": "#f6ece7",
+            "outline-variant": "#dbc1b8",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#002110",
+            "on-surface-variant": "#55433c",
+            "primary": "#994522",
+            "background": "#fff8f5",
+            "surface-container-high": "#f0e6e1",
+            "inverse-on-surface": "#f9efe9",
+            "tertiary-fixed": "#b0f1c5",
+            "on-background": "#1f1b18",
+            "secondary-container": "#fdba45",
+            "primary-fixed": "#ffdbce",
+            "tertiary-container": "#46835e",
+            "surface-container-highest": "#eae1db",
+            "surface-bright": "#fff8f5",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "tertiary": "#2c6947",
+            "secondary": "#7f5700",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#000602"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter-desktop": "1.5rem",
+            "margin": "1rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin-desktop": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Playfair Display"],
+            "display-hero": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-currency": ["Plus Jakarta Sans"],
+            "headline-lg": ["Playfair Display"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Playfair Display"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Playfair Display"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-currency": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .tap-press:active {
+      transform: scale(0.94);
+    }
+    @keyframes pulse-subtle {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.8; }
+    }
+    .pulse-dot {
+      animation: pulse-subtle 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-fixed min-h-full flex flex-col justify-between">
+<!-- Semantic Shell Suppression Rule Applied: Transactional / Linear Login Screen requires focused Canvas (No global BottomNavBar/Drawer) -->
+<!-- Top Navigation & Brand Header -->
+<header class="w-full max-w-md mx-auto pt-space-md px-margin flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-primary transition-colors py-1 group" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-0.5 transition-transform" data-icon="arrow_back">arrow_back</span>
+<span class="font-label-md text-label-md">Return to Storefront</span>
+</a>
+<!-- Terminal Security Mini-Pill -->
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/60">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Terminal POS 04</span>
+</div>
+</div>
+<!-- Atelier Brand Monogram & Seal -->
+<div class="text-center pt-space-xs pb-space-xs">
+<div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-fixed text-primary mb-2 shadow-sm border border-outline-variant/40">
+<span class="material-symbols-outlined text-2xl" data-icon="styler">styler</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">OUTFIT BOUTIQUE</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Atelier Staff &amp; Management Portal</p>
+<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/50">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="lock" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-body-sm text-body-sm text-[11px] font-medium tracking-wide">Encrypted Access • Osu &amp; Kumasi Hubs</span>
+</div>
+</div>
+</header>
+<!-- Main Interaction Canvas (Tactile Mobile Card Container) -->
+<main class="w-full max-w-md mx-auto px-margin flex-1 flex flex-col justify-center py-space-sm">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/70 shadow-[0px_8px_24px_-4px_rgba(30,26,23,0.08)] p-space-md sm:p-space-lg flex flex-col gap-space-md">
+<!-- Staff Profile Quick-Switch Carousel / Segment -->
+<section aria-label="Active Staff Profile">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Selected Personnel</span>
+<button class="font-label-md text-label-md text-primary font-bold hover:underline" type="button">
+            Switch Staff
+          </button>
+</div>
+<div class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-low border border-outline-variant/50">
+<!-- Manager Avatar with Gold Accent Ring -->
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-secondary-container">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of a distinguished African boutique store manager with a warm confident expression, wearing modern bespoke Ghanaian tailored linen attire in an upscale sunlit fashion showroom with textured warm clay terracotta walls and soft organic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoOKfT5SodrfxORSZ11NV9i_4ngBTQU_Cv_8VVy7Q3C7jsW33yQYEjsP2IYU9-S1ZFiky7MjUek8wsquuEppdrKObRBIsJOOpdl7jL0nER0BNKjyLQfoZZQZ6NG0VyZXdai5YvtvwgbZI3CW9LQHZ-GmsB4hBjkA6US3ToATm-2LeOOd9qaQFT9S75D0jdjonTKE3w763x3rHujG10bqus23fSqD_3ngOCgoujzXX9NMV5bPoxAFg1GA"/>
+</div>
+<div class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-tertiary border-2 border-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-tertiary" data-icon="check">check</span>
+</div>
+</div>
+<!-- Personnel Info -->
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-title-md truncate text-on-surface">Kofi Mensah</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-md bg-secondary-fixed text-on-secondary-fixed shrink-0">Osu Hub</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Boutique Store Manager • Shift #1</p>
+</div>
+<!-- Quick Switcher Trigger Icon -->
+<button class="shrink-0 p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-surface-container transition-colors" title="Change Staff Account" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="unfold_more">unfold_more</span>
+</button>
+</div>
+</section>
+<!-- PIN Code Display & Indicator -->
+<section aria-label="PIN Entry Status" class="flex flex-col items-center text-center pt-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Enter Staff 4-Digit PIN</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Quick POS checkout &amp; dispatch terminal access</p>
+<!-- 4 Tactile Indicator Dots -->
+<div aria-live="polite" class="flex items-center justify-center gap-4 my-space-md" id="pin-dots-container">
+<!-- Dot 1: Filled -->
+<div class="w-4 h-4 rounded-full bg-primary-container shadow-sm border border-primary"></div>
+<!-- Dot 2: Filled -->
+<div class="w-4 h-4 rounded-full bg-primary-container shadow-sm border border-primary"></div>
+<!-- Dot 3: Filled -->
+<div class="w-4 h-4 rounded-full bg-primary-container shadow-sm border border-primary"></div>
+<!-- Dot 4: Active Pulse Empty -->
+<div class="w-4 h-4 rounded-full border-2 border-primary-container bg-surface-container pulse-dot"></div>
+</div>
+</section>
+<!-- Tactile 3x4 Numeric Keypad with 56px+ Targets for Handheld Use -->
+<section aria-label="Numeric Keypad" class="w-full">
+<div class="grid grid-cols-3 gap-2.5 sm:gap-3 justify-items-stretch">
+<!-- Row 1 -->
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">1</span>
+<span class="font-body-sm text-body-sm text-[10px] text-on-surface-variant/80 tracking-widest mt-0.5">•</span>
+</button>
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">2</span>
+<span class="font-label-md text-label-md text-[9px] text-on-surface-variant font-semibold tracking-wider uppercase mt-0.5">ABC</span>
+</button>
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">3</span>
+<span class="font-label-md text-label-md text-[9px] text-on-surface-variant font-semibold tracking-wider uppercase mt-0.5">DEF</span>
+</button>
+<!-- Row 2 -->
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">4</span>
+<span class="font-label-md text-label-md text-[9px] text-on-surface-variant font-semibold tracking-wider uppercase mt-0.5">GHI</span>
+</button>
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">5</span>
+<span class="font-label-md text-label-md text-[9px] text-on-surface-variant font-semibold tracking-wider uppercase mt-0.5">JKL</span>
+</button>
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">6</span>
+<span class="font-label-md text-label-md text-[9px] text-on-surface-variant font-semibold tracking-wider uppercase mt-0.5">MNO</span>
+</button>
+<!-- Row 3 -->
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">7</span>
+<span class="font-label-md text-label-md text-[9px] text-on-surface-variant font-semibold tracking-wider uppercase mt-0.5">PQRS</span>
+</button>
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">8</span>
+<span class="font-label-md text-label-md text-[9px] text-on-surface-variant font-semibold tracking-wider uppercase mt-0.5">TUV</span>
+</button>
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">9</span>
+<span class="font-label-md text-label-md text-[9px] text-on-surface-variant font-semibold tracking-wider uppercase mt-0.5">WXYZ</span>
+</button>
+<!-- Row 4: Biometrics, Zero, Clear -->
+<button aria-label="Biometric Verification" class="tap-press min-h-[58px] rounded-lg bg-surface-container-high/60 hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all text-primary active:bg-primary-fixed" type="button">
+<span class="material-symbols-outlined text-[26px]" data-icon="fingerprint">fingerprint</span>
+<span class="font-label-md text-label-md text-[9px] font-semibold text-primary mt-0.5">Touch ID</span>
+</button>
+<button class="tap-press min-h-[58px] rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all shadow-sm active:bg-primary-fixed" type="button">
+<span class="font-title-md text-title-md text-on-surface font-bold text-xl leading-none">0</span>
+<span class="font-label-md text-label-md text-[9px] text-on-surface-variant font-semibold mt-0.5">+</span>
+</button>
+<button aria-label="Delete last digit" class="tap-press min-h-[58px] rounded-lg bg-surface-container-high/60 hover:bg-surface-container border border-outline-variant/60 flex flex-col items-center justify-center transition-all text-on-surface-variant active:text-error" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="backspace">backspace</span>
+<span class="font-label-md text-label-md text-[9px] font-semibold text-on-surface-variant mt-0.5">Clear</span>
+</button>
+</div>
+</section>
+<!-- Alternative Verification & Assistance Actions -->
+<section class="flex flex-col gap-2.5 pt-space-xs border-t border-outline-variant/40">
+<!-- WhatsApp Direct OTP Action (Tailored for Ghana Commerce) -->
+<button class="tap-press w-full min-h-[48px] px-space-md py-2.5 rounded-lg bg-tertiary text-on-tertiary hover:bg-tertiary-container transition-all flex items-center justify-center gap-2 shadow-sm font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat">chat</span>
+<span>Verify via WhatsApp OTP</span>
+<span class="text-[11px] opacity-80 font-normal ml-0.5">(+233 24 ••• 1234)</span>
+</button>
+<!-- Forgot PIN / Help Row -->
+<div class="flex items-center justify-between text-center px-1">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-1" href="#">
+            Forgot PIN / Locked?
+          </a>
+<span class="text-outline-variant">•</span>
+<a class="font-label-md text-label-md text-primary font-bold hover:underline py-1 flex items-center gap-1" href="tel:+233200112233">
+<span class="material-symbols-outlined text-[15px]" data-icon="call">call</span>
+<span>Contact Owner</span>
+</a>
+</div>
+</section>
+</div>
+</main>
+<!-- Security & Terminal Metadata Footer -->
+<footer class="w-full max-w-md mx-auto px-margin pb-space-md pt-space-xs text-center">
+<div class="p-space-sm rounded-lg bg-surface-container-low border border-outline-variant/40 flex flex-col gap-1.5">
+<div class="flex items-center justify-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-tertiary" data-icon="sync">sync</span>
+<span class="font-label-md text-label-md font-semibold text-[11px]">MoMo Till API Sync Active</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-[11px]">SSL 256-Bit</span>
+</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant/80 border-t border-outline-variant/30 pt-1.5 px-1 font-body-sm text-body-sm">
+<span>Terminal ID: <strong class="text-on-surface font-semibold">ACC-OSU-POS-04</strong></span>
+<a class="text-primary hover:underline font-label-md text-label-md text-[11px]" href="#">IT Concierge Help</a>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-[10px] text-on-surface-variant/70 mt-2">
+      Outfit Fashion Ghana © 2024 • Accra &amp; Kumasi Ateliers • Authorized Personnel Only
+    </p>
+</footer>
+</body></html>

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Outfit Fashion Ghana — Admin Operations &amp; Orders Dispatch</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration verbatim from Design System -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#ffb59a",
+            "surface-container-low": "#fbf2ec",
+            "inverse-on-surface": "#f9efe9",
+            "tertiary-container": "#46835e",
+            "surface": "#fff8f5",
+            "on-secondary-container": "#6f4b00",
+            "on-surface-variant": "#55433c",
+            "surface-bright": "#fff8f5",
+            "tertiary": "#2c6947",
+            "on-background": "#1f1b18",
+            "on-primary-fixed": "#370e00",
+            "secondary-fixed-dim": "#fdba45",
+            "on-error-container": "#93000a",
+            "background": "#fff8f5",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1f1b18",
+            "secondary-container": "#fdba45",
+            "primary-fixed": "#ffdbce",
+            "primary-container": "#b85d38",
+            "on-tertiary-fixed": "#002110",
+            "surface-variant": "#eae1db",
+            "on-tertiary-container": "#000602",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#ffdeae",
+            "on-primary-fixed-variant": "#7b2f0d",
+            "primary-fixed-dim": "#ffb59a",
+            "inverse-surface": "#342f2c",
+            "outline-variant": "#dbc1b8",
+            "surface-container-highest": "#eae1db",
+            "on-primary-container": "#ffffff",
+            "on-error": "#ffffff",
+            "outline": "#88726b",
+            "on-secondary-fixed": "#281900",
+            "surface-dim": "#e1d8d3",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#604100",
+            "secondary": "#7f5700",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#994522",
+            "on-tertiary-fixed-variant": "#0f5131",
+            "tertiary-fixed": "#b0f1c5",
+            "surface-container": "#f6ece7",
+            "tertiary-fixed-dim": "#95d5aa",
+            "surface-tint": "#994623",
+            "surface-container-high": "#f0e6e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin-desktop": "2.5rem",
+            "margin": "1rem",
+            "gutter-desktop": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "label-currency": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Playfair Display"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "label-md": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "display-hero": ["Playfair Display"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-currency": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Custom scrollbar for operations view */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fbf2ec;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #dbc1b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #88726b;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- ============================================================== -->
+<!-- 1. LEFT NAVIGATION SIDEBAR (Admin Navigation Drawer Blueprint) -->
+<!-- ============================================================== -->
+<aside class="w-72 shrink-0 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between h-screen sticky top-0 z-30 select-none">
+<!-- Top Brand & Atelier Identity -->
+<div class="p-space-lg border-b border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-headline-sm text-headline-sm shadow-sm">
+          O
+        </span>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-primary tracking-wide leading-none">OUTFIT BOUTIQUE</h1>
+</div>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1 mt-1 pl-9">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+        Accra Atelier &amp; Kumasi Hub
+      </p>
+</div>
+<!-- Navigation Drawer Links -->
+<nav class="p-space-md flex-1 overflow-y-auto space-y-1">
+<div class="px-space-md py-1">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Operations Hub</span>
+</div>
+<!-- Item 1: Active Orders & Dispatch -->
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg bg-primary-fixed text-on-primary-fixed font-title-md text-title-md border border-outline-variant/50 transition-colors shadow-xs" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-lg text-label-lg">Orders &amp; Dispatch</span>
+</div>
+<span class="bg-primary text-on-primary font-label-md text-label-md px-2 py-0.5 rounded-full text-xs font-bold">3 New</span>
+</a>
+<!-- Item 2: Inventory & SKUs -->
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-lg text-label-lg group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline group-hover:text-primary text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span>Inventory SKUs</span>
+</div>
+<span class="bg-surface-container text-on-surface-variant font-label-md text-label-md px-1.5 py-0.5 rounded text-xs">150</span>
+</a>
+<!-- Item 3: Daily Financial Reconciliation -->
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-lg text-label-lg group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline group-hover:text-primary text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>MoMo Till &amp; Reconcile</span>
+</div>
+</a>
+<!-- Item 4: Lookbook & Content CMS -->
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-lg text-label-lg group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline group-hover:text-primary text-[20px]" data-icon="photo_library">photo_library</span>
+<span>Lookbook Curations</span>
+</div>
+</a>
+<!-- Item 5: Customer Messages -->
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-lg text-label-lg group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline group-hover:text-primary text-[20px]" data-icon="chat">chat</span>
+<span>Customer Concierge</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</a>
+<!-- Item 6: Storefront Preview -->
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-lg text-label-lg group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline group-hover:text-primary text-[20px]" data-icon="storefront">storefront</span>
+<span>Live Storefront</span>
+</div>
+</a>
+<div class="pt-4 px-space-md py-1">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">System Settings</span>
+</div>
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-lg text-label-lg group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline group-hover:text-primary text-[20px]" data-icon="settings">settings</span>
+<span>Boutique Settings</span>
+</div>
+</a>
+</nav>
+<!-- Bottom Operator Profile Card -->
+<div class="p-space-md border-t border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container border border-outline-variant/60">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container font-title-md text-title-md flex items-center justify-center">
+            KM
+          </div>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-tertiary border-2 border-surface"></span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Kofi Mensah</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Online • Accra POS-04</p>
+</div>
+<button class="text-outline hover:text-on-surface transition-colors p-1" title="Switch till session">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- ============================================================== -->
+<!-- MAIN APP CONTAINER (TopBar + Operations Canvas)                -->
+<!-- ============================================================== -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- 2. TOP BAR (Global Navigation & Operational Status) -->
+<header class="h-16 shrink-0 bg-surface border-b border-outline-variant px-space-lg flex items-center justify-between gap-space-lg shadow-sm z-20">
+<!-- Global Search Field -->
+<div class="flex-1 max-w-xl">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="search">search</span>
+<input class="w-full h-10 pl-10 pr-4 text-on-surface bg-surface-container-low border border-outline-variant rounded focus:outline-none focus:border-primary font-body-md text-body-md placeholder:text-outline/70 transition-all" placeholder="Search orders #, customer phone, Accra landmarks (e.g. American House), SKU..." type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 bg-surface-variant text-on-surface-variant px-1.5 py-0.5 rounded font-label-md text-[10px]">⌘K</span>
+</div>
+</div>
+<!-- Live Indicators & Actions Cluster -->
+<div class="flex items-center gap-space-md shrink-0">
+<!-- Live MoMo Till Status -->
+<div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md border border-tertiary/20">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>MoMo Till Sync: Connected</span>
+</div>
+<!-- Currency Badge -->
+<div class="px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-label-md text-label-md flex items-center gap-1">
+<span class="text-xs text-outline">BASE:</span>
+<span class="font-bold text-on-surface">GH₵ (GHS)</span>
+</div>
+<!-- Notification Bell -->
+<button class="relative w-10 h-10 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute 1 top-2 right-2 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
+</button>
+<div class="h-6 w-px bg-outline-variant"></div>
+<!-- Export Dispatch Manifest CTA -->
+<button class="h-10 px-3.5 rounded border border-on-surface text-on-surface hover:bg-surface-container font-label-lg text-label-lg flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="file_download">file_download</span>
+<span>Export Manifest</span>
+</button>
+<!-- New Manual Order CTA -->
+<button class="h-10 px-4 rounded bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-2 shadow-sm transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span>New Manual Order</span>
+</button>
+</div>
+</header>
+<!-- WORKSPACE CANVAS (Scrollable Master-Detail) -->
+<main class="flex-1 overflow-y-auto p-space-lg flex flex-col gap-space-lg bg-surface-container-low">
+<!-- ========================================================== -->
+<!-- 3. TOP KPI SUMMARY BENTO CARDS                            -->
+<!-- ========================================================== -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI Card 1: Today's Orders -->
+<div class="bg-surface p-space-md rounded-lg border border-outline-variant shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Today's Orders</span>
+<span class="p-1.5 rounded bg-primary-fixed text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="shopping_bag">shopping_bag</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">14 Orders</h3>
+<span class="font-label-md text-label-md text-tertiary flex items-center">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span> +18%
+              </span>
+</div>
+<div class="mt-2 pt-2 border-t border-outline-variant/50 flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span class="font-medium text-primary">3 New Unprocessed</span>
+<span>•</span>
+<span>6 Confirmed</span>
+<span>•</span>
+<span>8 Dispatched</span>
+</div>
+</div>
+</div>
+<!-- KPI Card 2: Today's Revenue & MoMo Split -->
+<div class="bg-surface p-space-md rounded-lg border border-outline-variant shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Today's Gross Sales</span>
+<span class="p-1.5 rounded bg-secondary-fixed text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="payments">payments</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<h3 class="font-label-currency text-[22px] font-bold text-on-surface">GH₵ 6,430.00</h3>
+</div>
+<div class="mt-2 pt-2 border-t border-outline-variant/50 font-body-sm text-body-sm text-on-surface-variant space-y-0.5">
+<div class="flex justify-between">
+<span>MTN MoMo Till:</span>
+<span class="font-semibold text-on-surface">GH₵ 3,120.00</span>
+</div>
+<div class="flex justify-between text-xs">
+<span>Paystack: <b class="text-on-surface">GH₵ 1,590</b></span>
+<span>Cash/COD: <b class="text-on-surface">GH₵ 990</b></span>
+</div>
+</div>
+</div>
+</div>
+<!-- KPI Card 3: Dispatch & Couriers -->
+<div class="bg-surface p-space-md rounded-lg border border-outline-variant shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Active Courier Dispatch</span>
+<span class="p-1.5 rounded bg-tertiary-fixed text-tertiary">
+<span class="material-symbols-outlined text-[18px]" data-icon="two_wheeler">two_wheeler</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">5 in Transit</h3>
+<span class="font-label-md text-label-md text-secondary">On Schedule</span>
+</div>
+<div class="mt-2 pt-2 border-t border-outline-variant/50 flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>3 Yango Express (Accra)</span>
+<span>2 VIP Kumasi Parcels</span>
+</div>
+</div>
+</div>
+<!-- KPI Card 4: Atelier Low Stock Warnings -->
+<div class="bg-surface p-space-md rounded-lg border border-outline-variant shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Atelier Fabric &amp; Stock</span>
+<span class="p-1.5 rounded bg-error-container text-error">
+<span class="material-symbols-outlined text-[18px]" data-icon="cut">content_cut</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<h3 class="font-headline-md text-headline-md text-error">5 SKUs Low</h3>
+<span class="font-label-md text-label-md text-error font-medium">Restock Cut</span>
+</div>
+<div class="mt-2 pt-2 border-t border-outline-variant/50 font-body-sm text-body-sm text-on-surface-variant flex justify-between">
+<span>Akoma Terracotta (Size M &amp; L)</span>
+<span class="text-primary font-bold cursor-pointer hover:underline">Reorder</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================== -->
+<!-- 4. SPLIT-PANE OPERATIONS & TRIAGE MASTER-DETAIL VIEW       -->
+<!-- ========================================================== -->
+<div class="grid grid-cols-12 gap-space-lg items-start flex-1">
+<!-- ======================================================== -->
+<!-- CENTER-LEFT: ORDERS TRIAGE & DATA TABLE (Col 7 / 12)    -->
+<!-- ======================================================== -->
+<section class="col-span-12 lg:col-span-7 bg-surface rounded-lg border border-outline-variant shadow-sm flex flex-col">
+<!-- Table Controls Header -->
+<div class="p-space-md border-b border-outline-variant flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Order Triage Queue</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live updates from Osu atelier storefront and Kumasi online orders</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-label-md text-label-md flex items-center gap-1 hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="tune">tune</span> Filters
+                </button>
+<button class="px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-label-md text-label-md flex items-center gap-1 hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="refresh">refresh</span>
+</button>
+</div>
+</div>
+<!-- Filter Status Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 text-nowrap">
+<button class="h-9 px-3.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+<span>All Orders</span>
+<span class="bg-primary px-1.5 py-0.2 rounded-full text-[10px]">14</span>
+</button>
+<button class="h-9 px-3 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>New</span>
+<span class="font-bold text-primary">(3)</span>
+</button>
+<button class="h-9 px-3 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span>Confirmed (6)</span>
+</button>
+<button class="h-9 px-3 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span>Dispatched (8)</span>
+</button>
+<button class="h-9 px-3 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span>Delivered (9)</span>
+</button>
+<button class="h-9 px-3 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span>Unpaid COD (2)</span>
+</button>
+</div>
+</div>
+<!-- The Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low font-label-md text-label-md text-outline">
+<th class="py-3 px-4">Order ID</th>
+<th class="py-3 px-3">Customer &amp; Landmark</th>
+<th class="py-3 px-3">Items / Fit</th>
+<th class="py-3 px-3">Total</th>
+<th class="py-3 px-3">Status</th>
+<th class="py-3 px-3 text-right">Dispatch Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-body-md">
+<!-- Row 1 (SELECTED ORDER #OF-8495) -->
+<tr class="bg-primary-fixed/25 border-l-4 border-l-primary hover:bg-primary-fixed/40 transition-colors cursor-pointer">
+<td class="py-3.5 px-4">
+<span class="font-bold text-primary font-label-lg">#OF-8495</span>
+<span class="block text-xs text-outline">12 mins ago</span>
+</td>
+<td class="py-3.5 px-3">
+<p class="font-bold text-on-surface text-sm">Nana Ama Osei</p>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary" data-icon="location_on">location_on</span>
+                      East Legon (nr American House)
+                    </p>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-block bg-surface-container text-xs px-2 py-0.5 rounded font-medium text-on-surface">2 items (M)</span>
+<span class="block text-xs text-outline truncate max-w-[130px]">Akoma Dress, Choker</span>
+</td>
+<td class="py-3.5 px-3 font-label-currency text-on-surface font-bold text-sm">
+                    GH₵ 970.00
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">
+                      Unpaid COD
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-md text-xs hover:bg-primary-container shadow-xs">
+                      Inspect
+                    </button>
+</td>
+</tr>
+<!-- Row 2: Confirmed Order -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3.5 px-4">
+<span class="font-bold text-on-surface font-label-lg">#OF-8494</span>
+<span class="block text-xs text-outline">45 mins ago</span>
+</td>
+<td class="py-3.5 px-3">
+<p class="font-bold text-on-surface text-sm">Kwesi Appiah</p>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline" data-icon="location_on">location_on</span>
+                      Airport Residential, Accra
+                    </p>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-block bg-surface-container text-xs px-2 py-0.5 rounded font-medium text-on-surface">1 item (XL)</span>
+<span class="block text-xs text-outline truncate max-w-[130px]">Kente Tuxedo Vest</span>
+</td>
+<td class="py-3.5 px-3 font-label-currency text-on-surface font-bold text-sm">
+                    GH₵ 1,450.00
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed">
+                      Paid MoMo
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<span class="text-xs text-outline font-medium">Assigned Yango</span>
+</td>
+</tr>
+<!-- Row 3: Dispatched Kumasi Parcel -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3.5 px-4">
+<span class="font-bold text-on-surface font-label-lg">#OF-8492</span>
+<span class="block text-xs text-outline">2 hrs ago</span>
+</td>
+<td class="py-3.5 px-3">
+<p class="font-bold text-on-surface text-sm">Abena Serwaa</p>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline" data-icon="location_on">location_on</span>
+                      Adum, Kumasi (VIP Hub)
+                    </p>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-block bg-surface-container text-xs px-2 py-0.5 rounded font-medium text-on-surface">3 items (S)</span>
+<span class="block text-xs text-outline truncate max-w-[130px]">Bridal Robe Set</span>
+</td>
+<td class="py-3.5 px-3 font-label-currency text-on-surface font-bold text-sm">
+                    GH₵ 2,100.00
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed">
+                      Paid Paystack
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<span class="text-xs text-tertiary font-medium">In Transit VIP</span>
+</td>
+</tr>
+<!-- Row 4: New Unprocessed Order -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3.5 px-4">
+<span class="font-bold text-on-surface font-label-lg">#OF-8491</span>
+<span class="block text-xs text-outline">3 hrs ago</span>
+</td>
+<td class="py-3.5 px-3">
+<p class="font-bold text-on-surface text-sm">Esi Badu</p>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline" data-icon="location_on">location_on</span>
+                      Cantonments, Embassy Row
+                    </p>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-block bg-surface-container text-xs px-2 py-0.5 rounded font-medium text-on-surface">1 item (Custom)</span>
+<span class="block text-xs text-outline truncate max-w-[130px]">Bespoke Wax Jumpsuit</span>
+</td>
+<td class="py-3.5 px-3 font-label-currency text-on-surface font-bold text-sm">
+                    GH₵ 850.00
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-error-container text-error">
+                      Pending MoMo
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<button class="px-2 py-1 rounded bg-surface-container border border-outline-variant font-label-md text-xs hover:border-primary">
+                      Contact
+                    </button>
+</td>
+</tr>
+<!-- Row 5: Delivered Order -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3.5 px-4">
+<span class="font-bold text-on-surface font-label-lg">#OF-8488</span>
+<span class="block text-xs text-outline">4 hrs ago</span>
+</td>
+<td class="py-3.5 px-3">
+<p class="font-bold text-on-surface text-sm">Fiifi Annan</p>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline" data-icon="location_on">location_on</span>
+                      Osu Ring Road Central
+                    </p>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-block bg-surface-container text-xs px-2 py-0.5 rounded font-medium text-on-surface">1 item (L)</span>
+<span class="block text-xs text-outline truncate max-w-[130px]">Embroidered Kaftan</span>
+</td>
+<td class="py-3.5 px-3 font-label-currency text-on-surface font-bold text-sm">
+                    GH₵ 620.00
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-surface-container text-on-surface-variant">
+                      Delivered
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<span class="text-xs text-tertiary font-medium">Completed</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-3 border-t border-outline-variant bg-surface-container-low flex items-center justify-between text-xs text-on-surface-variant">
+<span>Showing 1 to 5 of 14 orders today</span>
+<div class="flex gap-1">
+<button class="px-2 py-1 rounded bg-surface border border-outline-variant hover:bg-surface-variant disabled:opacity-50">Prev</button>
+<button class="px-2 py-1 rounded bg-primary text-on-primary font-bold">1</button>
+<button class="px-2 py-1 rounded bg-surface border border-outline-variant hover:bg-surface-variant">2</button>
+<button class="px-2 py-1 rounded bg-surface border border-outline-variant hover:bg-surface-variant">Next</button>
+</div>
+</div>
+</section>
+<!-- ======================================================== -->
+<!-- CENTER-RIGHT: ACTIVE SELECTED ORDER INSPECTION PANEL     -->
+<!-- (Order #OF-8495: Nana Ama Osei)                          -->
+<!-- ======================================================== -->
+<section class="col-span-12 lg:col-span-5 bg-surface rounded-lg border border-outline-variant shadow-md flex flex-col overflow-hidden sticky top-4">
+<!-- Inspection Panel Header -->
+<div class="p-space-md border-b border-outline-variant bg-surface-container flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary">#OF-8495</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-xs font-bold">New COD</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Received at 10:42 AM • Source: WhatsApp Web Catalog</p>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded hover:bg-surface-variant text-on-surface-variant" title="Print Dispatch Waybill">
+<span class="material-symbols-outlined text-[20px]" data-icon="print">print</span>
+</button>
+<button class="p-2 rounded hover:bg-surface-variant text-on-surface-variant" title="Close Panel">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<div class="p-space-md overflow-y-auto max-h-[calc(100vh-220px)] space-y-space-md">
+<!-- 1. Order Status Stepper -->
+<div class="bg-surface-container-low p-space-sm rounded border border-outline-variant/60">
+<p class="font-label-md text-label-md text-outline mb-2 uppercase">Fulfillment Progress</p>
+<div class="flex items-center justify-between relative px-2">
+<!-- Step 1: New (Done) -->
+<div class="flex flex-col items-center z-10">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="check">check</span>
+</div>
+<span class="text-[11px] font-bold text-primary mt-1">New</span>
+</div>
+<div class="flex-1 h-0.5 bg-primary -mt-4"></div>
+<!-- Step 2: Confirmed (Active) -->
+<div class="flex flex-col items-center z-10">
+<div class="w-6 h-6 rounded-full bg-primary ring-4 ring-primary-fixed text-on-primary flex items-center justify-center font-bold text-xs">
+                    2
+                  </div>
+<span class="text-[11px] font-bold text-on-surface mt-1">Confirmed</span>
+</div>
+<div class="flex-1 h-0.5 bg-outline-variant -mt-4"></div>
+<!-- Step 3: Dispatched -->
+<div class="flex flex-col items-center z-10">
+<div class="w-6 h-6 rounded-full bg-surface-container-high border border-outline text-outline flex items-center justify-center font-bold text-xs">
+                    3
+                  </div>
+<span class="text-[11px] text-outline mt-1">Dispatched</span>
+</div>
+<div class="flex-1 h-0.5 bg-outline-variant -mt-4"></div>
+<!-- Step 4: Delivered -->
+<div class="flex flex-col items-center z-10">
+<div class="w-6 h-6 rounded-full bg-surface-container-high border border-outline text-outline flex items-center justify-center font-bold text-xs">
+                    4
+                  </div>
+<span class="text-[11px] text-outline mt-1">Delivered</span>
+</div>
+</div>
+</div>
+<!-- 2. Customer Contact & Landmark Info -->
+<div class="p-3 bg-surface rounded border border-outline-variant space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Nana Ama Osei</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="location_on">location_on</span>
+                    East Legon, near American House, Accra
+                  </p>
+<p class="text-xs text-outline pl-5">Delivery Notes: "Gate with black solar lights, call upon arrival"</p>
+</div>
+</div>
+<!-- Quick Communication Action Buttons -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<a class="h-10 rounded border border-on-surface text-on-surface hover:bg-surface-container font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-colors" href="tel:+233248891234">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span>Call (+233 24 889 1234)</span>
+</a>
+<a class="h-10 rounded bg-tertiary text-on-tertiary hover:opacity-95 font-label-lg text-label-lg flex items-center justify-center gap-1.5 shadow-xs transition-colors" href="https://wa.me/233248891234" target="_blank">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+<span>WhatsApp Chat</span>
+</a>
+</div>
+</div>
+<!-- 3. Items Breakdown with Visual Editorial Thumbnails -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Garments &amp; Accessories (2)</span>
+<span class="font-label-md text-label-md text-tertiary font-bold">All In Stock (Atelier)</span>
+</div>
+<div class="space-y-2">
+<!-- Item 1: Terracotta Maxi Dress -->
+<div class="p-2.5 rounded bg-surface-container-low border border-outline-variant flex items-center gap-3">
+<img class="w-14 h-16 object-cover rounded border border-outline-variant shrink-0" data-alt="Editorial close-up of a luxurious terracotta maxi dress tailored from Ghanaian organic cotton and subtle brass accents, displayed under warm artisanal studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZPSgJ30P77CFK6kEYNyR9AmvyMtg7xOaOfIJKCWNtO1rqBaGwjKgwpS-zzvB9B_MjJAo4_EGIPOW-MPT_qSqqrP_ouAdh7IDDSPeXhJ7XnYIO7HQqrANksV3rpN9U0Ow1prb6j0fLGBHAYvKJWBY3Ef4NoYFZ4cRsv1yosw3coNxtB3Zv6Og7MIRK8Bw3uz4JsHm-ZG528tqkAa4KJ8vzkFHUswom2JKC-S0Ru8ajy9M8G1lih0nOKQ"/>
+<div class="flex-1 min-w-0">
+<h5 class="font-label-lg text-label-lg text-on-surface truncate">Akoma Terracotta Maxi Dress</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Size: <b>Medium (M)</b> • Color: Sun-baked Clay</p>
+<span class="text-xs text-outline">SKU: ATK-DRS-04-M</span>
+</div>
+<div class="text-right shrink-0">
+<p class="font-label-currency text-on-surface font-bold text-sm">GH₵ 720.00</p>
+<span class="text-xs text-outline">Qty: 1</span>
+</div>
+</div>
+<!-- Item 2: Brass Choker -->
+<div class="p-2.5 rounded bg-surface-container-low border border-outline-variant flex items-center gap-3">
+<img class="w-14 h-16 object-cover rounded border border-outline-variant shrink-0" data-alt="Handcrafted artisanal Ghanaian brass choker with hammered Sankofa motif resting on textured raw linen background with soft natural sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0v-zQUHfIXHzGbMKhAb4s8_BQ3KuWqGyc4TjHtKEuvgHWgYBvA2n4DdEWDemr4tAMrRp8zmLdWcUlFN3yzP285SehjMIjnuphWCKD-jf8WQKaV6Vwl1wUSy5eTXrYXjv3PBvU6zBwY1qR90zvCDG39559J1fWXjwsfJMLFav_83DncIKvwCZGP4_WDdAKQ75w30_iagst9MJC2FnegkeRZsxBWVeSyV7j1lJr4oHenbqjz2FZtIY_sw"/>
+<div class="flex-1 min-w-0">
+<h5 class="font-label-lg text-label-lg text-on-surface truncate">Sankofa Brass Choker</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Craft: <b>Hand-hammered Gold Finish</b></p>
+<span class="text-xs text-outline">SKU: ACC-SNK-01</span>
+</div>
+<div class="text-right shrink-0">
+<p class="font-label-currency text-on-surface font-bold text-sm">GH₵ 250.00</p>
+<span class="text-xs text-outline">Qty: 1</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Courier & Rider Dispatch Assignment -->
+<div class="p-3 bg-surface-container-low rounded border border-outline-variant space-y-3">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider block">Courier &amp; Logistics Assignment</span>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Select Courier / Rider</label>
+<select class="w-full h-10 px-2 text-sm bg-surface border border-outline-variant rounded focus:border-primary font-body-md text-on-surface">
+<option selected="">Yango Express — Kofi Mensah (Bike)</option>
+<option>Bolt Delivery — Emmanuel (Bike)</option>
+<option>Atelier Internal Rider — Yaw</option>
+<option>VIP Station Parcel (Kumasi Hub)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Delivery Fee (GH₵)</label>
+<input class="w-full h-10 px-3 text-sm bg-surface border border-outline-variant rounded focus:border-primary font-body-md text-on-surface font-bold" type="text" value="GH₵ 25.00"/>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant pt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="schedule">schedule</span>
+                  Estimated Transit: 35 mins
+                </span>
+<button class="text-primary font-bold hover:underline flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]" data-icon="send">send</span> Dispatch Rider Now
+                </button>
+</div>
+</div>
+<!-- 5. Payment Reconciliation Hub (MoMo / Paystack / Cash) -->
+<div class="p-3 bg-surface rounded border border-outline-variant space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Payment &amp; MoMo Till</span>
+<span class="text-xs px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-bold">Pending Collection</span>
+</div>
+<!-- Price Breakdown -->
+<div class="space-y-1 font-body-sm text-body-sm text-on-surface-variant border-b border-outline-variant pb-2">
+<div class="flex justify-between">
+<span>Subtotal (2 items)</span>
+<span class="font-semibold text-on-surface">GH₵ 970.00</span>
+</div>
+<div class="flex justify-between">
+<span>Rider Delivery (East Legon)</span>
+<span class="font-semibold text-on-surface">GH₵ 25.00</span>
+</div>
+<div class="flex justify-between text-base font-bold text-on-surface pt-1">
+<span>Total Due to Collect:</span>
+<span class="font-label-currency text-primary">GH₵ 995.00</span>
+</div>
+</div>
+<!-- Payment Action Triggers -->
+<div class="space-y-2 pt-1">
+<button class="w-full h-10 rounded bg-surface-container hover:bg-surface-variant border border-outline-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="send_to_mobile">send_to_mobile</span>
+<span>Send Paystack Instant Payment Link via SMS</span>
+</button>
+<div class="grid grid-cols-2 gap-2">
+<button class="h-9 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md flex items-center justify-center gap-1 hover:opacity-90">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+<span>Mark MTN MoMo Paid</span>
+</button>
+<button class="h-9 rounded bg-surface-container text-on-surface-variant font-label-md text-label-md border border-outline-variant flex items-center justify-center gap-1 hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="payments">payments</span>
+<span>Record Cash Received</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 6. Irreversible Admin Controls (Refund / Cancel) -->
+<div class="p-3 bg-error-container/30 rounded border border-error/20 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-error font-bold">Order Override Actions</p>
+<p class="text-xs text-on-surface-variant">Issue 5% processing reversal or void order</p>
+</div>
+<div class="flex gap-2">
+<button class="px-2.5 py-1 text-xs rounded border border-error/40 text-error hover:bg-error hover:text-on-error font-semibold transition-colors">
+                  Issue Refund (-5%)
+                </button>
+<button class="px-2.5 py-1 text-xs rounded bg-error text-on-error font-semibold hover:opacity-90 transition-opacity">
+                  Cancel Order
+                </button>
+</div>
+</div>
+</div>
+<!-- Docked Sticky Bottom Confirmation Bar -->
+<div class="p-3 bg-surface-container border-t border-outline-variant flex items-center justify-between">
+<div>
+<span class="text-xs text-outline block">Order #OF-8495</span>
+<span class="font-label-currency text-on-surface font-bold text-sm">GH₵ 995.00 Total</span>
+</div>
+<div class="flex gap-2">
+<button class="h-10 px-4 rounded border border-outline text-on-surface hover:bg-surface font-label-lg text-label-lg transition-colors">
+                Hold Order
+              </button>
+<button class="h-10 px-5 rounded bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg font-bold shadow-sm transition-all active:scale-95 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="done_all">done_all</span>
+<span>Confirm &amp; Dispatch</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

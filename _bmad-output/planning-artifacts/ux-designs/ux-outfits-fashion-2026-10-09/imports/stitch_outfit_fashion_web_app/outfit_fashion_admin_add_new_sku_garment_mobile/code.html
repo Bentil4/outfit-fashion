@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Outfit Fashion — Admin Add New SKU &amp; Garment</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts for Playfair Display & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS via CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration Verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#281900",
+            "background": "#fff8f5",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#b0f1c5",
+            "on-background": "#1f1b18",
+            "on-tertiary-fixed-variant": "#0f5131",
+            "primary": "#994522",
+            "on-tertiary-container": "#000602",
+            "surface-tint": "#994623",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#95d5aa",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#604100",
+            "secondary": "#7f5700",
+            "on-primary-fixed-variant": "#7b2f0d",
+            "primary-fixed": "#ffdbce",
+            "tertiary": "#2c6947",
+            "on-primary": "#ffffff",
+            "outline-variant": "#dbc1b8",
+            "on-secondary-container": "#6f4b00",
+            "on-tertiary-fixed": "#002110",
+            "surface-bright": "#fff8f5",
+            "surface-container": "#f6ece7",
+            "secondary-fixed-dim": "#fdba45",
+            "primary-container": "#b85d38",
+            "on-surface": "#1f1b18",
+            "outline": "#88726b",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#f9efe9",
+            "primary-fixed-dim": "#ffb59a",
+            "inverse-primary": "#ffb59a",
+            "surface-dim": "#e1d8d3",
+            "on-surface-variant": "#55433c",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#f0e6e1",
+            "on-primary-fixed": "#370e00",
+            "on-primary-container": "#ffffff",
+            "surface-container-low": "#fbf2ec",
+            "secondary-container": "#fdba45",
+            "secondary-fixed": "#ffdeae",
+            "surface": "#fff8f5",
+            "tertiary-container": "#46835e",
+            "error": "#ba1a1a",
+            "surface-container-highest": "#eae1db",
+            "inverse-surface": "#342f2c",
+            "surface-variant": "#eae1db"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "margin-desktop": "2.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "display-hero": [
+              "Playfair Display"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "label-currency": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "display-hero-mobile": [
+              "Playfair Display"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ],
+            "body-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "label-md": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "title-md": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-hero": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-currency": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-hero-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "34px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-32 selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TOP APP BAR / HEADER -->
+<!-- Semantic Shell Rule: Task-focused modal flow with Cancel/Back. Shell borders prohibited; elevation/tonal separation applied -->
+<header class="sticky top-0 z-40 bg-surface shadow-sm">
+<div class="max-w-2xl mx-auto px-margin h-14 flex items-center justify-between">
+<!-- Cancel action -->
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:text-primary transition-colors duration-150 min-h-[48px] px-1 py-2 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+<span class="font-label-lg text-label-lg">Cancel</span>
+</button>
+<!-- Screen Title -->
+<div class="text-center">
+<h1 class="font-headline-sm text-headline-sm tracking-tight text-on-surface">New Atelier Garment</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant -mt-0.5">Accra &amp; Kumasi Hubs</p>
+</div>
+<!-- Quick Draft Action -->
+<button class="text-primary font-label-lg text-label-lg px-2 min-h-[48px] flex items-center justify-center font-bold hover:underline active:scale-95 transition-transform" type="button">
+        Save Draft
+      </button>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT CANVAS -->
+<main class="max-w-2xl mx-auto px-margin pt-space-md space-y-space-lg">
+<!-- BANNER: FAST WORKFLOW INDICATOR -->
+<div class="bg-surface-container-low rounded-xl p-space-md border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<div>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider block font-bold">Floor SKU Generation</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Osu Cutting Atelier • Session ID #ATEL-942</p>
+</div>
+</div>
+<span class="font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed px-2.5 py-1 rounded-full font-bold">
+        Live Creation
+      </span>
+</div>
+<!-- 1. PHOTOGRAPHY UPLOAD AREA (Bento Card Pattern) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Garment Imagery</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">High-fidelity photos for lookbook and instant client WhatsApp shares</p>
+</div>
+<span class="font-label-md text-label-md bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded">
+          4 Required
+        </span>
+</div>
+<!-- Quick Action Buttons: Direct Camera vs Camera Roll -->
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="h-12 bg-primary text-on-primary rounded flex items-center justify-center gap-space-xs font-label-lg text-label-lg active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+<span>Take on Floor</span>
+</button>
+<button class="h-12 bg-surface-container-high border border-outline-variant text-on-surface rounded flex items-center justify-center gap-space-xs font-label-lg text-label-lg hover:bg-surface-container active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Device Library</span>
+</button>
+</div>
+<!-- Thumbnail Slots Bento Layout -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm pt-space-xs">
+<!-- Slot 1: Front View (Pre-filled uploaded demo) -->
+<div class="relative group aspect-[4/5] rounded overflow-hidden border border-outline-variant bg-surface-container flex flex-col justify-end">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A breathtaking Ghanaian high-fashion bespoke trench coat made from vivid terracotta and gold Bonwire handwoven Kente cloth, captured on a boutique dress form in an airy Accra fashion atelier with warm soft afternoon sunbeams, displaying authentic West African craftmanship and clean luxury stitching." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT9lMOVbLDxWsJDer_WufVuTkfd8wwZ6vKs-vVH-HrfFEbLGgRdtzEGmXQWbpblfELJYGoAPWAFz_7XaFINjrZ3yQYwghLaEOCWfw8vRmj-9tyRh4myx8AvYzkZP0LCd4g2HcgfAls-wuQo5ywTMgQjlThwbxuOTrF1NE_Jk_y3HP_3Yeo8DiEvziVECxJ9ac-B4neeBW8vspxstQmX4Uyp-xGPCF7DXy21vbhLlD0id5U_LHZ2fgBiw"/>
+<div class="relative z-10 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/40 to-transparent p-2 flex items-center justify-between text-on-primary">
+<span class="font-label-md text-label-md">Front View</span>
+<span class="material-symbols-outlined text-tertiary-fixed text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Slot 2: Back View (Uploaded) -->
+<div class="relative group aspect-[4/5] rounded overflow-hidden border border-outline-variant bg-surface-container flex flex-col justify-end">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Rear angle of an artisanal African luxury tailored garment exhibiting pristine seam lines and geometric Kente back-yoke detailing, displayed inside a sunlit minimalist fashion workshop in Kumasi with earthy clay plaster walls and warm terracotta ambience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAkVn0t4War4EOmHcpK62WuGsgUdj3VgBeeataAYm0yPIa6QIUtVJMTFkOzIrdRYpylbPrX6NRYx2Y5_ze4f7WrJ6h10_uLuaiWDqm5Hy-4FlIcwuOWd4TJ-NuPNjMu4PQ-VjekUgwkImvKlzM1e9u_0f8gvvzjbNS4E4N-CpH3IpJY_RBTpd_4kJCYcOx4q95UYflh2jg-BJU_5wolxpm51EZb8sGmhF5GsfodhpI_H7o5hZwNQXgEg"/>
+<div class="relative z-10 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/40 to-transparent p-2 flex items-center justify-between text-on-primary">
+<span class="font-label-md text-label-md">Back View</span>
+<span class="material-symbols-outlined text-tertiary-fixed text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Slot 3: Fabric Close-up / Kente Weave (Upload Prompt) -->
+<button class="aspect-[4/5] rounded border-2 border-dashed border-outline-variant bg-surface-container-low flex flex-col items-center justify-center p-2 text-center hover:border-primary active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-primary text-[28px] mb-1">texture</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Kente Weave</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tap to snap macro</span>
+</button>
+<!-- Slot 4: Model Fit (Empty Slot) -->
+<button class="aspect-[4/5] rounded border-2 border-dashed border-outline-variant bg-surface-container-low flex flex-col items-center justify-center p-2 text-center hover:border-primary active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-on-surface-variant text-[28px] mb-1">accessibility_new</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Model Fit</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fit reference</span>
+</button>
+</div>
+</section>
+<!-- 2. PRODUCT IDENTITY & CATEGORIZATION -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant space-y-space-md">
+<div class="border-b border-outline-variant pb-space-xs">
+<h2 class="font-title-md text-title-md text-on-surface">Garment Identity</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Boutique naming and editorial collection categorization</p>
+</div>
+<!-- Garment Title Input -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center justify-between" for="garment-title">
+<span>Garment Piece Title <span class="text-primary">*</span></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Auto-generates SKU</span>
+</label>
+<div class="relative">
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded px-space-md font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-0" id="garment-title" type="text" value="Asaase Hand-Woven Kente Trench Coat"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-tertiary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">System SKU: <span class="font-bold text-on-surface">OUTFIT-ACC-2025-KTC-01</span></p>
+</div>
+<!-- Category Selector Chips -->
+<div class="space-y-2">
+<label class="font-label-lg text-label-lg text-on-surface block">Atelier Category</label>
+<div class="flex flex-wrap gap-2">
+<!-- Active Pill -->
+<button class="h-9 px-4 rounded bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center gap-1.5 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+            Women RTW
+          </button>
+<button class="h-9 px-4 rounded bg-surface border border-outline-variant text-on-surface font-label-md text-label-md hover:border-primary active:scale-95 transition-all" type="button">
+            Bespoke Occasion
+          </button>
+<button class="h-9 px-4 rounded bg-surface border border-outline-variant text-on-surface font-label-md text-label-md hover:border-primary active:scale-95 transition-all" type="button">
+            Kaftans &amp; Men
+          </button>
+<button class="h-9 px-4 rounded bg-surface border border-outline-variant text-on-surface font-label-md text-label-md hover:border-primary active:scale-95 transition-all" type="button">
+            Brass Jewelry
+          </button>
+</div>
+</div>
+<!-- Collection Tag -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface block" for="collection-name">Collection Campaign</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded pl-10 pr-space-md font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-0" id="collection-name" type="text" value="Harmattan Gold 2025"/>
+</div>
+</div>
+</section>
+<!-- 3. PRICING & CURRENCY (Financial Margin Engine) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant space-y-space-md">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-xs">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Pricing &amp; Margins</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Accra &amp; Kumasi retail parity (GH₵)</p>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded font-label-md text-label-md font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+          58% Margin
+        </div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Retail Price -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface block" for="retail-price">
+            Client Retail Price <span class="text-primary">*</span>
+</label>
+<div class="relative">
+<span class="absolute left-3 top-3 font-label-currency text-label-currency text-primary">GH₵</span>
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded pl-14 pr-space-md font-label-currency text-label-currency text-on-surface focus:outline-none focus:border-primary focus:ring-0" id="retail-price" type="number" value="2850"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">VAT inclusive retail billing</span>
+</div>
+<!-- Atelier Cost / Tailor Payout -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface block" for="cost-price">
+            Atelier Cost / Tailor Payout
+          </label>
+<div class="relative">
+<span class="absolute left-3 top-3 font-label-currency text-label-currency text-on-surface-variant">GH₵</span>
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded pl-14 pr-space-md font-label-currency text-label-currency text-on-surface focus:outline-none focus:border-primary focus:ring-0" id="cost-price" type="number" value="1195"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Raw Kente + seamstress labor</span>
+</div>
+</div>
+<!-- Financial Micro Breakdown Pill -->
+<div class="p-3 bg-surface-container rounded flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Estimated Atelier Net Profit per Piece:</span>
+<span class="font-label-currency text-label-currency text-tertiary font-bold">+ GH₵ 1,655.00</span>
+</div>
+</section>
+<!-- 4. ATELIER & TAILORING SPECIFICATIONS -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant space-y-space-md">
+<div class="border-b border-outline-variant pb-space-xs">
+<h2 class="font-title-md text-title-md text-on-surface">Craft &amp; Tailoring Specs</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Traceability to Ghanaian master artisans and regional hubs</p>
+</div>
+<!-- Fabric Type Dropdown -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface block" for="fabric-select">Textile Origin &amp; Fabric</label>
+<select class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded px-space-md font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-0" id="fabric-select">
+<option selected="">Bonwire Handwoven Kente (Ashanti Region)</option>
+<option>Hand-dyed Indigo Batik (Accra Coastal)</option>
+<option>Organic Raw Cotton (Northern Ghana)</option>
+<option>Fugu Handwoven Strip Cotton (Tamale)</option>
+<option>Silk organza lining with raw brass closures</option>
+</select>
+</div>
+<!-- Master Tailor Assignment -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface block" for="tailor-select">Lead Master Tailor / Seamstress</label>
+<div class="relative">
+<select class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded px-space-md font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-0" id="tailor-select">
+<option selected="">Master Kwame — Osu Atelier Floor</option>
+<option>Auntie Faustina — Kumasi Adum Cutting Room</option>
+<option>Kofi Boateng — Cantonments Bridal Suite</option>
+<option>Sister Akosua — Finishing &amp; Embroidery Hub</option>
+</select>
+</div>
+</div>
+<!-- Bespoke Turnaround Time -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface block" for="turnaround-input">Bespoke Turnaround Time</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="h-11 rounded border border-outline-variant bg-surface font-label-md text-label-md text-on-surface hover:border-primary" type="button">
+            3-5 Days
+          </button>
+<button class="h-11 rounded bg-primary text-on-primary font-label-md text-label-md font-bold" type="button">
+            7-10 Days (RTW)
+          </button>
+<button class="h-11 rounded border border-outline-variant bg-surface font-label-md text-label-md text-on-surface hover:border-primary" type="button">
+            14 Days (Bespoke)
+          </button>
+</div>
+</div>
+</section>
+<!-- 5. STOCK & VARIANT MATRIX (Hub-based Stepper) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant space-y-space-md">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-xs">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Inventory &amp; Hub Stock</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Size quantities allocated across physical showrooms</p>
+</div>
+<div class="text-right">
+<span class="font-label-lg text-label-lg text-primary font-bold block">14 Total Units</span>
+</div>
+</div>
+<!-- Size Quantity Matrix with Steppers -->
+<div class="space-y-space-sm">
+<!-- Size Row: S -->
+<div class="flex items-center justify-between p-2 rounded bg-surface border border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center font-bold text-on-surface text-label-md">S</span>
+<div>
+<span class="font-label-md text-label-md font-bold text-on-surface">Small (UK 8-10)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Accra: 2 | Kumasi: 1</span>
+</div>
+</div>
+<!-- Stepper Target (Min 48px boundary) -->
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-currency text-label-currency w-6 text-center">3</span>
+<button class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center hover:opacity-90 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Size Row: M (Active Key SKU) -->
+<div class="flex items-center justify-between p-2 rounded bg-surface border border-primary-container">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold text-label-md">M</span>
+<div>
+<span class="font-label-md text-label-md font-bold text-on-surface">Medium (UK 12-14)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Accra: 4 | Kumasi: 2</span>
+</div>
+</div>
+<!-- Stepper -->
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-currency text-label-currency w-6 text-center">6</span>
+<button class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center hover:opacity-90 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Size Row: L -->
+<div class="flex items-center justify-between p-2 rounded bg-surface border border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center font-bold text-on-surface text-label-md">L</span>
+<div>
+<span class="font-label-md text-label-md font-bold text-on-surface">Large (UK 16-18)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Accra: 2 | Kumasi: 1</span>
+</div>
+</div>
+<!-- Stepper -->
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-currency text-label-currency w-6 text-center">3</span>
+<button class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center hover:opacity-90 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Size Row: XL -->
+<div class="flex items-center justify-between p-2 rounded bg-surface border border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center font-bold text-on-surface text-label-md">XL</span>
+<div>
+<span class="font-label-md text-label-md font-bold text-on-surface">Extra Large (UK 20)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Accra: 1 | Kumasi: 1</span>
+</div>
+</div>
+<!-- Stepper -->
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-currency text-label-currency w-6 text-center">2</span>
+<button class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center hover:opacity-90 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Custom Measurement Bespoke Option Toggle Checkbox -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant mt-2">
+<div class="flex items-center gap-space-sm">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-0 border-outline-variant" id="custom-measurement" type="checkbox"/>
+<label class="cursor-pointer" for="custom-measurement">
+<span class="font-label-md text-label-md font-bold text-on-surface block">Enable Bespoke Custom Measurements</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Allow client to submit bust, waist, hips &amp; sleeve specs</span>
+</label>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">straighten</span>
+</div>
+</div>
+<!-- Hub Allocation Breakdown -->
+<div class="pt-2">
+<label class="font-label-lg text-label-lg text-on-surface block mb-2">Showroom Allocation</label>
+<div class="grid grid-cols-2 gap-space-sm text-center">
+<div class="p-2.5 rounded bg-surface border border-outline-variant">
+<span class="font-label-md text-label-md font-bold text-on-surface block">Accra Hub (Osu)</span>
+<span class="font-headline-sm text-headline-sm text-primary">9 Units</span>
+</div>
+<div class="p-2.5 rounded bg-surface border border-outline-variant">
+<span class="font-label-md text-label-md font-bold text-on-surface block">Kumasi Hub (Adum)</span>
+<span class="font-headline-sm text-headline-sm text-secondary">5 Units</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. DIRECT WHATSAPP & INSTAGRAM STOREFRONT SYNC -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant space-y-space-md">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Instant WhatsApp &amp; Meta Sync</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Sync immediately to Outfit WhatsApp Business Catalog (+233 24 123 4567) and Instagram Shop.
+            </p>
+</div>
+</div>
+<!-- Custom Switch Toggle -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+</div>
+<div class="bg-surface-container p-2.5 rounded flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">sync</span>
+<span>Auto-generates quick one-tap WhatsApp checkout links for concierge clients.</span>
+</div>
+</section>
+</main>
+<!-- 7. FAST STICKY BOTTOM ACTION BAR -->
+<!-- Strict 48px+ boundary, warm elevated sand styling with ambient drop shadow -->
+<aside class="fixed bottom-0 left-0 w-full z-50 bg-surface border-t border-outline-variant shadow-[0px_8px_24px_-4px_rgba(30,26,23,0.12)]">
+<div class="max-w-2xl mx-auto px-margin py-3 flex items-center gap-space-md">
+<!-- Summary pricing left -->
+<div class="shrink-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Price / Piece</span>
+<span class="font-label-currency text-label-currency text-primary font-bold">GH₵ 2,850</span>
+</div>
+<!-- Primary Action Button (Docked min-h 48px) -->
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container text-on-primary rounded font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs active:scale-[0.98] transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">publish</span>
+<span>Publish SKU to Live Catalog</span>
+</button>
+</div>
+</aside>
+</body></html>

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daily Sales &amp; MoMo Reconciliation | OUTFIT Admin Accra</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#ffb59a",
+            "surface-container-low": "#fbf2ec",
+            "inverse-on-surface": "#f9efe9",
+            "tertiary-container": "#46835e",
+            "surface": "#fff8f5",
+            "on-secondary-container": "#6f4b00",
+            "on-surface-variant": "#55433c",
+            "surface-bright": "#fff8f5",
+            "tertiary": "#2c6947",
+            "on-background": "#1f1b18",
+            "on-primary-fixed": "#370e00",
+            "secondary-fixed-dim": "#fdba45",
+            "on-error-container": "#93000a",
+            "background": "#fff8f5",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1f1b18",
+            "secondary-container": "#fdba45",
+            "primary-fixed": "#ffdbce",
+            "primary-container": "#b85d38",
+            "on-tertiary-fixed": "#002110",
+            "surface-variant": "#eae1db",
+            "on-tertiary-container": "#000602",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#ffdeae",
+            "on-primary-fixed-variant": "#7b2f0d",
+            "primary-fixed-dim": "#ffb59a",
+            "inverse-surface": "#342f2c",
+            "outline-variant": "#dbc1b8",
+            "surface-container-highest": "#eae1db",
+            "on-primary-container": "#ffffff",
+            "on-error": "#ffffff",
+            "outline": "#88726b",
+            "on-secondary-fixed": "#281900",
+            "surface-dim": "#e1d8d3",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#604100",
+            "secondary": "#7f5700",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#994522",
+            "on-tertiary-fixed-variant": "#0f5131",
+            "tertiary-fixed": "#b0f1c5",
+            "surface-container": "#f6ece7",
+            "tertiary-fixed-dim": "#95d5aa",
+            "surface-tint": "#994623",
+            "surface-container-high": "#f0e6e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin-desktop": "2.5rem",
+            "margin": "1rem",
+            "gutter-desktop": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "label-currency": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Playfair Display"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "label-md": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "display-hero": ["Playfair Display"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-currency": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .kente-subtle-pattern {
+      background-image: radial-gradient(#b85d38 0.65px, transparent 0.65px), radial-gradient(#7f5700 0.65px, #fff8f5 0.65px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      background-opacity: 0.15;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24 selection:bg-primary-fixed selection:text-on-primary-fixed font-body-md text-body-md antialiased">
+<!-- TOP APP BAR -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin h-14 bg-surface shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Open Navigation Drawer" class="flex items-center justify-center w-12 h-12 rounded-lg text-primary hover:text-primary-container active:scale-95 transition-transform" id="drawerToggleBtn">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="font-display-hero-mobile text-headline-sm tracking-wider uppercase text-primary font-bold">OUTFIT</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-lg border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-md text-body-sm text-on-surface-variant font-medium">Osu Hub</span>
+</div>
+<button aria-label="Store Cart and Audit Dispatch" class="flex items-center justify-center w-12 h-12 rounded-lg text-primary active:scale-95 transition-transform relative">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</div>
+</header>
+<!-- NAVIGATION DRAWER BACKDROP & DRAWER -->
+<div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden transition-opacity duration-200" id="drawerOverlay">
+<div class="fixed inset-y-0 left-0 z-50 flex flex-col w-80 max-w-[85vw] p-margin bg-surface-container-low shadow-xl transition-transform duration-300 transform -translate-x-full" id="drawerContent">
+<!-- Drawer Profile Header -->
+<div class="flex items-center gap-space-md pb-space-md border-b border-outline-variant">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary font-title-md text-title-md">
+          OA
+        </div>
+<div class="flex-1 min-w-0">
+<h2 class="font-title-md text-title-md text-primary truncate">Outfit Fashion Accra</h2>
+<p class="font-label-md text-body-sm text-on-surface-variant">Boutique Store Manager</p>
+<p class="font-body-sm text-body-sm text-outline">Accra &amp; Kumasi Hubs</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-primary" id="drawerCloseBtn">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Drawer Nav Items -->
+<nav class="flex-1 py-space-md flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-label-md text-body-md">Storefront</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-md text-body-md">Orders Dispatch</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-body-md">Inventory SKUs</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg bg-primary-fixed text-on-primary-fixed font-bold min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-label-md text-body-md">Daily Reconciliation</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="photo_library">photo_library</span>
+<span class="font-label-md text-body-md">Lookbook Curations</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="font-label-md text-body-md">Customer Messages</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-body-md">Boutique Settings</span>
+</a>
+</nav>
+<!-- Drawer Footer status -->
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between text-body-sm text-outline">
+<span>MoMo API: Connected</span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+</div>
+</div>
+</div>
+<!-- MAIN CANVAS -->
+<main class="w-full max-w-md mx-auto px-margin pt-space-md flex flex-col gap-space-lg">
+<!-- HERO HEADER: TITLE, HUB & DATE SWITCHER -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-body-sm font-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-xs" data-icon="verified">verified</span>
+            Audited Live
+          </span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mt-1 leading-tight">Daily Sales &amp; Cash Review</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="store">store</span>
+            Accra Osu Flagship + Kumasi Regional
+          </p>
+</div>
+<!-- Privacy Eye Toggle -->
+<button aria-label="Toggle sensitive numbers" class="flex items-center justify-center w-12 h-12 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary active:scale-95 transition-all shadow-sm" id="privacyToggle">
+<span class="material-symbols-outlined" data-icon="visibility" id="privacyIcon">visibility</span>
+</button>
+</div>
+<!-- Quick Date Switcher Bar -->
+<div class="flex items-center justify-between bg-surface-container-low border border-outline-variant p-1 rounded-xl shadow-sm">
+<button aria-label="Previous day" class="w-12 h-12 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="font-title-md text-body-md text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-primary" data-icon="calendar_today">calendar_today</span>
+            Today, 24 Oct 2025
+          </span>
+<span class="text-[11px] font-label-md text-tertiary">Real-time Sync Active</span>
+</div>
+<button aria-label="Next day" class="w-12 h-12 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- SECTION 1: FINANCIAL BREAKDOWN (BENTO GRID PATTERN) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Financial Position</h2>
+<span class="text-body-sm font-label-md text-outline">GHS / West Africa</span>
+</div>
+<!-- Primary Big Bento: Total Gross Revenue -->
+<div class="relative overflow-hidden bg-primary text-on-primary rounded-xl p-space-lg shadow-md border border-primary-container">
+<div class="absolute -right-4 -bottom-4 w-32 h-32 rounded-full bg-primary-container/30 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-body-sm text-primary-fixed uppercase tracking-wider font-semibold">Total Gross Turnover</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-body-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="check_circle">check_circle</span>
+            14 Orders
+          </span>
+</div>
+<div class="my-1">
+<div class="font-display-hero-mobile text-display-hero-mobile tracking-tight flex items-baseline gap-1">
+<span class="text-headline-md font-headline-md opacity-90">GH₵</span>
+<span class="total-figure font-bold" data-val="6,430.00">6,430.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim mt-1">14 completed &amp; confirmed customer transactions</p>
+</div>
+<div class="mt-4 pt-3 border-t border-primary-container/50 flex items-center justify-between text-body-sm text-primary-fixed">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="speed">speed</span>
+            Target Progress
+          </span>
+<span class="font-title-md font-bold text-on-primary">107% of Accra Daily Target</span>
+</div>
+</div>
+<!-- Channel Split Bento Cards -->
+<div class="grid grid-cols-1 gap-space-md">
+<!-- Mobile Money Channel Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-xl" data-icon="phone_android">phone_android</span>
+</div>
+<div>
+<h3 class="font-title-md text-body-lg text-on-surface font-bold">Mobile Money</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">MTN MoMo &amp; Telecel Cash</p>
+</div>
+</div>
+<span class="text-right">
+<span class="font-label-currency text-body-lg text-primary block total-figure" data-val="GH₵ 3,850.00">GH₵ 3,850.00</span>
+<span class="text-body-sm font-label-md text-outline">9 payments</span>
+</span>
+</div>
+<!-- Channel Deep Dive Split -->
+<div class="mt-3 grid grid-cols-2 gap-2 bg-surface rounded-lg p-2.5 border border-outline-variant/60">
+<div class="border-r border-outline-variant/60 pr-2">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<span class="font-label-md text-body-sm text-on-surface-variant">MTN MoMo</span>
+</div>
+<p class="font-label-currency text-body-md text-on-surface mt-0.5 total-figure" data-val="GH₵ 3,120.00">GH₵ 3,120.00</p>
+<span class="text-[10px] text-tertiary font-label-md">7 settled</span>
+</div>
+<div class="pl-2">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-label-md text-body-sm text-on-surface-variant">Telecel Cash</span>
+</div>
+<p class="font-label-currency text-body-md text-on-surface mt-0.5 total-figure" data-val="GH₵ 730.00">GH₵ 730.00</p>
+<span class="text-[10px] text-tertiary font-label-md">2 settled</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between text-body-sm bg-tertiary-fixed/30 text-on-tertiary-fixed-variant px-3 py-1.5 rounded-lg">
+<span class="flex items-center gap-1 font-label-md">
+<span class="material-symbols-outlined text-sm text-tertiary" data-icon="check_circle">check_circle</span>
+              Reconciled with MoMo Merchant Till
+            </span>
+<span class="font-label-md font-bold">100% Match</span>
+</div>
+</div>
+<!-- Paystack Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-xl" data-icon="credit_card">credit_card</span>
+</div>
+<div>
+<h3 class="font-title-md text-body-lg text-on-surface font-bold">Online via Paystack</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Card &amp; Diaspora Checkout</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-currency text-body-lg text-primary block total-figure" data-val="GH₵ 1,590.00">GH₵ 1,590.00</span>
+<span class="text-body-sm font-label-md text-outline">3 payments</span>
+</div>
+</div>
+<div class="mt-3 flex items-center gap-2 text-body-sm text-on-secondary-container bg-secondary-fixed/50 px-3 py-2 rounded-lg border border-secondary-fixed-dim/40">
+<span class="material-symbols-outlined text-base text-secondary" data-icon="schedule">schedule</span>
+<span class="font-body-sm">Settlement due tomorrow 10:00 AM to Standard Chartered Accra</span>
+</div>
+</div>
+<!-- Cash On Delivery Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-xl" data-icon="payments">payments</span>
+</div>
+<div>
+<h3 class="font-title-md text-body-lg text-on-surface font-bold">Cash on Delivery (COD)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Rider Hand collections</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-currency text-body-lg text-primary block total-figure" data-val="GH₵ 990.00">GH₵ 990.00</span>
+<span class="text-body-sm font-label-md text-outline">2 orders</span>
+</div>
+</div>
+<div class="mt-3 bg-error-container/40 border border-error/20 p-2.5 rounded-lg flex items-start gap-2 text-on-surface">
+<span class="material-symbols-outlined text-error text-base shrink-0 mt-0.5" data-icon="warning">warning</span>
+<div class="text-body-sm">
+<span class="font-label-md font-bold text-on-error-container block">Pending Handover:</span>
+<span>Cash in Rider Kofi (GH₵ 520) &amp; Rider Isaac (GH₵ 470) pouches - Ready to hand over at Osu desk.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: ORDER DISPATCH STATUS METER -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Dispatch Tracker</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fulfillment cycle for 27 items handled</p>
+</div>
+<span class="w-10 h-10 rounded-lg bg-surface flex items-center justify-center text-primary border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</span>
+</div>
+<!-- Segmented Visual Bar -->
+<div class="w-full h-3 rounded-full bg-surface-container-highest overflow-hidden flex gap-0.5 my-1">
+<div class="bg-primary h-full" style="width: 11%" title="3 New"></div>
+<div class="bg-secondary h-full" style="width: 22%" title="6 Confirmed"></div>
+<div class="bg-primary-container h-full" style="width: 30%" title="8 Dispatched"></div>
+<div class="bg-tertiary h-full" style="width: 33%" title="9 Delivered"></div>
+<div class="bg-outline h-full" style="width: 4%" title="1 Cancelled"></div>
+</div>
+<!-- Grid of Status Badges with 48px hit areas -->
+<div class="grid grid-cols-3 gap-2 pt-1">
+<div class="bg-surface p-2 rounded-lg border border-outline-variant/60 flex flex-col justify-center min-h-[48px]">
+<span class="text-[11px] font-label-md text-on-surface-variant">New</span>
+<span class="font-title-md font-bold text-on-surface">3 Orders</span>
+</div>
+<div class="bg-surface p-2 rounded-lg border border-outline-variant/60 flex flex-col justify-center min-h-[48px]">
+<span class="text-[11px] font-label-md text-on-surface-variant">Confirmed</span>
+<span class="font-title-md font-bold text-secondary">6 Orders</span>
+</div>
+<div class="bg-surface p-2 rounded-lg border border-outline-variant/60 flex flex-col justify-center min-h-[48px]">
+<span class="text-[11px] font-label-md text-on-surface-variant">Dispatched</span>
+<span class="font-title-md font-bold text-primary-container">8 Orders</span>
+</div>
+<div class="bg-surface p-2 rounded-lg border border-outline-variant/60 flex flex-col justify-center min-h-[48px]">
+<span class="text-[11px] font-label-md text-on-surface-variant">Delivered</span>
+<span class="font-title-md font-bold text-tertiary">9 Orders</span>
+</div>
+<div class="bg-surface p-2 rounded-lg border border-outline-variant/60 flex flex-col justify-center min-h-[48px]">
+<span class="text-[11px] font-label-md text-on-surface-variant">Cancelled</span>
+<span class="font-title-md font-bold text-outline">1 Order</span>
+</div>
+<div class="bg-surface-container p-2 rounded-lg border border-outline-variant flex flex-col justify-center min-h-[48px]">
+<span class="text-[11px] font-label-md text-on-surface-variant">Fulfillment</span>
+<span class="font-title-md font-bold text-primary">96.3%</span>
+</div>
+</div>
+<!-- Rider Fees collected footnote -->
+<div class="mt-1 pt-2 border-t border-outline-variant/50 flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="moped">moped</span>
+          Rider delivery fees collected:
+        </span>
+<span class="font-title-md text-on-surface font-bold">GH₵ 345.00</span>
+</div>
+<p class="text-[11px] text-outline italic">Aggregated across Yango Express deliveries &amp; in-house bike fleet.</p>
+</section>
+<!-- SECTION 3: STOCK MOVEMENT & ATELIER ALERTS -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Stock Movement &amp; Atelier</h2>
+<span class="px-2.5 py-1 rounded-full bg-surface-container font-label-md text-body-sm text-on-surface font-medium border border-outline-variant">
+          18 Sold Today
+        </span>
+</div>
+<!-- Critical Low Stock Alert Box -->
+<div class="bg-surface-container-low border-2 border-primary-container/40 rounded-xl p-space-md">
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="inventory">inventory</span>
+</span>
+<div>
+<h3 class="font-title-md text-body-md text-on-surface font-bold">3 Items Below Threshold</h3>
+<p class="text-body-sm text-outline">Immediate cutting &amp; stitching replenishment needed</p>
+</div>
+</div>
+</div>
+<!-- Inventory Alert List -->
+<div class="py-2.5 flex flex-col gap-2">
+<div class="flex items-center justify-between text-body-sm bg-surface p-2 rounded border border-outline-variant">
+<div>
+<span class="font-bold text-on-surface block">Akoma Maxi Dress</span>
+<span class="text-body-sm text-outline">Bespoke Crimson Kente • Size L</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-md text-[11px] font-bold">
+              OUT OF STOCK
+            </span>
+</div>
+<div class="flex items-center justify-between text-body-sm bg-surface p-2 rounded border border-outline-variant">
+<div>
+<span class="font-bold text-on-surface block">Asase Jumpsuit</span>
+<span class="text-body-sm text-outline">Sun-baked Ochre Silk • Size M</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-md text-[11px] font-bold">
+              ONLY 2 LEFT
+            </span>
+</div>
+<div class="flex items-center justify-between text-body-sm bg-surface p-2 rounded border border-outline-variant">
+<div>
+<span class="font-bold text-on-surface block">Sika Peplum Corset</span>
+<span class="text-body-sm text-outline">Gold Thread Weave • Size S</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-md text-[11px] font-bold">
+              1 LEFT (OSu)
+            </span>
+</div>
+</div>
+<!-- Direct WhatsApp trigger to Atelier/Tailor -->
+<button class="mt-2 w-full min-h-[48px] bg-tertiary hover:bg-tertiary-container text-on-tertiary rounded-lg font-label-lg text-body-md flex items-center justify-center gap-2 active:scale-95 transition-all shadow-sm" onclick="handleAtelierAlert()">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+          WhatsApp Atelier &amp; Cutting Floor
+        </button>
+</div>
+</section>
+<!-- SECTION 4: CLOSE-OUT ACTIONS -->
+<section class="flex flex-col gap-space-sm pt-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Store Close-Out</h2>
+<button class="w-full min-h-[48px] bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-98 transition-transform shadow-md" id="closeOutConfirmBtn">
+<span class="material-symbols-outlined" data-icon="lock_reset">lock_reset</span>
+        Confirm Daily Reconciled Balance
+      </button>
+<button class="w-full min-h-[48px] bg-transparent border-2 border-on-surface text-on-surface hover:bg-surface-container rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-98 transition-colors" id="exportReportBtn">
+<span class="material-symbols-outlined" data-icon="ios_share">ios_share</span>
+        Export Daily PDF / WhatsApp Report to Owner
+      </button>
+<div class="text-center py-2">
+<p class="text-[11px] text-outline font-body-sm">
+          Accra Terminal ID: ACC-OSU-POS-04 • Last Synced 18:42 GMT
+        </p>
+</div>
+</section>
+</main>
+<!-- BOTTOM NAVIGATION BAR (Admin Suite) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-xs py-1 bg-surface min-h-[48px] pb-safe shadow-[0px_8px_24px_-4px_rgba(30,26,23,0.08)] border-t border-outline-variant">
+<!-- Item 1: Storefront / Orders -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-150 py-1 min-h-[48px] flex-1" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="storefront">storefront</span>
+<span class="font-label-md text-[11px] mt-0.5">Storefront</span>
+</a>
+<!-- Item 2: Orders Dispatch -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-150 py-1 min-h-[48px] flex-1" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-md text-[11px] mt-0.5">Orders</span>
+</a>
+<!-- Item 3: Daily Reconciliation (ACTIVE AUDIT TAB) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold py-1 min-h-[48px] flex-1 relative" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="auto_awesome" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-md text-[11px] mt-0.5 font-bold">Daily Review</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-0.5"></span>
+</a>
+<!-- Item 4: Inventory SKUs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-150 py-1 min-h-[48px] flex-1" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="grid_view">grid_view</span>
+<span class="font-label-md text-[11px] mt-0.5">Inventory</span>
+</a>
+<!-- Item 5: Settings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-150 py-1 min-h-[48px] flex-1" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="settings">settings</span>
+<span class="font-label-md text-[11px] mt-0.5">Settings</span>
+</a>
+</nav>
+<!-- Toast Notification Template -->
+<div class="fixed top-16 left-1/2 transform -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-lg shadow-xl text-body-sm font-label-md flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50 max-w-xs text-center" id="toastMessage">
+<span class="material-symbols-outlined text-tertiary-fixed text-base" data-icon="check">check</span>
+<span id="toastText">Action completed successfully</span>
+</div>
+<script>
+    // Navigation Drawer Logic
+    const drawerToggleBtn = document.getElementById('drawerToggleBtn');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerContent = document.getElementById('drawerContent');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+    function openDrawer() {
+      drawerOverlay.classList.remove('hidden');
+      setTimeout(() => {
+        drawerContent.classList.remove('-translate-x-full');
+      }, 10);
+    }
+
+    function closeDrawer() {
+      drawerContent.classList.add('-translate-x-full');
+      setTimeout(() => {
+        drawerOverlay.classList.add('hidden');
+      }, 250);
+    }
+
+    drawerToggleBtn.addEventListener('click', openDrawer);
+    drawerCloseBtn.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', (e) => {
+      if (e.target === drawerOverlay) closeDrawer();
+    });
+
+    // Privacy Eye Toggle Feature (Obscure GH₵ amounts for on-floor security)
+    const privacyToggle = document.getElementById('privacyToggle');
+    const privacyIcon = document.getElementById('privacyIcon');
+    let isHidden = false;
+
+    privacyToggle.addEventListener('click', () => {
+      isHidden = !isHidden;
+      const figures = document.querySelectorAll('.total-figure');
+      
+      if (isHidden) {
+        privacyIcon.innerText = 'visibility_off';
+        figures.forEach(el => {
+          el.setAttribute('data-original', el.innerText);
+          el.innerText = 'GH₵ ••••••';
+        });
+        showToast('Privacy Mode Enabled: Totals hidden');
+      } else {
+        privacyIcon.innerText = 'visibility';
+        figures.forEach(el => {
+          el.innerText = el.getAttribute('data-val') || el.getAttribute('data-original');
+        });
+        showToast('Totals visible');
+      }
+    });
+
+    // Close Out Actions
+    document.getElementById('closeOutConfirmBtn').addEventListener('click', () => {
+      showToast('Daily Reconciled Balance (GH₵ 6,430.00) locked.');
+    });
+
+    document.getElementById('exportReportBtn').addEventListener('click', () => {
+      showToast('Compiling PDF... Dispatching to Boutique Owner WhatsApp');
+    });
+
+    function handleAtelierAlert() {
+      showToast('Dispatched Restock request to Atelier Osu floor');
+    }
+
+    // Lightweight Toast Notification
+    function showToast(text) {
+      const toast = document.getElementById('toastMessage');
+      const toastText = document.getElementById('toastText');
+      toastText.innerText = text;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+  </script>
+</body></html>

@@ -1,0 +1,109 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 10-09-2026 16:50
+last_updated: 10-09-2026 16:50
+project: outfits-fashion
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+development_status:
+  epic-1: in-progress
+  1-1-greenfield-scaffold-local-environment-and-ci: review
+  1-2-brand-theme-base-components-and-accessible-app-shell: backlog
+  1-3-identity-module-sessions-and-first-admin: backlog
+  1-4-notification-delivery-foundation: backlog
+  1-5-sign-in-with-password-and-whatsapp-code: backlog
+  1-6-reset-password-by-whatsapp-code: backlog
+  1-7-idle-timeout-and-session-expiry-warning: backlog
+  1-8-manage-staff-accounts: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-settings-hub-and-stockrooms: backlog
+  2-2-delivery-areas-with-cost-ranges: backlog
+  2-3-add-and-edit-products-with-sizes-and-colours: backlog
+  2-4-product-photos: backlog
+  2-5-stock-per-stockroom: backlog
+  2-6-transfer-stock-between-stockrooms: backlog
+  2-7-draft-autosave-and-restore-for-admin-editors: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-storefront-shell-ssr-and-error-offline-states: backlog
+  3-2-catalog-and-category-pages: backlog
+  3-3-search: backlog
+  3-4-product-page-with-gallery-and-sizes: backlog
+  3-5-delivery-area-guidance: backlog
+  3-6-home-page-and-admin-hero-featured-control: backlog
+  3-7-lookbook: backlog
+  3-8-about-contact-and-newsletter: backlog
+  3-9-share-previews-and-search-indexing: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-cart-drawer: backlog
+  4-2-discount-codes: backlog
+  4-3-place-order-api-with-atomic-stock-reservation: backlog
+  4-4-order-confirmation-and-lookup: backlog
+  4-5-guest-checkout-form-pay-on-delivery: backlog
+  4-6-checkout-stock-conflict-duplicate-and-offline-handling: backlog
+  4-7-checkout-bot-check-turnstile: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-admin-orders-inbox: backlog
+  5-2-new-order-alerts-and-unopened-flag: backlog
+  5-3-order-detail-contact-buttons-and-delivery-price: backlog
+  5-4-order-status-workflow-and-cancel: backlog
+  5-5-confirm-order-with-stockroom-choice: backlog
+  5-6-dispatch-delivered-and-cash-or-momo-collection: backlog
+  5-7-unreachable-orders-and-auto-cancel: backlog
+  5-8-failed-delivery-hold-or-return-to-stock: backlog
+  5-9-daily-review: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-production-deployment-and-configuration: backlog
+  6-2-backups-and-a-tested-restore: backlog
+  6-3-observability-and-drift-alerts: backlog
+  6-4-performance-and-accessibility-audit: backlog
+  6-5-end-to-end-flows-and-data-protection-review: backlog
+  epic-6-retrospective: optional
+
+  epic-7: backlog
+  7-1-paystack-provider-and-webhook-processing: backlog
+  7-2-send-and-resend-a-payment-link: backlog
+  7-3-manual-mark-paid-and-daily-reconciliation: backlog
+  7-4-pay-online-with-paystack: backlog
+  7-5-deposit-rule-for-new-customers: backlog
+  7-6-cancel-and-refund-paid-orders: backlog
+  7-7-daily-money-view-with-paystack-and-the-refund-end-to-end-flo: backlog
+  epic-7-retrospective: optional

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Outfit Admin • Dispatch &amp; Orders</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Play CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration Verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fff8f5",
+            "inverse-primary": "#ffb59a",
+            "surface-container-high": "#f0e6e1",
+            "on-primary-fixed-variant": "#7b2f0d",
+            "outline-variant": "#dbc1b8",
+            "inverse-surface": "#342f2c",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#370e00",
+            "surface-dim": "#e1d8d3",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#281900",
+            "surface-container-low": "#fbf2ec",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#0f5131",
+            "surface-bright": "#fff8f5",
+            "outline": "#88726b",
+            "on-primary-container": "#ffffff",
+            "on-surface": "#1f1b18",
+            "on-background": "#1f1b18",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#b85d38",
+            "secondary-container": "#fdba45",
+            "surface-container": "#f6ece7",
+            "background": "#fff8f5",
+            "secondary-fixed": "#ffdeae",
+            "tertiary-fixed": "#b0f1c5",
+            "on-tertiary-fixed": "#002110",
+            "primary": "#994522",
+            "tertiary-fixed-dim": "#95d5aa",
+            "on-surface-variant": "#55433c",
+            "inverse-on-surface": "#f9efe9",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#994623",
+            "surface-variant": "#eae1db",
+            "on-secondary-container": "#6f4b00",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#eae1db",
+            "on-tertiary-container": "#000602",
+            "tertiary-container": "#46835e",
+            "tertiary": "#2c6947",
+            "on-secondary-fixed-variant": "#604100",
+            "error": "#ba1a1a",
+            "primary-fixed": "#ffdbce",
+            "secondary": "#7f5700",
+            "primary-fixed-dim": "#ffb59a",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#fdba45"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "margin-desktop": "2.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-md": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "display-hero": ["Playfair Display"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "label-currency": ["Plus Jakarta Sans"],
+            "headline-md": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }],
+            "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-currency": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Subtle pulse animation for high priority orders */
+    @keyframes alert-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.03); }
+    }
+    .animate-badge-pulse {
+      animation: alert-pulse 2.2s infinite ease-in-out;
+    }
+    /* Custom scrollbar suppression for smooth horizontal chip touch rows */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen pb-24 select-none">
+<!-- ================= TOP APP BAR (Boutique Admin Header) ================= -->
+<header class="sticky top-0 z-40 bg-surface shadow-sm">
+<div class="px-margin h-14 flex items-center justify-between">
+<!-- Left: Boutique Brand & Location Hub -->
+<div class="flex items-center gap-space-sm">
+<button aria-label="Open menu drawer" class="min-h-[48px] min-w-[48px] flex items-center justify-center text-primary active:scale-95 transition-transform duration-150 -ml-2 rounded-lg" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">OUTFIT ADMIN</span>
+<span class="px-1.5 py-0.5 bg-secondary-fixed text-on-secondary-fixed font-label-md text-body-sm rounded font-bold">GH</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 leading-none">
+<span class="material-symbols-outlined text-[13px] text-primary">storefront</span>
+            Osu Atelier • Accra Hub
+          </p>
+</div>
+</div>
+<!-- Right: Action Icons (Notifications + Staff Profile Avatar) -->
+<div class="flex items-center gap-1">
+<!-- Notification Bell with Badge (3 Unopened Orders) -->
+<button aria-label="Notifications" class="min-h-[48px] min-w-[48px] relative flex items-center justify-center text-on-surface-variant active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2.5 right-2 min-w-[18px] h-[18px] px-1 bg-primary text-on-primary font-label-md text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
+            3
+          </span>
+</button>
+<!-- Staff Avatar -->
+<button aria-label="Staff profile" class="min-h-[48px] min-w-[48px] flex items-center justify-center active:scale-95 transition-transform duration-150" type="button">
+<div class="w-8 h-8 rounded-full bg-primary-fixed border border-outline-variant flex items-center justify-center text-on-primary-fixed font-label-lg font-bold">
+            NO
+          </div>
+</button>
+</div>
+</div>
+<!-- Quick Search Input -->
+<div class="px-margin pb-3 pt-1">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">search</span>
+<input class="w-full h-12 pl-10 pr-10 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-all" placeholder="Search order #, customer name, phone, or landmark (e.g. East Legon)..." type="search"/>
+<button aria-label="Filter voice or options" class="absolute right-2 min-h-[40px] min-w-[40px] flex items-center justify-center text-outline-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Daily Operational Metrics Snapshot Bar (Sand Layering) -->
+<div class="bg-surface-container border-y border-outline-variant px-margin py-2 flex items-center justify-between text-on-surface-variant overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 whitespace-nowrap">
+<span class="font-body-sm text-body-sm text-outline">Today:</span>
+<span class="font-label-lg text-label-lg text-on-surface">14 Orders</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5 whitespace-nowrap">
+<span class="font-body-sm text-body-sm text-outline">Pending Dispatch:</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">9</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5 whitespace-nowrap">
+<span class="font-body-sm text-body-sm text-outline">Collected:</span>
+<span class="font-label-currency text-label-currency text-tertiary">GH₵ 4,280</span>
+</div>
+</div>
+</header>
+<!-- ================= FILTER PILLS SECTION ================= -->
+<section class="bg-surface py-2.5 px-margin sticky top-[138px] z-30 shadow-[0_2px_8px_-2px_rgba(30,26,23,0.04)]">
+<!-- Row 1: Order Status Horizontal Chips (Minimum 36px/48px tap targets) -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<!-- All Tab -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface font-label-md text-label-md text-on-surface whitespace-nowrap active:scale-95 transition-transform flex items-center gap-1.5 min-h-[36px]">
+        All <span class="text-outline font-normal">28</span>
+</button>
+<!-- New Tab (Active / Highlighted with Badge) -->
+<button class="h-9 px-3.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md whitespace-nowrap shadow-sm active:scale-95 transition-transform flex items-center gap-1.5 min-h-[36px]">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-ping inline-block"></span>
+<span>New</span>
+<span class="px-1.5 py-0.2 bg-primary font-bold text-on-primary rounded text-[11px]">3</span>
+</button>
+<!-- Confirmed Tab -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface font-label-md text-label-md text-on-surface whitespace-nowrap active:scale-95 transition-transform flex items-center gap-1.5 min-h-[36px]">
+        Confirmed <span class="text-outline font-normal">6</span>
+</button>
+<!-- Dispatched Tab -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface font-label-md text-label-md text-on-surface whitespace-nowrap active:scale-95 transition-transform flex items-center gap-1.5 min-h-[36px]">
+        Dispatched <span class="text-outline font-normal">8</span>
+</button>
+<!-- Delivered Tab -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface font-label-md text-label-md text-on-surface whitespace-nowrap active:scale-95 transition-transform flex items-center gap-1.5 min-h-[36px]">
+        Delivered <span class="text-outline font-normal">9</span>
+</button>
+<!-- Failed Tab -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface font-label-md text-label-md text-on-surface whitespace-nowrap active:scale-95 transition-transform flex items-center gap-1.5 min-h-[36px]">
+        Failed <span class="text-outline font-normal">1</span>
+</button>
+<!-- Cancelled Tab -->
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant bg-surface font-label-md text-label-md text-on-surface whitespace-nowrap active:scale-95 transition-transform flex items-center gap-1.5 min-h-[36px]">
+        Cancelled <span class="text-outline font-normal">1</span>
+</button>
+</div>
+<!-- Row 2: Secondary Quick Payment Status Toggles -->
+<div class="flex items-center gap-2 mt-2 pt-1 border-t border-surface-variant overflow-x-auto no-scrollbar">
+<span class="font-body-sm text-body-sm text-outline uppercase tracking-wider text-[11px] font-bold whitespace-nowrap mr-1">Payment:</span>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-primary font-label-md text-body-sm font-semibold whitespace-nowrap">
+        All Payments
+      </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label-md text-body-sm whitespace-nowrap">
+        Unpaid (Pending MoMo/Cash)
+      </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label-md text-body-sm whitespace-nowrap">
+        Paid (Paystack/MoMo)
+      </button>
+</div>
+</section>
+<!-- ================= ORDERS STREAM ================= -->
+<main class="px-margin pt-3 flex flex-col gap-3.5 max-w-2xl mx-auto w-full">
+<!-- ----------------- CARD 1: NEW & UNOPENED (Urgency) ----------------- -->
+<article class="bg-surface-container-lowest border-2 border-primary-container rounded-xl shadow-[0px_4px_16px_rgba(184,93,56,0.12)] overflow-hidden transition-transform">
+<!-- Card Top Ribbon / Priority Tag -->
+<div class="bg-primary-fixed text-on-primary-fixed px-3 py-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="animate-badge-pulse inline-flex items-center gap-1 bg-primary text-on-primary px-2 py-0.5 rounded font-label-md text-body-sm font-bold tracking-wide uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+            NEW ORDER
+          </span>
+<span class="font-title-md text-title-md tracking-tight text-on-primary-fixed">#OF-8495</span>
+</div>
+<div class="flex items-center gap-1 font-label-md text-body-sm text-primary font-bold">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+          5m ago
+        </div>
+</div>
+<!-- Main Body -->
+<div class="p-3.5 flex flex-col gap-3">
+<!-- Customer Details & Quick Phone Contact -->
+<div class="flex items-start justify-between gap-2">
+<div class="flex-1">
+<h2 class="font-title-md text-title-md text-on-surface flex items-center gap-1.5">
+              Nana Ama Osei
+              <span class="text-tertiary material-symbols-outlined text-[18px]" title="Registered Customer">verified</span>
+</h2>
+<a class="font-body-md text-body-md text-primary font-semibold tracking-wide inline-flex items-center gap-1 mt-0.5" href="tel:+233248891234">
+<span class="material-symbols-outlined text-[16px]">call</span>
+              +233 24 889 1234
+            </a>
+</div>
+<!-- Price & Items Total -->
+<div class="text-right">
+<div class="font-body-sm text-body-sm text-outline">Order Total</div>
+<div class="font-label-currency text-title-md text-primary font-bold">GH₵ 970.00</div>
+</div>
+</div>
+<!-- Landmark Highlight Box -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-2.5 flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5 shrink-0">location_on</span>
+<div>
+<div class="font-label-md text-body-sm text-on-surface-variant font-bold">Delivery Landmark</div>
+<p class="font-body-md text-body-md text-on-surface font-medium leading-tight">
+              East Legon, near American House / Total filling station
+            </p>
+</div>
+</div>
+<!-- Items Ordered Summary -->
+<div class="flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm pt-1">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0">checkroom</span>
+<div>
+<span class="font-bold text-on-surface">2 items:</span>
+            Akoma Terracotta Maxi Dress (M), Sankofa Brass Choker
+          </div>
+</div>
+<!-- Payment Status Pill -->
+<div class="flex items-center justify-between pt-1">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-body-sm font-bold">
+<span class="material-symbols-outlined text-[15px]">payments</span>
+            UNPAID - Cash/MoMo on Delivery
+          </span>
+<span class="font-body-sm text-body-sm text-outline">Standard Dispatch</span>
+</div>
+<!-- Action Row (Large 48px Touch Targets for Store Floor Staff) -->
+<div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+<!-- WhatsApp Customer Trigger -->
+<a class="min-h-[48px] px-3 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform border border-tertiary/20" href="https://wa.me/233248891234" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px] text-tertiary">chat</span>
+            WhatsApp
+          </a>
+<!-- Call Customer Trigger -->
+<a class="min-h-[48px] px-3 rounded-lg bg-surface border border-outline font-label-lg text-label-lg text-on-surface font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform" href="tel:+233248891234">
+<span class="material-symbols-outlined text-[20px] text-primary">call</span>
+            Call Nana
+          </a>
+<!-- Primary Flow Action: Review & Assign Rider (Full Width Span) -->
+<button class="col-span-2 min-h-[48px] px-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-sm active:scale-98 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+            Review &amp; Assign Rider
+          </button>
+</div>
+</div>
+</article>
+<!-- ----------------- CARD 2: CONFIRMED (Assigning Rider) ----------------- -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<!-- Header -->
+<div class="bg-surface-container-low px-3.5 py-2.5 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-md text-body-sm font-bold bg-secondary-fixed text-on-secondary-fixed">
+            CONFIRMED
+          </span>
+<span class="font-title-md text-title-md text-on-surface">#OF-8493</span>
+</div>
+<div class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+          42m ago
+        </div>
+</div>
+<div class="p-3.5 flex flex-col gap-3">
+<!-- Customer & Cost -->
+<div class="flex items-start justify-between gap-2">
+<div class="flex-1">
+<h2 class="font-title-md text-title-md text-on-surface">Kwame Mensah</h2>
+<a class="font-body-md text-body-md text-on-surface-variant inline-flex items-center gap-1 mt-0.5" href="tel:+233204456789">
+<span class="material-symbols-outlined text-[16px] text-outline">call</span>
+              +233 20 445 6789
+            </a>
+</div>
+<div class="text-right">
+<div class="font-body-sm text-body-sm text-outline">Total + Rider</div>
+<div class="font-label-currency text-title-md text-on-surface font-bold">GH₵ 570.00</div>
+</div>
+</div>
+<!-- Location Landmark -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-2.5 flex items-start gap-2">
+<span class="material-symbols-outlined text-outline text-[20px] mt-0.5 shrink-0">near_me</span>
+<p class="font-body-md text-body-md text-on-surface leading-tight">
+<span class="font-bold">Osu, Danquah Circle</span> near Frankie's Fast Food
+          </p>
+</div>
+<!-- Items + Rider Status Note -->
+<div class="space-y-1 text-body-sm font-body-sm">
+<div class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[17px]">inventory_2</span>
+<span>1 item • Adum Linen Kaftan (XL)</span>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded px-2.5 py-1.5 flex items-center justify-between text-on-surface font-body-sm">
+<span class="flex items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined text-[17px]">two_wheeler</span>
+              Assigned to Rider Kofi (Yango Express)
+            </span>
+<span class="font-label-md text-outline">ETA 15m</span>
+</div>
+</div>
+<!-- Payment Chip -->
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-body-sm font-bold">
+<span class="material-symbols-outlined text-[15px] text-tertiary">check_circle</span>
+            PAID via Paystack
+          </span>
+<span class="font-body-sm text-body-sm text-outline">GH₵ 20 Rider Fee Included</span>
+</div>
+<!-- Quick Actions Row -->
+<div class="grid grid-cols-3 gap-2 pt-2 border-t border-outline-variant">
+<button class="min-h-[48px] px-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            Dispatch
+          </button>
+<a class="min-h-[48px] px-2 rounded-lg bg-surface border border-outline font-label-md text-label-md text-on-surface font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform" href="tel:+233245009988">
+<span class="material-symbols-outlined text-[18px] text-primary">call</span>
+            Call Rider
+          </a>
+<button class="min-h-[48px] px-2 rounded-lg bg-surface-container font-label-md text-label-md text-on-surface-variant font-medium flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button">
+            Details
+          </button>
+</div>
+</div>
+</article>
+<!-- ----------------- CARD 3: DISPATCHED (En Route to Kumasi) ----------------- -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<!-- Header -->
+<div class="bg-surface-container-low px-3.5 py-2.5 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-md text-body-sm font-bold bg-secondary text-on-secondary">
+            DISPATCHED
+          </span>
+<span class="font-title-md text-title-md text-on-surface">#OF-8491</span>
+</div>
+<div class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+          2h ago
+        </div>
+</div>
+<div class="p-3.5 flex flex-col gap-3">
+<!-- Customer & Cost -->
+<div class="flex items-start justify-between gap-2">
+<div class="flex-1">
+<h2 class="font-title-md text-title-md text-on-surface">Abena Serwaa</h2>
+<a class="font-body-md text-body-md text-on-surface-variant inline-flex items-center gap-1 mt-0.5" href="tel:+233551239876">
+<span class="material-symbols-outlined text-[16px] text-outline">call</span>
+              +233 55 123 9876
+            </a>
+</div>
+<div class="text-right">
+<div class="font-body-sm text-body-sm text-error font-bold">To Collect</div>
+<div class="font-label-currency text-title-md text-primary font-bold">GH₵ 515.00</div>
+</div>
+</div>
+<!-- Destination Landmark -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-2.5 flex items-start gap-2">
+<span class="material-symbols-outlined text-outline text-[20px] mt-0.5 shrink-0">local_shipping</span>
+<div>
+<div class="font-label-md text-body-sm text-primary font-bold">Kumasi Regional Route</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight">
+              Kumasi Hub, KNUST Tech Junction (VIP Parcel Office)
+            </p>
+</div>
+</div>
+<!-- Items + Breakdown note -->
+<div class="text-body-sm font-body-sm text-on-surface-variant">
+<span>1 item • Osu Batik Wrap (S)</span>
+<p class="text-outline text-[12px] mt-0.5">Includes GH₵ 35 Kumasi Parcel Bus Charge.</p>
+</div>
+<!-- Payment Chip -->
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-error-container text-on-error-container font-label-md text-body-sm font-bold">
+<span class="material-symbols-outlined text-[15px]">pending</span>
+            UNPAID - Collect on Delivery
+          </span>
+</div>
+<!-- Quick Actions Row -->
+<div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+<button class="min-h-[48px] px-3 rounded-lg bg-tertiary text-on-tertiary font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">check</span>
+            Mark Delivered
+          </button>
+<a class="min-h-[48px] px-3 rounded-lg bg-surface border border-outline font-label-lg text-label-lg text-on-surface font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform" href="https://wa.me/233551239876" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px] text-tertiary">chat</span>
+            WhatsApp Rider
+          </a>
+</div>
+</div>
+</article>
+<!-- ----------------- CARD 4: DELIVERED (Completed Order) ----------------- -->
+<article class="bg-surface-container border border-outline-variant rounded-xl opacity-90">
+<!-- Header -->
+<div class="px-3.5 py-2.5 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-md text-body-sm font-bold bg-tertiary-fixed text-on-tertiary-fixed">
+            DELIVERED
+          </span>
+<span class="font-title-md text-title-md text-on-surface">#OF-8488</span>
+</div>
+<div class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+          Today, 11:20 AM
+        </div>
+</div>
+<div class="p-3.5 flex flex-col gap-2.5">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Efua Darko</h2>
+<p class="font-body-sm text-body-sm text-outline">Cantonments, Embassy Road</p>
+</div>
+<div class="text-right">
+<div class="font-body-sm text-body-sm text-outline">3 items</div>
+<div class="font-label-currency text-title-md text-tertiary font-bold">GH₵ 1,450.00</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 text-body-sm font-body-sm">
+<span class="inline-flex items-center gap-1 text-tertiary font-bold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+            PAID - MoMo Collected
+          </span>
+<button class="text-primary font-label-md text-body-sm font-bold hover:underline min-h-[48px] flex items-center" type="button">
+            View Receipt
+          </button>
+</div>
+</div>
+</article>
+</main>
+<!-- ================= BOTTOM NAVIGATION BAR ================= -->
+<!-- Anchored from Shared Components JSON: type "label_icon", 5 tabs, active state highlighting Orders -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-xs py-1 bg-surface shadow-[0px_8px_24px_-4px_rgba(30,26,23,0.08)] min-h-[48px]">
+<!-- Tab 1: Orders (ACTIVE DESTINATION) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold py-1 min-h-[48px] relative active:scale-95 transition-transform duration-150" href="#orders">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+<span class="font-label-md text-label-md">Orders Dispatch</span>
+<!-- Order alert indicator -->
+<span class="absolute top-1 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
+</a>
+<!-- Tab 2: Storefront / Catalog -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#storefront">
+<span class="material-symbols-outlined text-[24px]">storefront</span>
+<span class="font-label-md text-label-md">Storefront</span>
+</a>
+<!-- Tab 3: Inventory SKUs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#inventory">
+<span class="material-symbols-outlined text-[24px]">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory SKUs</span>
+</a>
+<!-- Tab 4: Messages / WhatsApp Hub -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#messages">
+<span class="material-symbols-outlined text-[24px]">chat</span>
+<span class="font-label-md text-label-md">Messages</span>
+</a>
+<!-- Tab 5: Settings / Hub -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 min-h-[48px] hover:text-primary transition-colors duration-150 active:scale-95" href="#settings">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="font-label-md text-label-md">Boutique</span>
+</a>
+</nav>
+</body></html>

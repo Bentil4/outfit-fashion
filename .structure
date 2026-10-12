@@ -1,0 +1,136 @@
+# Outfit Fashion: project structure (target layout)
+#
+# Source of truth: _bmad-output/planning-artifacts/architecture/.../ARCHITECTURE-SPINE.md
+# (AD-1 modular monolith, AD-14 REST + OpenAPI client, AD-15 one Angular app) and Story 1.1 in
+# _bmad-output/planning-artifacts/epics.md. Folders marked (later) are created by the story named,
+# not up front. Nothing here is scaffolded yet.
+
+outfits-fashion/
+├── Frontend/                              # ONE Angular 22.x app: storefront (SSR) + admin (client-rendered)
+│   ├── angular.json
+│   ├── package.json                       # versions pinned via lockfile
+│   ├── tsconfig.json  tsconfig.app.json  tsconfig.spec.json
+│   ├── tailwind / postcss config          # Tailwind CSS; tokens come from DESIGN.md
+│   ├── eslint.config.js                   # boundary rules below are enforced here
+│   ├── public/                            # static assets: favicon, robots.txt, fonts (self-hosted), og default image
+│   ├── e2e/                               # Playwright (Story 6.5, 7.7): browse-to-order, admin confirm-to-delivered, refund
+│   └── src/
+│       ├── main.ts  main.server.ts  server.ts   # browser + SSR entry points (SSR applies to storefront routes only)
+│       ├── index.html  styles.css               # design tokens as CSS custom properties, @theme for Tailwind
+│       ├── environments/                        # public config only: apiBaseUrl, turnstileSiteKey, sentry DSN (no secrets)
+│       └── app/
+│           ├── app.config.ts  app.config.server.ts  app.routes.ts   # two lazy route groups: '' (storefront), 'admin'
+│           ├── api-client/                      # GENERATED from Backend/openapi/openapi.json: never hand-edited
+│           │   └── (models, services)           # regenerate with `npm run api:generate`
+│           ├── core/                            # app-wide singletons, no UI
+│           │   ├── http/                        # interceptors: error envelope, 401 redirect, X-User-Activity header, idempotency
+│           │   ├── seo/                         # PageMeta service: title, description, Open Graph, canonical, JSON-LD
+│           │   ├── a11y/                        # LiveAnnouncer (polite + assertive regions), focus-return helper
+│           │   ├── storage/                     # SSR-safe localStorage/sessionStorage wrappers
+│           │   └── config/                      # typed runtime config
+│           ├── shared/                          # used by BOTH storefront and admin; no feature knowledge
+│           │   ├── ui/                          # Spartan.ng helm components + brand variants (button, input, dialog, sheet,
+│           │   │                                #   alertdialog, tabs, toast, skeleton, badge, radio-option, quantity-stepper, ...)
+│           │   ├── forms/                       # field components with autocomplete/inputmode tokens (UX Forms table)
+│           │   ├── pipes/                       # money (pesewas -> 'GH₵ 1,234'), date (Africa/Accra), phone
+│           │   ├── state/                       # small signal helpers (loadable resource, debounce, persisted signal)
+│           │   └── layout/                      # error banner, empty state, not-found, offline banner
+│           ├── storefront/                      # public site (lazy route group, SSR)
+│           │   ├── shell/                       # header, footer, nav/footer link registry, cart button
+│           │   ├── home/                        # hero, categories, featured (Stories 3.6)
+│           │   ├── catalog/                     # list, category, search, filters sheet, product card 3:4 (3.2, 3.3)
+│           │   ├── product/                     # gallery (non-swipe controls), size selector, area guidance (3.4, 3.5)
+│           │   ├── cart/                        # cart drawer + cart store (signals, browser-persisted) (4.1)
+│           │   ├── checkout/                    # guest form, payment choice, Turnstile, conflict/offline states (4.5-4.7)
+│           │   ├── order/                       # confirmation, 'check my order' lookup (ref + phone) (4.4)
+│           │   ├── lookbook/  about/  contact/  privacy/  newsletter/   (3.7, 3.8, 6.5)
+│           │   └── storefront.routes.ts
+│           ├── admin/                           # private app (lazy route group, client-rendered only, no SSR)
+│           │   ├── shell/                       # sidebar/bottom nav, session timeout warning (alertdialog), draft restore
+│           │   ├── auth/                        # login, WhatsApp code, forgot/reset, must-change-password (1.5-1.7)
+│           │   ├── orders/                      # inbox, detail, confirm dialog (stockroom), status actions, collection, refund
+│           │   ├── daily-review/                # orders by status, stock levels, money by method (admin-only totals)
+│           │   ├── products/                    # list, editor (variants, photos, per-stockroom stock), quick entry
+│           │   ├── stock/                       # stock grid, adjust, transfer dialog
+│           │   ├── settings/                    # hub registry: stockrooms, delivery-areas, discounts, deposit rule, users
+│           │   ├── content/                     # homepage hero/featured, lookbook manager, newsletter list + CSV export
+│           │   ├── users/                       # staff accounts (admin only)
+│           │   └── admin.routes.ts              # role guards on every route; staff hidden routes are also denied by the API
+│           └── testing/                         # test utilities, fixtures, harnesses (not shipped)
+│
+├── Backend/                               # ONE NestJS app (11.x or 12; decided in Story 1.1): modular monolith
+│   ├── package.json  nest-cli.json  tsconfig.json  tsconfig.build.json
+│   ├── eslint.config.js                   # boundary rule: no cross-module imports except a module's public index.ts (AD-1)
+│   ├── prisma/
+│   │   ├── schema.prisma                  # Prisma pinned to 7.x (not 8); pgboss schema excluded from drift checks
+│   │   ├── migrations/                    # committed; applied at deploy; raw SQL only in stock guarded updates and CHECK constraints
+│   │   └── seed.ts                        # dev-only sample catalog (never run in production)
+│   ├── openapi/
+│   │   └── openapi.json                   # committed generated spec = contract source for the Angular client (AD-14)
+│   ├── cli/                               # one-off commands, run with the app's config + DB
+│   │   ├── create-admin.ts                # first admin, no public sign-up (AD-13)
+│   │   ├── reset-admin.ts                 # emergency reset
+│   │   └── replay-paystack-webhook.ts     # + sample payloads under cli/samples/ (Story 7.1)
+│   ├── src/
+│   │   ├── main.ts                        # bootstrap: rawBody:true (Paystack), global validation pipe, helmet, cookies, versioned /api/v1
+│   │   ├── app.module.ts
+│   │   ├── shared/                        # no business rules; imported by every module
+│   │   │   ├── config/                    # typed config service, validated at boot, the ONLY reader of process.env
+│   │   │   ├── money/                     # integer pesewas helpers, roundCedi (shared by deposit/refund/discount)
+│   │   │   ├── ids/                       # UUID v7
+│   │   │   ├── errors/                    # error envelope, stable 409 codes, exception filter
+│   │   │   ├── audit/                     # AuditLog writer (who, when, why)
+│   │   │   ├── redaction/                 # PII masking for logs
+│   │   │   ├── http/                      # @Public(), role decorators, cursor pagination, idempotency helpers
+│   │   │   ├── logging/                   # structured JSON logger (pino) with request id
+│   │   │   ├── jobs/                      # pg-boss wiring, job registry, token-carrying timer helper
+│   │   │   └── health/                    # GET /api/v1/health
+│   │   └── modules/                       # one folder per module; each owns its tables (no cross-module table access)
+│   │       ├── identity/                  # users, sessions, auth_codes, roles, password rules, idle timeout
+│   │       ├── customers/                 # customers by canonical phone
+│   │       ├── catalog/                   # products, variants, categories, product photos (calls stock for availability)
+│   │       ├── stock/                     # stockrooms, stock levels, VariantStock (reserved), movements; ONLY writer of stock
+│   │       ├── orders/                    # orders, order lines, state machine, discounts, deposit gate, delivery fee
+│   │       ├── payments/                  # payment ledger, links, webhook inbox, Paystack adapter, refund/deposit rules
+│   │       ├── notifications/             # channel adapters (whatsapp, sms, email, stub), notification_logs, admin_events
+│   │       ├── content/                   # homepage config, lookbook, newsletter signups
+│   │       ├── media/                     # S3-compatible storage, upload URLs, 3:4 crop, compression
+│   │       └── settings/                  # code-defined key registry, delivery areas, deposit rule values
+│   │           # every module has the same inside:
+│   │           #   <module>.module.ts          NestJS wiring
+│   │           #   <module>.service.ts         the module's PUBLIC use-case surface (other modules call only this)
+│   │           #   index.ts                    exports the public surface and types: the only allowed import target
+│   │           #   api/                        controllers, DTOs (XxxDto), mappers; thin, no business logic
+│   │           #   domain/                     pure logic: state machines, money rules, validators (unit-tested, no I/O)
+│   │           #   data/                       Prisma repositories; transactions opened by the service use-case
+│   │           #   jobs/                       pg-boss handlers named module.action
+│   │           #   adapters/                   (payments, notifications, media) provider adapters behind one interface
+│   └── test/
+│       ├── e2e/                           # API-level tests against a real test database
+│       ├── concurrency/                   # many simultaneous orders for the last item (stock invariant, AD-3)
+│       └── fixtures/                      # factories, Paystack webhook payloads
+│
+├── docs/                                  # human documents, not generated code
+│   ├── runbook.md                         # deploy, rollback, restore drill, emergency admin reset
+│   ├── decisions/                         # hosting choice, data retention, provider choices (Stories 6.1, 6.5)
+│   └── audits/                            # go-live checklist, accessibility and performance audit results
+│
+├── .github/workflows/                     # CI: lint, unit tests, build, OpenAPI drift check (generated client up to date)
+├── docker-compose.yml                     # local only: PostgreSQL (pinned major) + MinIO (S3 compatible)
+├── .env.example                           # variable NAMES only; never real secrets
+├── .gitignore  .editorconfig  .nvmrc
+├── README.md                              # how to run locally, scripts, structure overview
+├── MEMORY.md                              # conversation and decision log
+├── .structure                             # this file
+├── _bmad/  _bmad-output/  .claude/        # BMAD tooling and planning artifacts (keep; not part of the app)
+└── TODO_frontend-developer.md             # early frontend plan (superseded by the planning artifacts above)
+
+# Rules this layout enforces
+#  1. Frontend talks to the API only through src/app/api-client (generated). No hand-written fetches to /api.
+#  2. Business rules (money, deposit, refund, stock, state transitions) live only in Backend/src/modules/*/domain.
+#     The client never computes them.
+#  3. Backend modules import each other only through the other module's index.ts; never its data/ or tables.
+#  4. All stock writes go through modules/stock; all payment status comes from the payments ledger.
+#  5. storefront/ and admin/ never import from each other; both may import shared/ and core/.
+#  6. process.env is read only by Backend/src/shared/config.
+#  7. Secrets live in the host's environment, never in the repo (.env.example lists names only).
