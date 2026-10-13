@@ -5,14 +5,17 @@ import { NotificationValidationError } from './domain/notification-validation.js
 import { NotificationsService } from './notifications.service.js';
 import type { QueueService } from './queue/queue.service.js';
 
-function setup(enqueue: () => Promise<string | null> = () => Promise.resolve('job-id')) {
+function setup(
+  enqueue: () => Promise<string | null> = () => Promise.resolve('job-id'),
+  retryDelaySeconds = 5,
+) {
   const enqueueNotification = jest.fn(enqueue);
   const config = {
     values: {
       notifications: {
         channels: ['whatsapp', 'sms'],
         attemptsPerChannel: 2,
-        retryDelaySeconds: 5,
+        retryDelaySeconds,
         sendTimeoutMs: 10000,
       },
     },
@@ -37,7 +40,24 @@ describe('NotificationsService.send', () => {
       recipient: { phone: '+233241234567' },
       channels: ['whatsapp', 'sms'],
     });
-    expect(options).toMatchObject({ id: result.notificationId, retryLimit: 3, retryBackoff: true });
+    expect(options).toMatchObject({
+      id: result.notificationId,
+      retryLimit: 3,
+      retryBackoff: true,
+      retryDelay: 5,
+      retryDelayMax: 300,
+      expireInSeconds: 40,
+    });
+  });
+
+  it('raises retryDelayMax when the configured delay is larger than the default cap', async () => {
+    const { service, enqueueNotification } = setup(undefined, 600);
+    await service.send('auth.login-code', PHONE, { code: '1' });
+    const [, options] = enqueueNotification.mock.calls[0] as unknown as [
+      unknown,
+      { retryDelayMax: number },
+    ];
+    expect(options.retryDelayMax).toBe(600);
   });
 
   it('rejects an unknown template key before enqueueing', async () => {

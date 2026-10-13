@@ -71,7 +71,7 @@ export class NotificationsService {
         retryLimit: totalAttempts(job.channels.length, attemptsPerChannel) - 1,
         retryDelay: retryDelaySeconds,
         retryBackoff: true,
-        retryDelayMax: RETRY_DELAY_MAX_SECONDS,
+        retryDelayMax: Math.max(RETRY_DELAY_MAX_SECONDS, retryDelaySeconds),
         expireInSeconds: Math.ceil(sendTimeoutMs / 1000) + JOB_EXPIRY_MARGIN_SECONDS,
       });
       return jobId !== null;
