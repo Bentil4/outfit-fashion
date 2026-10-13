@@ -63,3 +63,25 @@ model AuditLog {
   @@index([entity, entityId, createdAt])
   @@map("audit_logs")
 }
+
+enum NotificationStatus {
+  queued
+  sent
+  failed
+}
+
+model NotificationLog {
+  id             String             @id @db.Uuid
+  notificationId String             @db.Uuid
+  templateKey    String
+  channel        String
+  recipientRef   String
+  status         NotificationStatus
+  attempt        Int
+  errorSummary   String?
+  createdAt      DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime           @updatedAt @db.Timestamptz(3)
+
+  @@unique([notificationId, attempt])
+  @@map("notification_logs")
+}
