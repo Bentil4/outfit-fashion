@@ -45,8 +45,7 @@ export class QueueService implements OnModuleInit, OnApplicationShutdown {
 
   async isReachable(): Promise<boolean> {
     try {
-      await this.ensureStarted();
-      await withTimeout(this.boss.getDb().executeSql('SELECT 1'), QUEUE_PING_TIMEOUT_MS);
+      await withTimeout(this.ping(), QUEUE_PING_TIMEOUT_MS);
       return true;
     } catch {
       return false;
@@ -58,8 +57,14 @@ export class QueueService implements OnModuleInit, OnApplicationShutdown {
     return this.boss.send(NOTIFICATION_SEND_QUEUE, job, options);
   }
 
+  private async ping(): Promise<void> {
+    await this.ensureStarted();
+    await this.boss.getDb().executeSql('SELECT 1');
+  }
+
   private ensureStarted(): Promise<void> {
-    this.starting ??= this.start().catch((error: unknown) => {
+    this.starting ??= this.start().catch(async (error: unknown) => {
+      await this.boss.stop({ graceful: false }).catch(() => undefined);
       this.starting = undefined;
       this.logger.error(`Queue failed to start: ${error instanceof Error ? error.name : 'error'}`);
       throw error;
