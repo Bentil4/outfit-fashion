@@ -39,6 +39,23 @@ describe('WhatsAppAdapter', () => {
     expect(JSON.stringify(request.body)).toContain('482913');
   });
 
+  it('sends auth.reset-code with the reset template, button and code parameters', async () => {
+    const http = new RecordingHttpClient();
+    await new WhatsAppAdapter(WHATSAPP_CONFIG, http, 1000).send({
+      ...MESSAGE,
+      templateKey: 'auth.reset-code',
+    });
+    const { template } = http.requests[0].body as {
+      template: { name: string; components: unknown[] };
+    };
+    const parameters = [{ type: 'text', text: '482913' }];
+    expect(template.name).toBe('reset_code_tpl');
+    expect(template.components).toEqual([
+      { type: 'body', parameters },
+      { type: 'button', sub_type: 'url', index: '0', parameters },
+    ]);
+  });
+
   it('fails with a safe summary when the provider rejects the message', async () => {
     const http = new RecordingHttpClient({ status: 401, body: { error: '+233241234567' } });
     const outcome = new WhatsAppAdapter(WHATSAPP_CONFIG, http, 1000).send(MESSAGE);
@@ -50,7 +67,7 @@ describe('SmsAdapter', () => {
   const config = { apiUrl: 'https://sms.example/send', apiKey: 'key', senderId: 'Outfits' };
 
   it('sends a message trimmed to 160 characters', async () => {
-    const http = new RecordingHttpClient();
+    const http = new RecordingHttpClient({ status: 200, body: { status: 'success' } });
     await new SmsAdapter(config, http, 1000).send({ ...MESSAGE, text: 'x'.repeat(300) });
     const body = http.requests[0].body as { message: string; recipients: string[] };
     expect(body.message).toHaveLength(160);
@@ -61,8 +78,25 @@ describe('SmsAdapter', () => {
   it('fails when the provider answers 200 with a non-success status', async () => {
     const http = new RecordingHttpClient({ status: 200, body: { status: 'error' } });
     await expect(new SmsAdapter(config, http, 1000).send(MESSAGE)).rejects.toThrow(
-      'sms provider reported status "error"',
+      'sms provider did not confirm delivery',
     );
+  });
+
+  it.each([undefined, 'not json', {}, { status: 'pending' }])(
+    'does not count a 2xx with body %j as delivered',
+    async (body) => {
+      const http = new RecordingHttpClient({ status: 200, body });
+      await expect(new SmsAdapter(config, http, 1000).send(MESSAGE)).rejects.toThrow(
+        'sms provider did not confirm delivery',
+      );
+    },
+  );
+
+  it('accepts status success in any case and code ok', async () => {
+    for (const body of [{ status: 'SUCCESS' }, { code: 'ok' }]) {
+      const http = new RecordingHttpClient({ status: 200, body });
+      await expect(new SmsAdapter(config, http, 1000).send(MESSAGE)).resolves.toBeUndefined();
+    }
   });
 });
 
