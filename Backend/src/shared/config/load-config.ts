@@ -4,6 +4,7 @@ import {
   readChoice,
   readOptionalText,
   readPort,
+  readPositiveInteger,
   readText,
   readUrl,
 } from './env-readers.js';
@@ -11,6 +12,7 @@ import type { ReaderContext } from './env-readers.js';
 
 const NODE_ENVIRONMENTS = ['development', 'test', 'production'] as const;
 const NOTIFICATION_ADAPTERS = ['stub', 'whatsapp', 'sms', 'email'] as const;
+const COOKIE_SAME_SITE_VALUES = ['lax', 'strict'] as const;
 const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'] as const;
 
 export class ConfigurationError extends Error {}
@@ -26,6 +28,7 @@ export function loadConfig(env: RawEnvironment): AppConfig {
 }
 
 function readConfig(context: ReaderContext): AppConfig {
+  const siteUrl = readUrl(context, 'SITE_URL', ['http:', 'https:']);
   return {
     nodeEnv: readChoice(context, {
       name: 'NODE_ENV',
@@ -35,13 +38,35 @@ function readConfig(context: ReaderContext): AppConfig {
     port: readPort(context, 'PORT', '3000'),
     logLevel: readChoice(context, { name: 'LOG_LEVEL', choices: LOG_LEVELS, fallback: 'info' }),
     databaseUrl: readUrl(context, 'DATABASE_URL', ['postgresql:', 'postgres:']),
-    siteUrl: readUrl(context, 'SITE_URL', ['http:', 'https:']),
+    siteUrl,
     notificationAdapter: readChoice(context, {
       name: 'NOTIFICATION_ADAPTER',
       choices: NOTIFICATION_ADAPTERS,
     }),
     storage: readStorage(context),
+    auth: readAuth(context, siteUrl),
     sentryDsn: readOptionalText(context, 'SENTRY_DSN'),
+  };
+}
+
+function readAuth(context: ReaderContext, siteUrl: string): AppConfig['auth'] {
+  return {
+    lockoutThreshold: readPositiveInteger(context, 'LOGIN_LOCKOUT_THRESHOLD', '5'),
+    lockoutMinutes: readPositiveInteger(context, 'LOGIN_LOCKOUT_MINUTES', '15'),
+    loginRateLimit: {
+      maxAttempts: readPositiveInteger(context, 'LOGIN_RATE_LIMIT_ATTEMPTS', '10'),
+      windowSeconds: readPositiveInteger(context, 'LOGIN_RATE_LIMIT_WINDOW_SECONDS', '600'),
+    },
+    sessionLifetimeMinutes: readPositiveInteger(context, 'SESSION_LIFETIME_MINUTES', '720'),
+    passwordMinLength: readPositiveInteger(context, 'PASSWORD_MIN_LENGTH', '12'),
+    cookie: {
+      secure: siteUrl.startsWith('https:'),
+      sameSite: readChoice(context, {
+        name: 'COOKIE_SAME_SITE',
+        choices: COOKIE_SAME_SITE_VALUES,
+        fallback: 'lax',
+      }),
+    },
   };
 }
 
@@ -61,6 +86,9 @@ function enforceProductionRules(config: AppConfig, context: ReaderContext): void
   }
   if (config.notificationAdapter === 'stub') {
     context.problems.add('NOTIFICATION_ADAPTER', 'must not be "stub" when NODE_ENV=production');
+  }
+  if (!config.siteUrl.startsWith('https:')) {
+    context.problems.add('SITE_URL', 'must be https when NODE_ENV=production');
   }
   if (!config.sentryDsn) {
     context.problems.add('SENTRY_DSN', 'is required when NODE_ENV=production');
