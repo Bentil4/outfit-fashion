@@ -32,6 +32,7 @@ describe('loadConfig', () => {
       ...VALID_ENV,
       NODE_ENV: 'production',
       SENTRY_DSN: 'https://x@sentry.io/1',
+      SITE_URL: 'https://shop.example',
     };
     expect(() => loadConfig(production)).toThrow(ConfigurationError);
     expect(() => loadConfig(production)).toThrow(/NOTIFICATION_ADAPTER/);
@@ -43,12 +44,59 @@ describe('loadConfig', () => {
       NODE_ENV: 'production',
       NOTIFICATION_ADAPTER: 'whatsapp',
       SENTRY_DSN: 'https://x@sentry.io/1',
+      SITE_URL: 'https://shop.example',
     };
     expect(loadConfig(production).nodeEnv).toBe('production');
   });
 
   it('requires SENTRY_DSN in production', () => {
-    const production = { ...VALID_ENV, NODE_ENV: 'production', NOTIFICATION_ADAPTER: 'whatsapp' };
+    const production = {
+      ...VALID_ENV,
+      NODE_ENV: 'production',
+      NOTIFICATION_ADAPTER: 'whatsapp',
+      SITE_URL: 'https://shop.example',
+    };
     expect(() => loadConfig(production)).toThrow(/SENTRY_DSN/);
+  });
+});
+
+describe('loadConfig auth settings', () => {
+  it('defaults lockout to 5 failures for 15 minutes', () => {
+    expect(loadConfig(VALID_ENV).auth).toMatchObject({ lockoutThreshold: 5, lockoutMinutes: 15 });
+  });
+
+  it('marks the cookie Secure only for https site URLs', () => {
+    expect(loadConfig(VALID_ENV).auth.cookie.secure).toBe(false);
+    const secure = loadConfig({ ...VALID_ENV, SITE_URL: 'https://shop.example' });
+    expect(secure.auth.cookie.secure).toBe(true);
+  });
+
+  it('names an invalid auth variable', () => {
+    expect(() => loadConfig({ ...VALID_ENV, LOGIN_LOCKOUT_THRESHOLD: '0' })).toThrow(
+      /LOGIN_LOCKOUT_THRESHOLD must be a positive integer/,
+    );
+  });
+
+  it('requires an https SITE_URL in production', () => {
+    const production = {
+      ...VALID_ENV,
+      NODE_ENV: 'production',
+      NOTIFICATION_ADAPTER: 'whatsapp',
+      SENTRY_DSN: 'https://x@sentry.io/1',
+    };
+    expect(() => loadConfig(production)).toThrow(/SITE_URL must be https/);
+  });
+
+  it('defaults the login rate limit and honours overrides', () => {
+    expect(loadConfig(VALID_ENV).auth.loginRateLimit).toEqual({
+      maxAttempts: 10,
+      windowSeconds: 600,
+    });
+    const overridden = loadConfig({
+      ...VALID_ENV,
+      LOGIN_RATE_LIMIT_ATTEMPTS: '3',
+      LOGIN_RATE_LIMIT_WINDOW_SECONDS: '60',
+    });
+    expect(overridden.auth.loginRateLimit).toEqual({ maxAttempts: 3, windowSeconds: 60 });
   });
 });

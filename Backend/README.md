@@ -30,17 +30,18 @@ PostgreSQL is published on host port **5433** so it does not clash with a local 
 
 ## Scripts
 
-| Script                     | What it does                                                                                                  |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `npm run lint`             | ESLint, including module boundaries and the `process.env` rule                                                |
-| `npm run lint:size`        | Fails when a file has more than 500 code lines                                                                |
-| `npm run build`            | `prisma generate` then `nest build`                                                                           |
-| `npm test`                 | Unit tests, then integration tests                                                                            |
-| `npm run test:unit`        | Jest unit tests, no database needed                                                                           |
-| `npm run test:integration` | Creates a throwaway database on the Compose PostgreSQL, applies migrations, runs `test/integration`, drops it |
-| `npm run migrate`          | `prisma migrate deploy` (needs `DATABASE_URL`)                                                                |
-| `npm run migrate:dev`      | `prisma migrate dev` for authoring a new migration                                                            |
-| `npm run openapi:generate` | Builds, then writes `openapi/openapi.json` without a database; deterministic, CI diffs it                     |
+| Script                                 | What it does                                                                                                  |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                         | ESLint, including module boundaries and the `process.env` rule                                                |
+| `npm run lint:size`                    | Fails when a file has more than 500 code lines                                                                |
+| `npm run build`                        | `prisma generate` then `nest build`                                                                           |
+| `npm test`                             | Unit tests, then integration tests                                                                            |
+| `npm run test:unit`                    | Jest unit tests, no database needed                                                                           |
+| `npm run test:integration`             | Creates a throwaway database on the Compose PostgreSQL, applies migrations, runs `test/integration`, drops it |
+| `npm run create-admin` / `reset-admin` | First admin and emergency reset CLIs (see `cli/README.md`)                                                    |
+| `npm run migrate`                      | `prisma migrate deploy` (needs `DATABASE_URL`)                                                                |
+| `npm run migrate:dev`                  | `prisma migrate dev` for authoring a new migration                                                            |
+| `npm run openapi:generate`             | Builds, then writes `openapi/openapi.json` without a database; deterministic, CI diffs it                     |
 
 Integration tests use `TEST_DATABASE_ADMIN_URL` (default
 `postgresql://outfits:outfits_local_dev@localhost:5433/postgres`). Those are the Compose

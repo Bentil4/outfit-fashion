@@ -78,3 +78,15 @@ function hasAllowedProtocol(value: string, allowedProtocols: readonly string[]):
     return false;
   }
 }
+
+export function readPositiveInteger(
+  context: ReaderContext,
+  name: string,
+  fallback: string,
+): number {
+  const value = Number(readText(context, name, fallback));
+  if (!Number.isInteger(value) || value < 1) {
+    context.problems.add(name, 'must be a positive integer');
+  }
+  return value;
+}

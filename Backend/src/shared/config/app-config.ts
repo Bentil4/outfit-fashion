@@ -10,6 +10,17 @@ export interface ObjectStorageConfig {
   secretKey: string;
 }
 
+export type CookieSameSite = 'lax' | 'strict';
+
+export interface AuthConfig {
+  lockoutThreshold: number;
+  lockoutMinutes: number;
+  loginRateLimit: { maxAttempts: number; windowSeconds: number };
+  sessionLifetimeMinutes: number;
+  passwordMinLength: number;
+  cookie: { secure: boolean; sameSite: CookieSameSite };
+}
+
 export interface AppConfig {
   nodeEnv: NodeEnvironment;
   port: number;
@@ -18,6 +29,7 @@ export interface AppConfig {
   siteUrl: string;
   notificationAdapter: NotificationAdapterName;
   storage: ObjectStorageConfig;
+  auth: AuthConfig;
   sentryDsn?: string;
 }
 
