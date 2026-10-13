@@ -2,7 +2,7 @@
 title: '1-4 Notification Delivery Foundation'
 type: 'feature'
 created: '2026-10-13'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '0ce9c169128f38557de3fe97d7395ca468bbd56c'
@@ -60,16 +60,16 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Backend/package.json` -- add `pg-boss` (current major pinned) and `nodemailer` -- queue and email
-- [ ] `Backend/prisma/schema.prisma` + migration -- `NotificationLog`; `prisma.config.ts` excludes `pgboss` -- AC2
-- [ ] `Backend/src/shared/config/` -- provider credentials, template names, channel order, queue settings; `.env.example` names -- AC4
-- [ ] `Backend/src/modules/notifications/` -- queue service starting pg-boss, `NotificationsService.send`, template registry and validation, `ChannelAdapter` interface -- AC1, AC3
-- [ ] `Backend/src/modules/notifications/` -- adapters `whatsapp`, `sms` (per decision), `email`, `stub` with outbox and console marker -- AC4, AC6
-- [ ] `Backend/src/modules/notifications/` -- `notification.send` handler: retry with backoff, fallback to the next channel, one log row per attempt, idempotency -- AC5
-- [ ] `Backend/src/shared/health/` -- queue reachability, 503 when unreachable -- AC1
-- [ ] `Backend/src/modules/notifications/` -- `wa.me` link helper with Ghana and special-character tests -- AC7
-- [ ] `Backend/eslint.boundaries.js` + README -- provider SDK boundary; README notes the WhatsApp template dependency -- AC3, AC4
-- [ ] Tests -- matrix rows; integration test using the stub outbox to assert a sent code is received; recipient and code never appear in logs -- AC5 to AC8
+- [x] `Backend/package.json` -- add `pg-boss` (current major pinned) and `nodemailer` -- queue and email
+- [x] `Backend/prisma/schema.prisma` + migration -- `NotificationLog`; `prisma.config.ts` excludes `pgboss` -- AC2
+- [x] `Backend/src/shared/config/` -- provider credentials, template names, channel order, queue settings; `.env.example` names -- AC4
+- [x] `Backend/src/modules/notifications/` -- queue service starting pg-boss, `NotificationsService.send`, template registry and validation, `ChannelAdapter` interface -- AC1, AC3
+- [x] `Backend/src/modules/notifications/` -- adapters `whatsapp`, `sms` (per decision), `email`, `stub` with outbox and console marker -- AC4, AC6
+- [x] `Backend/src/modules/notifications/` -- `notification.send` handler: retry with backoff, fallback to the next channel, one log row per attempt, idempotency -- AC5
+- [x] `Backend/src/shared/health/` -- queue reachability, 503 when unreachable -- AC1
+- [x] `Backend/src/modules/notifications/` -- `wa.me` link helper with Ghana and special-character tests -- AC7
+- [x] `Backend/eslint.boundaries.js` + README -- provider SDK boundary; README notes the WhatsApp template dependency -- AC3, AC4
+- [x] Tests -- matrix rows; integration test using the stub outbox to assert a sent code is received; recipient and code never appear in logs -- AC5 to AC8
 
 **Acceptance Criteria:**
 - Given the API starts, when the module initialises, then pg-boss runs in its own `pgboss` schema and `/health` reports the queue reachable
@@ -83,6 +83,27 @@ Commit as you go, one logical change per commit in dependency order (dependencie
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Finding | Verdict | Route | Evidence |
+|---|---|---|---|
+| Missing template yields an empty message that is logged `sent` | medium | patch | `buildMessage` falls back to `''`; the attempt is marked sent and blocks fallback |
+| `/health` awaits `ensureStarted()` outside the 2s timeout | medium | patch | `isReachable` can wait up to the 5s connection timeout before answering 503 |
+| Failed queue start leaves a half-started pg-boss and an unclosed pool | low | patch | `ensureStarted` clears `starting` but never stops the boss |
+| `retryDelayMax` fixed at 300 while the delay is configurable | low | patch | a delay above 300 makes pg-boss reject every send |
+| `NOTIFICATION_ADAPTER=","` boots with zero channels | medium | patch | every send then fails at runtime |
+| `SMTP_USER` without `SMTP_PASSWORD` boots | low | patch | auth attempted with an undefined password |
+| SMS counts a 2xx with no or unknown body as delivered | medium | patch | `assertProviderSuccess` only fails on a non-success string, so a failed SMS blocks fallback |
+| Tests: reset-code WhatsApp template mapping and payload; real-DB repository idempotency; job options; `recipient` redaction key; missing template; new config validation | medium | patch | verification-gap evidence: each guard can be deleted with no test failing |
+| `shared/health` imports `NotificationsService` from `modules/` | low | defer | layering inversion; move the queue to a shared infrastructure module when a second job-owning module arrives |
+| No tests for the email channel in the registry or the `QueueService` restart path | low | defer | secondary channel and recovery path; add with the first real consumer (Story 1.5) |
+| No throttle or de-duplication on `send` | medium | defer | abuse control belongs with the login-code endpoint in Story 1.5 |
+| Retried send after `markSent` failure can duplicate a code | low | rejected | at-least-once delivery is documented in the README |
+| Same-attempt redelivery sends nothing | low | rejected | the idempotency the spec requires |
+| Health returns 503 when only the queue is down | low | rejected | the spec requires it |
+| No standalone worker entry or worker-disabled warning | low | rejected | the spec places workers in the API process; the flag is a test setting |
+| Code and recipient stay in the job payload for retention | low | rejected | the spec allows it and the README states it |
+| `pg-boss` import not restricted, `@types/nodemailer` pairing, surrogate-pair trim, non-string param guard, retention of `notification_logs`, pool sizing, migration_lock comment | low | rejected | speculative or cosmetic; tsc passes |
+| `prisma.config.ts` does not exclude `pgboss` | false | rejected | Prisma manages only `public`; `migrate diff` with the pgboss schema reports no drift |
 
 ## Verification
 

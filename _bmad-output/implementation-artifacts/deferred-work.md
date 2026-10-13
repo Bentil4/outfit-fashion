@@ -17,3 +17,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-identity-sessions-first-admin.md`
   summary: `users.email` uniqueness is case-sensitive in the database; only application code lowercases emails.
   evidence: All writers lowercase today. Add a `lower(email)` unique index with Story 1.8, which adds staff creation.
+
+## Deferred from: build of story 1.4 (2026-10-13)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-notification-delivery-foundation.md`
+  summary: `shared/health` imports `NotificationsService` from `modules/notifications`, inverting the shared-kernel layering.
+  evidence: Verified in `HealthService`/`HealthModule`. Move the pg-boss owner into a shared infrastructure module when a second module (orders, payments) needs its own jobs.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-notification-delivery-foundation.md`
+  summary: No unit tests for the email channel in the adapter registry or the `QueueService` lazy-restart path.
+  evidence: Verification-gap review. Add a registry and handler spec for email and a `QueueService` spec with a fake pg-boss with the first real consumer (Story 1.5).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-notification-delivery-foundation.md`
+  summary: `NotificationsService.send` has no per-recipient throttle or de-duplication window, so a buggy or abusive caller can enqueue unbounded paid messages.
+  evidence: Edge-case review. Add abuse control with the login-code endpoint and its rate limiter in Story 1.5.
