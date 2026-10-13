@@ -13,7 +13,7 @@ One NestJS application, a modular monolith (AD-1). Layout is described in `/.str
 - **Prisma pinned to exact 7.10.0** (`prisma`, `@prisma/client`, `@prisma/adapter-pg`, no `^`).
   Prisma 8 drops `schema.prisma` and `prisma migrate`, so moving to it is a deliberate decision,
   never a dependency bump (AD-2). Prisma 7 uses `prisma.config.ts` and the `pg` driver adapter.
-- `pino` JSON logging, `helmet`, `class-validator`, `@nestjs/swagger`. pg-boss arrives in Story 1.4.
+- `pino` JSON logging, `helmet`, `class-validator`, `@nestjs/swagger`. `pg-boss` (jobs, own `pgboss` schema) and `nodemailer` (SMTP) arrive with Story 1.4.
 
 ## Run locally
 
@@ -57,9 +57,45 @@ defaults (user `outfits`, password `outfits_local_dev`); use them for `USER` and
   `prisma migrate deploy` at deploy time.
 - **Config:** `process.env` is read only in `src/shared/config` (ESLint-enforced). Boot fails fast
   naming the bad variable, and refuses `NODE_ENV=production` with `NOTIFICATION_ADAPTER=stub`.
+- **Notifications (AD-10, AD-11):** other modules call `NotificationsService.send(templateKey,
+recipient, params)` only. See [Notifications](#notifications).
 - **Boundaries (AD-1):** modules import each other only through `index.ts`; never another module's
   `data/`; `payments` and `stock` never import `orders`. Enforced in `eslint.boundaries.js` and
   proven by `test/boundaries/boundaries.spec.ts`.
 - The `pgboss` schema is not managed by Prisma (only `public` is migrated), so it is outside
   drift checks.
 - `src/generated/` (Prisma client) is git-ignored; run `npm run prisma:generate` (also part of build).
+
+## Notifications
+
+`send` validates the template key, params and recipient, enqueues a `notification.send` pg-boss
+job and returns; it never calls a provider and never throws because the queue is down (it returns
+`queued: false` and logs). An unknown template or missing param throws `NotificationValidationError`
+(`notification_invalid`, 422) before anything is enqueued. Workers run inside the API process
+(`NOTIFICATION_WORKER_ENABLED`, default `true`).
+
+- **Channels** are set by `NOTIFICATION_ADAPTER`, an ordered comma-separated list such as
+  `whatsapp,sms`. Each channel gets `NOTIFICATION_ATTEMPTS_PER_CHANNEL` attempts with exponential
+  backoff before the next channel is tried. Credentials for a channel are required only when it is
+  listed. Production boot refuses `stub` anywhere in the list.
+- **Attempts** write one `notification_logs` row each (masked `recipientRef`, status, attempt number,
+  short error summary). Bodies, codes and full recipients are never stored there or logged. The job
+  payload carries the code only until the job is deleted (about an hour after it finishes).
+- **Idempotency:** an attempt claims its `(notificationId, attempt)` row first, and nothing is sent
+  once any attempt for the notification is `sent`, so a redelivered job sends no second code. If a
+  worker dies after the provider accepted the message but before the row is marked sent, the retry
+  can send one duplicate; pg-boss is at-least-once.
+- **Stub adapter** (development and tests) keeps messages in `StubOutbox` and prints one
+  `[notification-stub]` line with the message text, which is the only place a code is printed.
+- **WhatsApp** uses the Cloud API with approved templates, named by `WHATSAPP_TEMPLATE_LOGIN_CODE`
+  and `WHATSAPP_TEMPLATE_RESET_CODE`. Each must be an authentication-style template with one body
+  variable (the code) and a copy-code button. Template approval by Meta is an external dependency
+  that is not finished: use `stub` or `sms` until it is.
+- **SMS** targets Arkesel's HTTP API (`SMS_API_URL`, `SMS_API_KEY`, `SMS_SENDER_ID`), trimmed to
+  160 characters. **Email** uses SMTP (`SMTP_*`, `EMAIL_FROM`).
+- `buildWaMeLink(phone, text)` returns the `https://wa.me/<digits>?text=<encoded>` manual fallback.
+- `/health` reports `queue: reachable`, or 503 `queue_unreachable`. The queue starts lazily again on
+  the next health check or send if it was down at boot.
+- Only `notifications` may import `nodemailer` (boundaries lint). The `pgboss` schema is created by
+  pg-boss and Prisma ignores it: `prisma migrate diff` against a database with the schema installed
+  reports no difference.

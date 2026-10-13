@@ -28,13 +28,18 @@ describe('audit_logs (real PostgreSQL)', () => {
     });
   }
 
-  it('creates exactly the users, sessions and audit_logs tables', async () => {
+  it('creates only the Prisma-managed tables (pg-boss keeps its own schema)', async () => {
     const tables = await prisma.$queryRaw<{ table_name: string }[]>`
       SELECT table_name FROM information_schema.tables
       WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
         AND table_name <> '_prisma_migrations'
       ORDER BY table_name`;
-    expect(tables.map((row) => row.table_name)).toEqual(['audit_logs', 'sessions', 'users']);
+    expect(tables.map((row) => row.table_name)).toEqual([
+      'audit_logs',
+      'notification_logs',
+      'sessions',
+      'users',
+    ]);
   });
 
   it('blocks UPDATE, DELETE and TRUNCATE on audit_logs', async () => {

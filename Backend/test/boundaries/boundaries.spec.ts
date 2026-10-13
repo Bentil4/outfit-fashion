@@ -51,6 +51,20 @@ describe('module boundary lint rules (deliberate violation fixtures)', () => {
     );
   });
 
+  it('rejects a provider SDK import outside the notifications module', async () => {
+    const rules = await lintImport('src/modules/orders/orders.service.ts', 'nodemailer');
+    expect(rules).toContain('no-restricted-imports');
+    expect(await lintImport('src/shared/health/health.service.ts', 'nodemailer')).toContain(
+      'no-restricted-imports',
+    );
+  });
+
+  it('allows the notifications module to import a provider SDK', async () => {
+    expect(
+      await lintImport('src/modules/notifications/adapters/email.adapter.ts', 'nodemailer'),
+    ).toEqual([]);
+  });
+
   it('rejects reading process.env outside shared/config', async () => {
     const [result] = await eslint.lintText('export const port = process.env.PORT;\n', {
       filePath: 'src/modules/orders/orders.service.ts',

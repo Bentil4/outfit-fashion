@@ -10,6 +10,14 @@ const VALID_ENV = {
   S3_SECRET_KEY: 'secret',
 };
 
+const WHATSAPP_ENV = {
+  NOTIFICATION_ADAPTER: 'whatsapp',
+  WHATSAPP_ACCESS_TOKEN: 'token',
+  WHATSAPP_PHONE_NUMBER_ID: '1234',
+  WHATSAPP_TEMPLATE_LOGIN_CODE: 'login_code',
+  WHATSAPP_TEMPLATE_RESET_CODE: 'reset_code',
+};
+
 describe('loadConfig', () => {
   it('returns typed values with defaults applied', () => {
     const config = loadConfig(VALID_ENV);
@@ -42,7 +50,7 @@ describe('loadConfig', () => {
     const production = {
       ...VALID_ENV,
       NODE_ENV: 'production',
-      NOTIFICATION_ADAPTER: 'whatsapp',
+      ...WHATSAPP_ENV,
       SENTRY_DSN: 'https://x@sentry.io/1',
       SITE_URL: 'https://shop.example',
     };
@@ -53,7 +61,7 @@ describe('loadConfig', () => {
     const production = {
       ...VALID_ENV,
       NODE_ENV: 'production',
-      NOTIFICATION_ADAPTER: 'whatsapp',
+      ...WHATSAPP_ENV,
       SITE_URL: 'https://shop.example',
     };
     expect(() => loadConfig(production)).toThrow(/SENTRY_DSN/);
@@ -81,7 +89,7 @@ describe('loadConfig auth settings', () => {
     const production = {
       ...VALID_ENV,
       NODE_ENV: 'production',
-      NOTIFICATION_ADAPTER: 'whatsapp',
+      ...WHATSAPP_ENV,
       SENTRY_DSN: 'https://x@sentry.io/1',
     };
     expect(() => loadConfig(production)).toThrow(/SITE_URL must be https/);

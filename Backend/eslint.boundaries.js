@@ -28,11 +28,24 @@ function patternsFor(importerModule) {
   return MUST_NOT_IMPORT_ORDERS.includes(importerModule) ? [ordersPattern, ...patterns] : patterns;
 }
 
-function restrictImports(files, patterns) {
-  return { files, rules: { 'no-restricted-imports': ['error', { patterns }] } };
+const PROVIDER_SDK_PATHS = [
+  {
+    name: 'nodemailer',
+    message: 'Provider SDKs belong to the notifications module; call NotificationsService.send.',
+  },
+];
+
+function restrictImports(files, patterns, paths = PROVIDER_SDK_PATHS) {
+  return { files, rules: { 'no-restricted-imports': ['error', { patterns, paths }] } };
 }
 
 export const boundaryConfigs = [
-  ...MODULES.map((name) => restrictImports([`src/modules/${name}/**/*.ts`], patternsFor(name))),
+  ...MODULES.map((name) =>
+    restrictImports(
+      [`src/modules/${name}/**/*.ts`],
+      patternsFor(name),
+      name === 'notifications' ? [] : PROVIDER_SDK_PATHS,
+    ),
+  ),
   restrictImports(['src/shared/**/*.ts', 'src/*.ts'], patternsFor(null)),
 ];

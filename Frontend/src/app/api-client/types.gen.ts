@@ -7,7 +7,7 @@ export type ClientOptions = {
 export type HealthDto = {
     status: 'ok';
     database: 'reachable';
-    queue: 'not configured';
+    queue: 'reachable';
 };
 
 export type ErrorEnvelopeDto = {
