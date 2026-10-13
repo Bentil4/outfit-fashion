@@ -28,13 +28,16 @@ export class SmsAdapter implements ChannelAdapter {
       timeoutMs: this.timeoutMs,
     });
     assertAccepted('sms', response.status);
-    assertProviderSuccess(response.body);
+    assertProviderConfirmed(response.body);
   }
 }
 
-function assertProviderSuccess(body: unknown): void {
-  const status = (body as { status?: unknown } | undefined)?.status;
-  if (typeof status === 'string' && status.toLowerCase() !== 'success') {
-    throw new ChannelDeliveryError(`sms provider reported status "${status.slice(0, 40)}"`);
+function assertProviderConfirmed(body: unknown): void {
+  const { status, code } = (body ?? {}) as { status?: unknown; code?: unknown };
+  const confirmed =
+    (typeof status === 'string' && status.toLowerCase() === 'success') ||
+    (typeof code === 'string' && code.toLowerCase() === 'ok');
+  if (!confirmed) {
+    throw new ChannelDeliveryError('sms provider did not confirm delivery');
   }
 }
