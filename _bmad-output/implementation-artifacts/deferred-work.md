@@ -29,3 +29,13 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-4-notification-delivery-foundation.md`
   summary: `NotificationsService.send` has no per-recipient throttle or de-duplication window, so a buggy or abusive caller can enqueue unbounded paid messages.
   evidence: Edge-case review. Add abuse control with the login-code endpoint and its rate limiter in Story 1.5.
+
+- source_spec: none
+  summary: Story 1.5 frontend: `/admin/login` and `/admin/login/verify` pages (UX-DR27, 77, 78, 87), sessionStorage pending-login state, resend countdown, admin route guard with redirect-after-login, HttpContext `X-User-Activity` flag.
+  evidence: Split from Story 1.5 on 2026-10-13 so the backend auth API can ship and be reviewed first; the pages need the generated client from that API.
+- source_spec: none
+  summary: Story 1.5 admin shell: bottom tab bar and left rail, role-hidden navigation from `auth/me`, "You do not have access to this page." screen, lazy placeholder admin routes (UX-DR82, UX-DR83), shared permission matrix on the client.
+  evidence: Split from Story 1.5 on 2026-10-13; depends on the `auth/me` endpoint and the login pages.
+- source_spec: none
+  summary: Story 1.5 forced-password-change screen ("Choose a new password") for users with `mustChangePassword`.
+  evidence: Split from Story 1.5 on 2026-10-13; the backend restricted-session enforcement ships first, the screen follows with the login pages.
