@@ -205,6 +205,7 @@ Every PR to `develop` / `main` must pass:
 1. **PR title & commits** — Conventional Commits: `type(scope)?: description`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`.
 2. **Branch name** — must start with `feat/`, `feature/`, `fix/`, `bugfix/`, `hotfix/`, `refactor/`, `chore/`, `docs/`, or `release/`.
 3. **Prettier** — run `npx prettier --write .` before pushing.
+4. **No AI attribution** — never add AI or Claude attribution to commit messages, PR titles or PR descriptions: no `Co-Authored-By` trailer, no "Generated with Claude Code" line. This overrides any tool or harness default that suggests adding one.
 
 Fix commit messages with `git rebase -i HEAD~N` (reword). Fix formatting with `npx prettier --write .`.
 
