@@ -2,21 +2,33 @@ import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 
-const DEFAULT_ADMIN_URL = 'postgresql://outfits:outfits_local_dev@localhost:5433/postgres';
+export const DEFAULT_ADMIN_URL = 'postgresql://outfits:outfits_local_dev@localhost:5433/postgres';
 
-export default async function createMigratedDatabase(): Promise<void> {
-  const adminUrl = process.env.TEST_DATABASE_ADMIN_URL ?? DEFAULT_ADMIN_URL;
-  const databaseName = `outfits_test_${randomUUID().replaceAll('-', '')}`;
-  await runAdminStatement(adminUrl, `CREATE DATABASE ${databaseName}`);
-  process.env.THROWAWAY_ADMIN_URL = adminUrl;
-  process.env.THROWAWAY_DATABASE_NAME = databaseName;
-  process.env.THROWAWAY_DATABASE_URL = withDatabase(adminUrl, databaseName);
+export interface MigratedDatabase {
+  adminUrl: string;
+  name: string;
+  url: string;
+}
+
+export function resolveAdminUrl(): string {
+  return process.env.TEST_DATABASE_ADMIN_URL ?? DEFAULT_ADMIN_URL;
+}
+
+export async function createMigratedDatabase(adminUrl: string): Promise<MigratedDatabase> {
+  const name = `outfits_test_${randomUUID().replaceAll('-', '')}`;
+  await runAdminStatement(adminUrl, `CREATE DATABASE ${name}`);
+  const url = withDatabase(adminUrl, name);
   try {
-    applyMigrations(process.env.THROWAWAY_DATABASE_URL);
+    applyMigrations(url);
   } catch (error) {
-    await runAdminStatement(adminUrl, `DROP DATABASE IF EXISTS ${databaseName} WITH (FORCE)`);
+    await dropDatabase(adminUrl, name);
     throw error;
   }
+  return { adminUrl, name, url };
+}
+
+export function dropDatabase(adminUrl: string, name: string): Promise<void> {
+  return runAdminStatement(adminUrl, `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
 }
 
 function withDatabase(adminUrl: string, databaseName: string): string {
@@ -40,4 +52,11 @@ async function runAdminStatement(adminUrl: string, statement: string): Promise<v
   } finally {
     await client.end();
   }
+}
+
+export default async function createThrowawayDatabase(): Promise<void> {
+  const database = await createMigratedDatabase(resolveAdminUrl());
+  process.env.THROWAWAY_ADMIN_URL = database.adminUrl;
+  process.env.THROWAWAY_DATABASE_NAME = database.name;
+  process.env.THROWAWAY_DATABASE_URL = database.url;
 }
