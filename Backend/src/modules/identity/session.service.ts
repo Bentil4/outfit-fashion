@@ -39,7 +39,12 @@ export class SessionService {
     if (!session || !isUsable(session, now)) {
       return null;
     }
-    return { sessionId: session.id, userId: session.userId, role: session.user.role };
+    return {
+      sessionId: session.id,
+      userId: session.userId,
+      role: session.user.role,
+      mustChangePassword: session.user.mustChangePassword,
+    };
   }
 
   revokeSession(token: string, now: Date = new Date()): Promise<void> {

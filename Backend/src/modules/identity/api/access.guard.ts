@@ -2,6 +2,7 @@ import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import {
   ALLOWED_ROLES_KEY,
+  ALLOW_PASSWORD_CHANGE_KEY,
   IS_PUBLIC_KEY,
   isCsrfHeaderMissing,
 } from '../../../shared/http/index.js';
@@ -12,7 +13,13 @@ import type {
 } from '../../../shared/http/index.js';
 import { SessionService } from '../session.service.js';
 import { accessDenied, notSignedIn } from '../domain/access-errors.js';
+import { passwordChangeRequired } from '../domain/auth-errors.js';
 import { readSessionToken } from './session-cookie.js';
+
+type MetadataTargets = [
+  ReturnType<ExecutionContext['getHandler']>,
+  ReturnType<ExecutionContext['getClass']>,
+];
 
 @Injectable()
 export class AccessGuard implements CanActivate {
@@ -22,26 +29,38 @@ export class AccessGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const targets = [context.getHandler(), context.getClass()];
-    const handlerRestrictsRoles = this.reflector.get(ALLOWED_ROLES_KEY, context.getHandler());
-    if (
-      !handlerRestrictsRoles &&
-      this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, targets)
-    ) {
+    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
+    if (this.isPublic(context)) {
+      assertCsrfHeader(request);
       return true;
     }
     const allowedRoles = this.reflector.getAllAndOverride<AppRole[] | undefined>(
       ALLOWED_ROLES_KEY,
-      targets,
+      this.targets(context),
     );
     if (!allowedRoles) {
       throw accessDenied('route_not_declared');
     }
-    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const principal = await this.authenticate(request);
-    this.authorise(request, principal, allowedRoles);
+    assertCsrfHeader(request);
+    this.assertPasswordIsNotPending(context, principal);
+    if (!allowedRoles.includes(principal.role)) {
+      throw accessDenied('forbidden');
+    }
     request.principal = principal;
     return true;
+  }
+
+  private targets(context: ExecutionContext): MetadataTargets {
+    return [context.getHandler(), context.getClass()];
+  }
+
+  private isPublic(context: ExecutionContext): boolean {
+    const handlerRestrictsRoles = this.reflector.get(ALLOWED_ROLES_KEY, context.getHandler());
+    return (
+      !handlerRestrictsRoles &&
+      Boolean(this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, this.targets(context)))
+    );
   }
 
   private async authenticate(request: AuthenticatedRequest): Promise<SessionPrincipal> {
@@ -53,16 +72,19 @@ export class AccessGuard implements CanActivate {
     return principal;
   }
 
-  private authorise(
-    request: AuthenticatedRequest,
-    principal: SessionPrincipal,
-    allowedRoles: AppRole[],
-  ): void {
-    if (isCsrfHeaderMissing(request)) {
-      throw accessDenied('csrf_header_missing');
+  private assertPasswordIsNotPending(context: ExecutionContext, principal: SessionPrincipal): void {
+    const allowed = this.reflector.getAllAndOverride<boolean>(
+      ALLOW_PASSWORD_CHANGE_KEY,
+      this.targets(context),
+    );
+    if (principal.mustChangePassword && !allowed) {
+      throw passwordChangeRequired();
     }
-    if (!allowedRoles.includes(principal.role)) {
-      throw accessDenied('forbidden');
-    }
+  }
+}
+
+function assertCsrfHeader(request: AuthenticatedRequest): void {
+  if (isCsrfHeaderMissing(request)) {
+    throw accessDenied('csrf_header_missing');
   }
 }
