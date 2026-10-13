@@ -22,7 +22,13 @@ const boundaryRule = (forbiddenGroup) => ({
 });
 
 module.exports = defineConfig([
-  globalIgnores(['dist/**', '.angular/**', 'node_modules/**', 'src/app/api-client/**']),
+  globalIgnores([
+    'dist/**',
+    '.angular/**',
+    'node_modules/**',
+    'src/app/api-client/**',
+    'src/app/shared/ui/**',
+  ]),
   {
     files: ['**/*.ts'],
     extends: [

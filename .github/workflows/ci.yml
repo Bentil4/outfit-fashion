@@ -95,6 +95,10 @@ jobs:
             exit 1
           fi
       - run: npm run build
+      - name: Dev-only component page must not ship
+        run: npm run verify:no-dev-chunks
+      - name: Dev build for the component page audit
+        run: npm run build:dev
       - name: Admin must be a separate lazy chunk
         run: |
           shopt -s nullglob

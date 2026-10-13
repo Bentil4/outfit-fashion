@@ -1,0 +1,18 @@
+<button
+  hlmBtn
+  variant="default"
+  size="default"
+  [class]="classes()"
+  [attr.type]="type()"
+  [attr.aria-disabled]="isBlocked() ? 'true' : null"
+  [attr.aria-describedby]="isBlocked() ? reasonId : null"
+  (click)="blockClickWhenDisabled($event)"
+>
+  @if (variant() === 'whatsapp') {
+    <app-icon name="whatsapp" />
+  }
+  <ng-content />
+</button>
+@if (isBlocked()) {
+  <p [id]="reasonId" class="type-body-md text-on-surface-variant">{{ disabledReason() }}</p>
+}

@@ -1,0 +1,77 @@
+<div class="mx-auto flex max-w-page flex-col gap-10 p-4 md:p-10">
+  <h1>Base components</h1>
+
+  <section class="flex flex-col gap-4" aria-labelledby="buttons-heading">
+    <h2 id="buttons-heading">Buttons</h2>
+    <ul class="flex flex-wrap items-start gap-2">
+      <li><app-button>Place order</app-button></li>
+      <li><app-button variant="secondary">View details</app-button></li>
+      <li><app-button variant="whatsapp">WhatsApp</app-button></li>
+      <li><app-button variant="destructive">Cancel order</app-button></li>
+      <li>
+        <app-button disabledReason="Choose a size to add this to your cart."
+          >Add to cart</app-button
+        >
+      </li>
+    </ul>
+    <p class="type-body-lg">{{ deliveryNotice }}</p>
+    <ul class="flex flex-wrap items-center gap-2">
+      <li><app-icon-button label="Search" icon="search" /></li>
+      <li><app-icon-button label="Close" icon="close" /></li>
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="inputs-heading">
+    <h2 id="inputs-heading">Text inputs</h2>
+    <app-text-input
+      label="Full name"
+      placeholder="For example, Ama Mensah"
+      hint="As it should appear on the delivery."
+      [control]="plainControl"
+      [required]="true"
+    />
+    <app-text-input
+      label="Phone number"
+      error="Enter a Ghana phone number."
+      [control]="invalidControl"
+    />
+    <app-money-input label="Price" hint="In cedis." [control]="demoForm.controls.price" />
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="banners-heading">
+    <h2 id="banners-heading">Banners</h2>
+    <app-banner variant="alert">Payment failed. Your cart is kept.</app-banner>
+    <app-banner variant="notice">Orders are confirmed by phone.</app-banner>
+    <app-banner variant="notice">{{ longString }}</app-banner>
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="form-heading">
+    <h2 id="form-heading">Error summary</h2>
+    <form class="flex flex-col gap-4" (submit)="$event.preventDefault(); submitDemoForm()">
+      <app-error-summary [errors]="summaryErrors()" [focusRequest]="submitted()" />
+      <app-text-input
+        label="Recipient name"
+        [inputId]="nameFieldId"
+        [control]="demoForm.controls.name"
+        [error]="nameError()"
+        [required]="true"
+      />
+      <app-button type="submit">Save</app-button>
+    </form>
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="loading-heading">
+    <h2 id="loading-heading">Loading and prices</h2>
+    <div class="flex flex-col gap-2" aria-hidden="true">
+      <div hlmSkeleton class="aspect-[3/4] w-40" data-testid="skeleton"></div>
+      <div hlmSkeleton class="h-4 w-32"></div>
+    </div>
+    <p class="type-label-currency" data-testid="price">{{ 42050 | price }}</p>
+    <ul class="flex flex-wrap gap-2">
+      <li><app-button variant="secondary" (click)="announceSaved()">Announce saved</app-button></li>
+      <li>
+        <app-button variant="secondary" (click)="announceSaveFailed()">Announce failure</app-button>
+      </li>
+    </ul>
+  </section>
+</div>

@@ -1,0 +1,40 @@
+<label hlmLabel class="text-xs leading-4 font-semibold tracking-[0.02em]" [for]="inputId()">
+  {{ label() }}
+  @if (required()) {
+    <span class="font-medium text-on-surface-variant">({{ requiredLabel }})</span>
+  }
+</label>
+@if (hint(); as hintText) {
+  <p [id]="hintId()" class="type-body-md text-on-surface-variant">{{ hintText }}</p>
+}
+<div class="flex items-stretch">
+  @if (prefix(); as prefixText) {
+    <span
+      [id]="prefixId()"
+      class="flex min-h-12 items-center rounded-s-[var(--radius-default)] border border-e-0 border-outline bg-surface-container-low px-3 font-semibold text-on-surface"
+    >
+      {{ prefixText }}
+    </span>
+  }
+  <input
+    hlmInput
+    class="h-12 min-w-0 flex-1 rounded-[var(--radius-default)] border-outline bg-surface-container-lowest px-3 text-base text-on-surface shadow-none placeholder:text-on-surface-variant data-[matches-spartan-invalid=true]:border-2 data-[matches-spartan-invalid=true]:border-error"
+    [class.rounded-s-none]="prefix()"
+    [id]="inputId()"
+    [formControl]="control()"
+    [type]="type()"
+    [forceInvalid]="hasError()"
+    [aria-describedby]="describedBy()"
+    [placeholder]="placeholder()"
+    [attr.inputmode]="inputmode()"
+    [attr.autocomplete]="autocomplete()"
+    [attr.aria-required]="required() ? 'true' : null"
+    [appAriaInvalid]="hasError()"
+  />
+</div>
+@if (error(); as errorText) {
+  <p [id]="errorId()" class="type-body-md flex items-start gap-2 text-error">
+    <app-icon name="error" />
+    <span>{{ errorText }}</span>
+  </p>
+}

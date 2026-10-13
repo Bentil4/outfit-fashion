@@ -1,3 +1,5 @@
 dist
 .angular
 src/app/api-client
+src/app/shared/ui
+dist-dev

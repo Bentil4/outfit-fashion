@@ -1,0 +1,142 @@
+/* Self-hosted from @fontsource (copied to /fonts by angular.json assets). Latin only; the
+   latin-ext face is limited to U+20B5 because the Latin subset has no cedi sign. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+20B5;
+  src: url('/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  unicode-range: U+20B5;
+  src: url('/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  unicode-range: U+20B5;
+  src: url('/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  unicode-range: U+20B5;
+  src: url('/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/playfair-display-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/playfair-display-latin-700-normal.woff2') format('woff2');
+}
+
+/* Plus Jakarta Sans and Playfair Display have no Ɛ, Ɔ, ɛ or ɔ (Ghanaian names): Noto Sans supplies
+   only those four letters, and only downloads when a page uses one. */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+0186, U+0190, U+0254, U+025B;
+  src: url('/fonts/noto-sans-latin-ext-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  unicode-range: U+0186, U+0190, U+0254, U+025B;
+  src: url('/fonts/noto-sans-latin-ext-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  unicode-range: U+0186, U+0190, U+0254, U+025B;
+  src: url('/fonts/noto-sans-latin-ext-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  unicode-range: U+0186, U+0190, U+0254, U+025B;
+  src: url('/fonts/noto-sans-latin-ext-700-normal.woff2') format('woff2');
+}
+
+/* Metric-matched fallbacks (measured against Arial and Times New Roman) limit layout shift. */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial');
+  size-adjust: 106%;
+  ascent-override: 97.9%;
+  descent-override: 20.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Playfair Display Fallback';
+  src: local('Times New Roman');
+  size-adjust: 115%;
+  ascent-override: 94.1%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
+}

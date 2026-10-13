@@ -1,0 +1,99 @@
+/* DESIGN.md type scale in rem. Headlines switch to the -mobile sizes below 768px. */
+@layer components {
+  .type-display-hero,
+  .type-headline-lg,
+  .type-headline-md,
+  .type-headline-sm,
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  .type-display-hero {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 2.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .type-headline-lg,
+  h1 {
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 2.125rem;
+  }
+
+  .type-headline-md,
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 2rem;
+  }
+
+  .type-headline-sm,
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+  }
+
+  @media (width >= 768px) {
+    .type-display-hero {
+      font-size: 3rem;
+      line-height: 3.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .type-headline-lg,
+    h1 {
+      font-size: 2.25rem;
+      line-height: 2.75rem;
+    }
+  }
+
+  .type-title-md {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.625rem;
+  }
+
+  .type-body-lg {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.625rem;
+  }
+
+  .type-body-md {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.375rem;
+  }
+
+  .type-caption {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.125rem;
+  }
+
+  .type-label-lg {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    letter-spacing: 0.01em;
+  }
+
+  .type-label-md {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .type-label-currency {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.375rem;
+    letter-spacing: -0.01em;
+  }
+}
