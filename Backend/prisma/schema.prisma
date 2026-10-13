@@ -28,6 +28,7 @@ model User {
 
   sessions  Session[]
   auditLogs AuditLog[]
+  authCodes AuthCode[]
 
   @@map("users")
 }
@@ -84,4 +85,26 @@ model NotificationLog {
 
   @@unique([notificationId, attempt])
   @@map("notification_logs")
+}
+
+enum AuthCodePurpose {
+  login
+  reset
+}
+
+model AuthCode {
+  id               String          @id @db.Uuid
+  userId           String          @db.Uuid
+  purpose          AuthCodePurpose
+  codeHash         String
+  pendingTokenHash String          @unique
+  expiresAt        DateTime        @db.Timestamptz(3)
+  attempts         Int             @default(0)
+  consumedAt       DateTime?       @db.Timestamptz(3)
+  createdAt        DateTime        @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, purpose])
+  @@map("auth_codes")
 }
