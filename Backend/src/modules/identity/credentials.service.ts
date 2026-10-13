@@ -4,6 +4,7 @@ import type { User } from '../../generated/prisma/client.js';
 import { AppConfigService } from '../../shared/config/index.js';
 import { UserRepository } from './data/user.repository.js';
 import { invalidCredentials } from './domain/access-errors.js';
+import { accountLocked } from './domain/auth-errors.js';
 import { parseIdentifier } from './domain/identifier.js';
 import { hasExpiredLock, isLocked, lockedUntilAfterFailure } from './domain/lockout-policy.js';
 import { PasswordService } from './password.service.js';
@@ -44,7 +45,8 @@ export class CredentialsService {
       return null;
     }
     if (isLocked(user, now)) {
-      throw this.failLogin(user.id, 'locked');
+      this.logger.warn(`login userId=${user.id} outcome=locked`);
+      throw accountLocked(this.config.values.auth.lockoutMinutes);
     }
     if (hasExpiredLock(user, now)) {
       await this.users.clearLockout(user.id);

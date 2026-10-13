@@ -44,7 +44,7 @@ export class UserRepository {
   ): Promise<void> {
     await db.user.update({
       where: { id: userId },
-      data: { passwordHash, failedLoginCount: 0, lockedUntil: null },
+      data: { passwordHash, mustChangePassword: false, failedLoginCount: 0, lockedUntil: null },
     });
   }
 

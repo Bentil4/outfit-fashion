@@ -64,7 +64,10 @@ describe('credential checks and lockout (real PostgreSQL)', () => {
 
     const verifySpy = jest.spyOn(app.get(PasswordService), 'verify');
     await expect(identity.verifyCredentials(user.phone, TEST_PASSWORD)).rejects.toMatchObject({
-      envelope: { code: 'invalid_credentials' },
+      envelope: {
+        code: 'account_locked',
+        message: 'Too many tries. Wait 15 minutes or call the owner.',
+      },
     });
     expect(verifySpy).not.toHaveBeenCalled();
     verifySpy.mockRestore();
