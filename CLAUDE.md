@@ -208,6 +208,20 @@ Every PR to `develop` / `main` must pass:
 
 Fix commit messages with `git rebase -i HEAD~N` (reword). Fix formatting with `npx prettier --write .`.
 
+## Commit practice
+
+Never make a big-bang commit. A story, feature or fix reaches a PR as a series of small commits that a reviewer can read one at a time.
+
+- **Commit incrementally while you work**, as each piece is finished and passing. Do not hold everything until the end and commit it once.
+- **One logical change per commit**: a feature slice, a fix, a refactor, a test addition or a config change. If the message needs "and" to describe two unrelated things, split it.
+- **Order commits by dependency**, so each one builds and passes lint and tests on its own. A typical order is: schema or migration, shared helpers, the module that uses them, the API or UI layer, then tests, docs and config that were not part of an earlier commit. Tests for a piece belong in the same commit as the piece.
+- **Keep generated, vendored and lockfile changes separate** from hand-written code (for example `chore(frontend): vendor spartan components`, `chore: update lockfile`).
+- **Keep review fixes as their own commits** (`fix(scope): ...`) on top of the work they correct, so history shows what the review changed. Do not squash them away before the PR.
+- **A PR with one commit and more than a few hundred changed lines is a defect.** Split it before opening the PR (`git reset --soft <base>` then recommit in pieces, only on a branch that has not been pushed or that you own).
+- **Do not rewrite history that others have pulled.** Never force-push shared branches (`main`, `develop`, `testing`, `staging`).
+- Each commit message follows Conventional Commits (see PR requirements) and says what changed and why in the subject line, in the imperative mood.
+- Implementation specs and subagent runs (for example `/implement` and `bmad-build`) must commit per layer or feature as they go. They must not leave all changes uncommitted for a single commit at the end.
+
 ## Folder or component structure
 
 - Never put an html file or code inside a component file, have a separate file for components and templates
