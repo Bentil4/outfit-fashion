@@ -71,6 +71,17 @@ export function readUrl(
   return value;
 }
 
+export function readHttpsUrl(
+  context: ReaderContext,
+  { name, fallback }: { name: string; fallback: string },
+): string {
+  const value = readText(context, name, fallback);
+  if (value && !hasAllowedProtocol(value, ['https:'])) {
+    context.problems.add(name, 'must be a valid URL (https)');
+  }
+  return value;
+}
+
 function hasAllowedProtocol(value: string, allowedProtocols: readonly string[]): boolean {
   try {
     return allowedProtocols.includes(new URL(value).protocol);
@@ -89,4 +100,30 @@ export function readPositiveInteger(
     context.problems.add(name, 'must be a positive integer');
   }
   return value;
+}
+
+export function readBoolean(context: ReaderContext, name: string, fallback: boolean): boolean {
+  const value = readOptionalText(context, name)?.toLowerCase();
+  if (value === undefined) {
+    return fallback;
+  }
+  if (value !== 'true' && value !== 'false') {
+    context.problems.add(name, 'must be true or false');
+  }
+  return value === 'true';
+}
+
+export function readChoiceList<T extends string>(
+  context: ReaderContext,
+  { name, choices, fallback }: { name: string; choices: readonly T[]; fallback: string },
+): T[] {
+  const items = readText(context, name, fallback)
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const unique = [...new Set(items)];
+  if (unique.some((item) => !choices.includes(item as T))) {
+    context.problems.add(name, `must be a comma-separated list of: ${choices.join(', ')}`);
+  }
+  return unique as T[];
 }

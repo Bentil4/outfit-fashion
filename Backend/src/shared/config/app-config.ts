@@ -10,6 +10,40 @@ export interface ObjectStorageConfig {
   secretKey: string;
 }
 
+export interface WhatsAppConfig {
+  apiBaseUrl: string;
+  accessToken: string;
+  phoneNumberId: string;
+  templateLanguage: string;
+  templateNames: { loginCode: string; resetCode: string };
+}
+
+export interface SmsConfig {
+  apiUrl: string;
+  apiKey: string;
+  senderId: string;
+}
+
+export interface EmailConfig {
+  host: string;
+  port: number;
+  secure: boolean;
+  user?: string;
+  password?: string;
+  from: string;
+}
+
+export interface NotificationsConfig {
+  channels: NotificationAdapterName[];
+  workerEnabled: boolean;
+  attemptsPerChannel: number;
+  retryDelaySeconds: number;
+  sendTimeoutMs: number;
+  whatsapp?: WhatsAppConfig;
+  sms?: SmsConfig;
+  email?: EmailConfig;
+}
+
 export type CookieSameSite = 'lax' | 'strict';
 
 export interface AuthConfig {
@@ -27,7 +61,7 @@ export interface AppConfig {
   logLevel: LogLevel;
   databaseUrl: string;
   siteUrl: string;
-  notificationAdapter: NotificationAdapterName;
+  notifications: NotificationsConfig;
   storage: ObjectStorageConfig;
   auth: AuthConfig;
   sentryDsn?: string;

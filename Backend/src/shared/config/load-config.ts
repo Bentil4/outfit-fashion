@@ -9,9 +9,9 @@ import {
   readUrl,
 } from './env-readers.js';
 import type { ReaderContext } from './env-readers.js';
+import { readNotifications } from './notifications-config.js';
 
 const NODE_ENVIRONMENTS = ['development', 'test', 'production'] as const;
-const NOTIFICATION_ADAPTERS = ['stub', 'whatsapp', 'sms', 'email'] as const;
 const COOKIE_SAME_SITE_VALUES = ['lax', 'strict'] as const;
 const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'] as const;
 
@@ -39,10 +39,7 @@ function readConfig(context: ReaderContext): AppConfig {
     logLevel: readChoice(context, { name: 'LOG_LEVEL', choices: LOG_LEVELS, fallback: 'info' }),
     databaseUrl: readUrl(context, 'DATABASE_URL', ['postgresql:', 'postgres:']),
     siteUrl,
-    notificationAdapter: readChoice(context, {
-      name: 'NOTIFICATION_ADAPTER',
-      choices: NOTIFICATION_ADAPTERS,
-    }),
+    notifications: readNotifications(context),
     storage: readStorage(context),
     auth: readAuth(context, siteUrl),
     sentryDsn: readOptionalText(context, 'SENTRY_DSN'),
@@ -84,7 +81,7 @@ function enforceProductionRules(config: AppConfig, context: ReaderContext): void
   if (config.nodeEnv !== 'production') {
     return;
   }
-  if (config.notificationAdapter === 'stub') {
+  if (config.notifications.channels.includes('stub')) {
     context.problems.add('NOTIFICATION_ADAPTER', 'must not be "stub" when NODE_ENV=production');
   }
   if (!config.siteUrl.startsWith('https:')) {
