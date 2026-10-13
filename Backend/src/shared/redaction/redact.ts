@@ -1,7 +1,7 @@
 export const REDACTED = '[REDACTED]';
 
 const SENSITIVE_KEY_PATTERN =
-  /name|phone|address|landmark|email|password|token|authorization|cookie|secret|sessionid|payer|discountcode|authcode|^code$/i;
+  /name|phone|address|landmark|email|recipient|password|token|authorization|cookie|secret|sessionid|payer|discountcode|authcode|^code$/i;
 const MAX_DEPTH = 8;
 
 export function redactPii(value: unknown): unknown {

@@ -1,4 +1,5 @@
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
+import { withTimeout } from '../async/index.js';
 import { PrismaService } from '../database/index.js';
 import { AppException } from '../errors/index.js';
 import type { HealthDto } from './health.dto.js';
@@ -32,14 +33,6 @@ export class HealthService {
   }
 
   private async pingWithTimeout(): Promise<void> {
-    let timer: NodeJS.Timeout | undefined;
-    const timeout = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new Error('timed out')), HEALTH_CHECK_TIMEOUT_MS);
-    });
-    try {
-      await Promise.race([this.prisma.$queryRaw`SELECT 1`, timeout]);
-    } finally {
-      clearTimeout(timer);
-    }
+    await withTimeout(this.prisma.$queryRaw`SELECT 1`, HEALTH_CHECK_TIMEOUT_MS);
   }
 }
