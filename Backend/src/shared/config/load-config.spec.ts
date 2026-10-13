@@ -107,4 +107,18 @@ describe('loadConfig auth settings', () => {
     });
     expect(overridden.auth.loginRateLimit).toEqual({ maxAttempts: 3, windowSeconds: 60 });
   });
+
+  it('defaults the one-time code settings and honours overrides', () => {
+    expect(loadConfig(VALID_ENV).auth).toMatchObject({
+      codeExpiryMinutes: 10,
+      codeMaxAttempts: 5,
+      codeResendCooldownSeconds: 30,
+      pendingLoginMinutes: 10,
+    });
+    const overridden = loadConfig({ ...VALID_ENV, AUTH_CODE_MAX_ATTEMPTS: '3' });
+    expect(overridden.auth.codeMaxAttempts).toBe(3);
+    expect(() => loadConfig({ ...VALID_ENV, AUTH_CODE_RESEND_SECONDS: '0' })).toThrow(
+      /AUTH_CODE_RESEND_SECONDS must be a positive integer/,
+    );
+  });
 });

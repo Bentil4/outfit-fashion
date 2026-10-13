@@ -56,6 +56,10 @@ function readAuth(context: ReaderContext, siteUrl: string): AppConfig['auth'] {
     },
     sessionLifetimeMinutes: readPositiveInteger(context, 'SESSION_LIFETIME_MINUTES', '720'),
     passwordMinLength: readPositiveInteger(context, 'PASSWORD_MIN_LENGTH', '12'),
+    codeExpiryMinutes: readPositiveInteger(context, 'AUTH_CODE_EXPIRY_MINUTES', '10'),
+    codeMaxAttempts: readPositiveInteger(context, 'AUTH_CODE_MAX_ATTEMPTS', '5'),
+    codeResendCooldownSeconds: readPositiveInteger(context, 'AUTH_CODE_RESEND_SECONDS', '30'),
+    pendingLoginMinutes: readPositiveInteger(context, 'PENDING_LOGIN_MINUTES', '10'),
     cookie: {
       secure: siteUrl.startsWith('https:'),
       sameSite: readChoice(context, {

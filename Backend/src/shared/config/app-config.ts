@@ -52,6 +52,10 @@ export interface AuthConfig {
   loginRateLimit: { maxAttempts: number; windowSeconds: number };
   sessionLifetimeMinutes: number;
   passwordMinLength: number;
+  codeExpiryMinutes: number;
+  codeMaxAttempts: number;
+  codeResendCooldownSeconds: number;
+  pendingLoginMinutes: number;
   cookie: { secure: boolean; sameSite: CookieSameSite };
 }
 
