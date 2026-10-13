@@ -63,4 +63,8 @@ describe('redactPii', () => {
     );
     expect(empty.err.stack).not.toContain(REDACTED);
   });
+
+  it('masks a recipient key wholesale', () => {
+    expect(redactPii({ recipient: { phone: '+233241234567' } })).toEqual({ recipient: REDACTED });
+  });
 });
