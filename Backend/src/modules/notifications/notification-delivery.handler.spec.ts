@@ -91,7 +91,7 @@ function setup(whatsapp: 'ok' | 'fail', sms: 'ok' | 'fail') {
   );
   const run = (retryCount: number) =>
     handler.handle([{ data: JOB, retryCount } as Job<NotificationJob>]);
-  return { adapters, logs, run };
+  return { adapters, logs, run, handler };
 }
 
 describe('NotificationDeliveryHandler', () => {
@@ -153,6 +153,16 @@ describe('NotificationDeliveryHandler', () => {
     logs.rows.push({ attempt: 1, channel: 'whatsapp', recipientRef: 'x', status: 'queued' });
     await run(1);
     expect(logs.rows.map((row) => row.status)).toEqual(['failed', 'sent']);
+  });
+
+  it('fails the attempt instead of sending an empty message when the template is gone', async () => {
+    const { adapters, logs, handler } = setup('ok', 'ok');
+    const job = { data: { ...JOB, templateKey: 'removed.template' }, retryCount: 0 };
+    await expect(handler.handle([job as Job<NotificationJob>])).rejects.toThrow(
+      'template not found',
+    );
+    expect(adapters.whatsapp.send).not.toHaveBeenCalled();
+    expect(logs.rows[0]).toMatchObject({ status: 'failed', errorSummary: 'template not found' });
   });
 
   it('never logs the recipient or the code', async () => {

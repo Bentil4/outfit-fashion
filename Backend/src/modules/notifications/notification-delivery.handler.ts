@@ -80,11 +80,14 @@ export class NotificationDeliveryHandler {
 
 function buildMessage(job: NotificationJob): OutboundMessage {
   const template = findTemplate(job.templateKey);
+  if (!template) {
+    throw new ChannelDeliveryError('template not found');
+  }
   return {
     templateKey: job.templateKey,
     recipient: job.recipient,
     params: job.params,
-    text: template?.render(job.params) ?? '',
-    subject: template?.subject ?? '',
+    text: template.render(job.params),
+    subject: template.subject,
   };
 }
