@@ -62,7 +62,7 @@
           "queue": {
             "type": "string",
             "enum": [
-              "not configured"
+              "reachable"
             ]
           }
         },
