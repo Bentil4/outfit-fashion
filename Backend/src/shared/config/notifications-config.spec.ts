@@ -69,4 +69,44 @@ describe('loadConfig notifications', () => {
     });
     expect(config.notifications.email).toMatchObject({ host: 'smtp.example', port: 587 });
   });
+
+  it('rejects a channel list with only separators', () => {
+    expect(() => loadConfig({ ...BASE_ENV, NOTIFICATION_ADAPTER: ',' })).toThrow(
+      /must list at least one channel/,
+    );
+  });
+
+  it('requires SMTP_USER and SMTP_PASSWORD together', () => {
+    const email = {
+      ...BASE_ENV,
+      NOTIFICATION_ADAPTER: 'email',
+      SMTP_HOST: 'smtp.example',
+      EMAIL_FROM: 'shop@example.com',
+    };
+    expect(() => loadConfig({ ...email, SMTP_USER: 'u' })).toThrow(/set together/);
+    expect(() => loadConfig({ ...email, SMTP_PASSWORD: 'p' })).toThrow(/set together/);
+    expect(() => loadConfig({ ...email, SMTP_USER: 'u', SMTP_PASSWORD: 'p' })).not.toThrow();
+  });
+
+  it('rejects an invalid boolean, a non-https provider URL and a bad SMTP port', () => {
+    const stub = { ...BASE_ENV, NOTIFICATION_ADAPTER: 'stub' };
+    expect(() => loadConfig({ ...stub, NOTIFICATION_WORKER_ENABLED: 'maybe' })).toThrow(
+      /NOTIFICATION_WORKER_ENABLED must be true or false/,
+    );
+    const whatsapp = { ...BASE_ENV, ...WHATSAPP_CREDENTIALS, NOTIFICATION_ADAPTER: 'whatsapp' };
+    expect(() =>
+      loadConfig({ ...whatsapp, WHATSAPP_API_BASE_URL: 'http://graph.example' }),
+    ).toThrow(/WHATSAPP_API_BASE_URL must be a valid URL/);
+    const sms = { ...BASE_ENV, ...SMS_CREDENTIALS, NOTIFICATION_ADAPTER: 'sms' };
+    expect(() => loadConfig({ ...sms, SMS_API_URL: 'http://sms.example' })).toThrow(
+      /SMS_API_URL must be a valid URL/,
+    );
+    const email = {
+      ...BASE_ENV,
+      NOTIFICATION_ADAPTER: 'email',
+      SMTP_HOST: 'smtp.example',
+      EMAIL_FROM: 'shop@example.com',
+    };
+    expect(() => loadConfig({ ...email, SMTP_PORT: '99999' })).toThrow(/SMTP_PORT must be/);
+  });
 });

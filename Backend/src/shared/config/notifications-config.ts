@@ -24,6 +24,9 @@ export function readNotifications(context: ReaderContext): NotificationsConfig {
     choices: NOTIFICATION_ADAPTERS,
     fallback: '',
   });
+  if (channels.length === 0) {
+    context.problems.add('NOTIFICATION_ADAPTER', 'must list at least one channel');
+  }
   return {
     channels,
     workerEnabled: readBoolean(context, 'NOTIFICATION_WORKER_ENABLED', true),
@@ -64,12 +67,17 @@ function readSms(context: ReaderContext): SmsConfig {
 }
 
 function readEmail(context: ReaderContext): EmailConfig {
+  const user = readOptionalText(context, 'SMTP_USER');
+  const password = readOptionalText(context, 'SMTP_PASSWORD');
+  if (Boolean(user) !== Boolean(password)) {
+    context.problems.add('SMTP_USER', 'and SMTP_PASSWORD must be set together');
+  }
   return {
     host: readText(context, 'SMTP_HOST'),
     port: readPort(context, 'SMTP_PORT', '587'),
     secure: readBoolean(context, 'SMTP_SECURE', false),
-    user: readOptionalText(context, 'SMTP_USER'),
-    password: readOptionalText(context, 'SMTP_PASSWORD'),
+    user,
+    password,
     from: readText(context, 'EMAIL_FROM'),
   };
 }
