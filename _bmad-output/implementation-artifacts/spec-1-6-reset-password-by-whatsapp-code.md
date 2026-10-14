@@ -2,7 +2,7 @@
 title: '1-6 Reset Password by WhatsApp Code'
 type: 'feature'
 created: '2026-10-14'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '6bdd7e86df4d651f725f3c8c0cc56dcd1a632316'
@@ -63,14 +63,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Backend/src/modules/identity/` -- reset-code issue and verify keyed by user id, invalidating older reset codes, shared attempt limit
-- [ ] `Backend/src/modules/identity/` -- `forgot` and `reset` services with identical-response behavior and timing equalisation, password-rule check, transactional hash replace, session revocation, lock and forced-change clearing, audit row
-- [ ] `Backend/src/modules/identity/api/` -- endpoints, DTOs, `@Public`, per-IP and per-identifier limits
-- [ ] `Backend/openapi/` + `Frontend/src/app/api-client/` -- regenerate (own commit)
-- [ ] Backend tests -- matrix rows against real PostgreSQL with the stub outbox; request, wrong code, correct code, session revocation, old password rejected; no secrets in logs or audit
-- [ ] `Frontend/src/app/admin/auth/` -- forgot and reset pages, reset state in the auth service and storage, resend countdown reuse, success notice on login
-- [ ] `Frontend/src/app/admin/admin.routes.ts` + microcopy -- routes (unguarded), strings
-- [ ] Frontend tests -- unit tests per page and service; Playwright flow with axe at 320px and the matrix rows
+- [x] `Backend/src/modules/identity/` -- reset-code issue and verify keyed by user id, invalidating older reset codes, shared attempt limit
+- [x] `Backend/src/modules/identity/` -- `forgot` and `reset` services with identical-response behavior and timing equalisation, password-rule check, transactional hash replace, session revocation, lock and forced-change clearing, audit row
+- [x] `Backend/src/modules/identity/api/` -- endpoints, DTOs, `@Public`, per-IP and per-identifier limits
+- [x] `Backend/openapi/` + `Frontend/src/app/api-client/` -- regenerate (own commit)
+- [x] Backend tests -- matrix rows against real PostgreSQL with the stub outbox; request, wrong code, correct code, session revocation, old password rejected; no secrets in logs or audit
+- [x] `Frontend/src/app/admin/auth/` -- forgot and reset pages, reset state in the auth service and storage, resend countdown reuse, success notice on login
+- [x] `Frontend/src/app/admin/admin.routes.ts` + microcopy -- routes (unguarded), strings
+- [x] Frontend tests -- unit tests per page and service; Playwright flow with axe at 320px and the matrix rows
 
 **Acceptance Criteria:**
 - Given an active user, when forgot then reset succeed with the emailed or messaged code, then all their sessions are revoked, the old password no longer works, the new one does, and they are not signed in
@@ -84,6 +84,20 @@ Build the two stack slices in order, committing as you go: one logical change pe
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Finding | Verdict | Route | Evidence |
+|---|---|---|---|
+| `reset` reveals which identifiers have an active reset code | high | patch | an unknown or code-less identifier throws `invalidCode(true)` (restartRequired) while a known one with an active code returns restartRequired false until the attempt limit; an attacker who first calls `forgot` can tell accounts apart, defeating the uniform `forgot` reply |
+| A correct code with a weak password burns an attempt | medium | patch | `assertCodeAccepted` records the attempt before the password rules run, so five weak tries invalidate a correct code; the story says the form keeps the code after a rule error |
+| Stale field errors after a now-valid submit; whitespace-only identifier or code passes `required`; empty stored identifier posted; a failed request for another identifier leaves the old one stored | low | patch | `forgot.ts`, `reset.ts` and `auth.service.ts`; each shows a confusing error or posts an empty value |
+| Resend can fire while the reset page cooldown runs | low | patch | the handler does not check the cooldown or an in-flight resend |
+| Tests: per-identifier throttle on `forgot` (same phone in different spellings), `waitUntilElapsed`, attempt behaviour after a weak password and after a resend, uniform `reset` replies | medium | patch | verification-gap evidence; the throttle line can be deleted with no test failing and the timing test only asserts a floor |
+| Reset code hash keyed by the user id is brute-forceable if the table leaks | medium | rejected | recorded decision in the spec: short expiry, attempt limit, single use |
+| 429 answers faster than the 400 ms floor; per-identifier throttle lets an attacker block a victim's reset requests | low | rejected | inherent to the required per-identifier limit |
+| Known-account timing can exceed the 400 ms floor on a slow send | low | defer | the send only enqueues; revisit by queueing without awaiting |
+| No password-changed notification to the user | medium | defer | not in the story; add a notification template when message templates are next extended |
+| Raw identifier keys in the in-memory limiter, show/hide label swap, index-selected buttons, duplicated message constant, DTO duplication, missing 429 OpenAPI entries, failed-send log detail, non-digit codes, no password history | low | rejected | speculative, cosmetic or out of scope |
+| Deactivated between the lookup and the transaction | low | rejected | millisecond window |
 
 ## Verification
 

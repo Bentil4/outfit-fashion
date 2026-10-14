@@ -42,7 +42,7 @@ development_status:
   1-4-notification-delivery-foundation: done
   1-5-sign-in-with-password-and-whatsapp-code: done
   1-5b-sign-in-pages-and-route-guard: done
-  1-6-reset-password-by-whatsapp-code: in-progress
+  1-6-reset-password-by-whatsapp-code: review
   1-7-idle-timeout-and-session-expiry-warning: backlog
   1-8-manage-staff-accounts: backlog
   epic-1-retrospective: optional

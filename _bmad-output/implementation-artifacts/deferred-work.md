@@ -60,3 +60,12 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-5b-sign-in-pages-and-route-guard.md`
   summary: The resend countdown restarts at 30 seconds on every visit to the code step, including after a reload.
   evidence: Pending state stores only the token and masked phone, so the sent time is unknown. The API's 429 `retryAfterSeconds` corrects the countdown on the first early resend.
+
+## Deferred from: build of story 1.6 (2026-10-14)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-reset-password-by-whatsapp-code.md`
+  summary: The user is not told, on WhatsApp or SMS, that their password was changed and their sessions were ended.
+  evidence: Not in the story. Add an `auth.password-changed` message template and send it from the reset (and change-password) transaction path when message templates are next extended.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-reset-password-by-whatsapp-code.md`
+  summary: `forgot` pads every response to a 400 ms minimum, so a slow send for a known account could exceed it and show a timing difference.
+  evidence: The send only enqueues a job today, so it stays well under the floor. If it ever approaches it, queue the send without awaiting it or pad to a higher ceiling.

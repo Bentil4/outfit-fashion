@@ -13,6 +13,16 @@ export const adminRoutes: Routes = [
     title: 'Enter your code | Outfit Fashion',
   },
   {
+    path: 'login/forgot',
+    loadComponent: () => import('./auth/forgot/forgot').then((m) => m.Forgot),
+    title: 'Forgot password | Outfit Fashion',
+  },
+  {
+    path: 'login/reset',
+    loadComponent: () => import('./auth/reset/reset').then((m) => m.Reset),
+    title: 'Reset password | Outfit Fashion',
+  },
+  {
     path: '',
     canActivate: [authGuard],
     children: [
