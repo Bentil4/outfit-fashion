@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import type { INestApplication } from '@nestjs/common';
 import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
 import { IdentityService } from '../../src/modules/identity/index.js';
@@ -13,7 +14,7 @@ import type { MigratedDatabase } from '../support/throwaway-database.js';
 import { buildTestEnvironment } from '../support/test-environment.js';
 import { createUser, randomGhanaPhone } from '../support/user-factory.js';
 
-const TSX_CLI = 'node_modules/tsx/dist/cli.mjs';
+const TSX_CLI = createRequire(import.meta.url).resolve('tsx/cli');
 const PASSWORD = 'first admin password 1';
 const NEW_PASSWORD = 'replacement password 2';
 
