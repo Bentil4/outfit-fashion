@@ -16,10 +16,11 @@
         [inputmode]="'numeric'"
         [pattern]="'[0-9]*'"
         [autocomplete]="'one-time-code'"
+        [alertId]="codeError() ? codeAlertId : null"
       />
     </div>
     @if (codeError(); as message) {
-      <p role="alert" class="type-body-md flex items-start gap-2 text-error">
+      <p role="alert" [id]="codeAlertId" class="type-body-md flex items-start gap-2 text-error">
         <app-icon name="error" />
         <span>{{ message }}</span>
       </p>

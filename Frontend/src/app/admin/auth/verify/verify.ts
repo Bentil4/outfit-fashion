@@ -8,6 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Banner } from '../../../shared/components/banner/banner';
@@ -44,10 +45,15 @@ export class Verify {
     code: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
   protected readonly submitting = signal(false);
+  protected readonly resending = signal(false);
+  protected readonly codeAlertId = 'login-code-alert';
   protected readonly codeError = signal<string | null>(null);
   protected readonly resendError = signal<string | null>(null);
 
   constructor() {
+    this.form.controls.code.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.codeError.set(null));
     if (this.pending()) {
       this.cooldown.start();
     } else {
@@ -59,6 +65,7 @@ export class Verify {
     if (this.submitting()) {
       return;
     }
+    this.codeError.set(null);
     if (this.form.controls.code.invalid) {
       return this.showCodeError(SIGN_IN_COPY.codeRequired);
     }
@@ -73,10 +80,18 @@ export class Verify {
   }
 
   protected async resend(): Promise<void> {
+    if (this.resending()) {
+      return;
+    }
     this.resendError.set(null);
+    this.resending.set(true);
     const result = await this.auth.resendCode();
+    this.resending.set(false);
     if (result.ok) {
       return this.cooldown.restartAfterSending(SIGN_IN_COPY.resendSent);
+    }
+    if (this.restartSignIn(result.failure)) {
+      return;
     }
     if (result.failure.retryAfterSeconds) {
       return this.cooldown.start(result.failure.retryAfterSeconds);
@@ -85,12 +100,18 @@ export class Verify {
   }
 
   private handleVerifyFailure(failure: AuthFailure): void {
-    if (failure.restartRequired || failure.code === 'login_expired') {
+    if (!this.restartSignIn(failure)) {
+      this.showCodeError(failure.message);
+    }
+  }
+
+  private restartSignIn(failure: AuthFailure): boolean {
+    const needsFreshLogin = failure.restartRequired || failure.code === 'login_expired';
+    if (needsFreshLogin) {
       this.auth.abandonPendingLogin(failure.message);
       void this.router.navigate(['/admin/login'], { queryParamsHandling: 'preserve' });
-      return;
     }
-    this.showCodeError(failure.message);
+    return !!needsFreshLogin;
   }
 
   private showCodeError(message: string): void {
