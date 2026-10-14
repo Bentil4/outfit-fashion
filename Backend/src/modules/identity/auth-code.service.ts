@@ -70,7 +70,7 @@ export class AuthCodeService {
     now: Date = new Date(),
   ): Promise<AuthCodeWithUser> {
     const pending = await this.codes.findByPendingTokenHash(hashSessionToken(pendingToken));
-    const lifetimeEnd = pending && addMinutes(pending.createdAt, this.pendingMinutes);
+    const lifetimeEnd = pending && addMinutes(pending.loginStartedAt, this.pendingMinutes);
     if (!pending || !lifetimeEnd || !isUsablePending({ pending, purpose, lifetimeEnd, now })) {
       throw loginExpired();
     }
@@ -131,6 +131,7 @@ export class AuthCodeService {
           codeHash: hashCode(issued.code, issued.pendingToken),
           pendingTokenHash: hashSessionToken(issued.pendingToken),
           expiresAt: addMinutes(now, this.config.values.auth.codeExpiryMinutes),
+          loginStartedAt: request.resend?.replacing.loginStartedAt ?? now,
         },
         request.resend?.replacing.id,
       );

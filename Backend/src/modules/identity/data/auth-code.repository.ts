@@ -12,6 +12,7 @@ export interface NewAuthCode {
   codeHash: string;
   pendingTokenHash: string;
   expiresAt: Date;
+  loginStartedAt: Date;
 }
 
 export type AuthCodeWithUser = AuthCode & { user: User };

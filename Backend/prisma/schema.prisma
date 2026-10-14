@@ -102,6 +102,8 @@ model AuthCode {
   attempts         Int             @default(0)
   consumedAt       DateTime?       @db.Timestamptz(3)
   createdAt        DateTime        @default(now()) @db.Timestamptz(3)
+  // Copied across resends so a pending token cannot be kept alive by resending.
+  loginStartedAt   DateTime        @default(now()) @db.Timestamptz(3)
 
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
 
