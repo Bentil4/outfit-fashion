@@ -1,7 +1,8 @@
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
+import { afterAll, afterEach, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { PrismaService } from '../../src/shared/database/index.js';
+import { NotificationsService } from '../../src/modules/notifications/index.js';
 import { createTestApp } from '../support/create-test-app.js';
 import { readSentCode } from '../support/read-sent-code.js';
 import { TEST_PASSWORD, createUser } from '../support/user-factory.js';
@@ -150,7 +151,8 @@ describe('sign in with password and code (real PostgreSQL)', () => {
 
   it('throttles a resend within 30 seconds, then replaces the old code', async () => {
     const user = await createUser(app);
-    const { pendingToken, code: firstCode } = await startLogin(user);
+    const { pendingToken } = await startLogin(user);
+    const firstRow = await prisma.authCode.findFirstOrThrow({ where: { userId: user.id } });
     const soon = await post('resend-code', { pendingToken }).expect(429);
     expect(soon.body.details.retryAfterSeconds).toBeGreaterThan(0);
     await prisma.authCode.updateMany({
@@ -160,11 +162,9 @@ describe('sign in with password and code (real PostgreSQL)', () => {
     const resent = await post('resend-code', { pendingToken }).expect(200);
     expect(resent.body.maskedPhone).toMatch(/\*\*\*/);
     const secondCode = await readSentCode(app, user.phone);
-    const active = await prisma.authCode.count({ where: { userId: user.id, consumedAt: null } });
-    expect(active).toBe(1);
-    if (secondCode !== firstCode) {
-      await post('verify', { pendingToken, code: firstCode }).expect(401);
-    }
+    const active = await prisma.authCode.findMany({ where: { userId: user.id, consumedAt: null } });
+    expect(active).toHaveLength(1);
+    expect(active[0].id).not.toBe(firstRow.id);
     await post('verify', { pendingToken, code: secondCode }).expect(200);
   });
 
@@ -185,6 +185,9 @@ describe('sign in with password and code (real PostgreSQL)', () => {
     const out = await post('logout').set('Cookie', cookie).expect(204);
     expect(out.headers['set-cookie']?.[0]).toMatch(/outfits_session=;/);
     await request(server()).get('/api/v1/auth/me').set('Cookie', cookie).expect(401);
+    expect(
+      await prisma.auditLog.count({ where: { action: 'auth.logout', entityId: user.id } }),
+    ).toBe(1);
   });
 
   it('restricts a mustChangePassword session until the password is changed', async () => {
@@ -197,7 +200,11 @@ describe('sign in with password and code (real PostgreSQL)', () => {
       .set('Cookie', cookie)
       .expect(204);
     await post('keepalive').set('Cookie', cookie).expect(204);
-    const audits = await prisma.auditLog.findMany({ where: { action: 'auth.password_changed' } });
+    const audits = await prisma.auditLog.findMany({
+      where: { action: 'auth.password_changed', entityId: user.id },
+    });
+    expect(audits).toHaveLength(1);
+    expect(audits[0].before).toEqual({ wasForcedChange: true });
     expect(JSON.stringify(audits)).not.toContain('brand new');
   });
 
@@ -213,5 +220,114 @@ describe('sign in with password and code (real PostgreSQL)', () => {
       .set('Cookie', cookie)
       .expect(400);
     expect(same.body.details.rule).toBe('same_as_current');
+  });
+  const backdate = (userId: string, data: { createdAt?: Date; loginStartedAt?: Date }) =>
+    prisma.authCode.updateMany({ where: { userId }, data });
+
+  it('accepts a code typed with a space in it', async () => {
+    const user = await createUser(app);
+    const { pendingToken, code } = await startLogin(user);
+    const spaced = `${code.slice(0, 3)} ${code.slice(3)}`;
+    await post('verify', { pendingToken, code: spaced }).expect(200);
+  });
+
+  it('does not extend the pending lifetime when a code is resent', async () => {
+    const user = await createUser(app);
+    const { pendingToken } = await startLogin(user);
+    const started = new Date(Date.now() - 9 * 60_000);
+    await backdate(user.id, { createdAt: new Date(Date.now() - 31_000), loginStartedAt: started });
+    await post('resend-code', { pendingToken }).expect(200);
+    const row = await prisma.authCode.findFirstOrThrow({ where: { userId: user.id } });
+    expect(row.loginStartedAt.getTime()).toBe(started.getTime());
+    await backdate(user.id, {
+      createdAt: new Date(Date.now() - 31_000),
+      loginStartedAt: new Date(Date.now() - 11 * 60_000),
+    });
+    const late = await post('resend-code', { pendingToken }).expect(401);
+    expect(late.body.code).toBe('login_expired');
+  });
+
+  it('rejects verify and resend once the pending login is older than its lifetime', async () => {
+    const user = await createUser(app);
+    const { pendingToken, code } = await startLogin(user);
+    await backdate(user.id, {
+      createdAt: new Date(Date.now() - 31_000),
+      loginStartedAt: new Date(Date.now() - 11 * 60_000),
+    });
+    const verify = await post('verify', { pendingToken, code }).expect(401);
+    const resend = await post('resend-code', { pendingToken }).expect(401);
+    expect([verify.body.code, resend.body.code]).toEqual(['login_expired', 'login_expired']);
+  });
+
+  it('does not let a user deactivated after login finish verify', async () => {
+    const user = await createUser(app);
+    const { pendingToken, code } = await startLogin(user);
+    await prisma.user.update({ where: { id: user.id }, data: { isActive: false } });
+    const response = await post('verify', { pendingToken, code }).expect(401);
+    expect(response.body.code).toBe('login_expired');
+    expect(await prisma.session.count({ where: { userId: user.id } })).toBe(0);
+  });
+
+  it('turns two parallel verifies with the right code into one session', async () => {
+    const user = await createUser(app);
+    const { pendingToken, code } = await startLogin(user);
+    const responses = await Promise.all([
+      post('verify', { pendingToken, code }),
+      post('verify', { pendingToken, code }),
+    ]);
+    expect(responses.map((response) => response.status).sort()).toEqual([200, 401]);
+    expect(await prisma.session.count({ where: { userId: user.id } })).toBe(1);
+  });
+
+  it('turns two parallel resends into one success and one 429', async () => {
+    const user = await createUser(app);
+    const { pendingToken } = await startLogin(user);
+    await backdate(user.id, { createdAt: new Date(Date.now() - 31_000) });
+    const responses = await Promise.all([
+      post('resend-code', { pendingToken }),
+      post('resend-code', { pendingToken }),
+    ]);
+    expect(responses.map((response) => response.status).sort()).toEqual([200, 429]);
+  });
+
+  describe('when the code cannot be queued', () => {
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    const failDelivery = () =>
+      jest
+        .spyOn(app.get(NotificationsService), 'send')
+        .mockResolvedValue({ notificationId: 'none', queued: false });
+
+    it('answers 503 code_not_sent on login and leaves no usable code', async () => {
+      const user = await createUser(app);
+      failDelivery();
+      const response = await post('login', { identifier: user.phone, password: TEST_PASSWORD });
+      expect(response.status).toBe(503);
+      expect(response.body.code).toBe('code_not_sent');
+      expect(await prisma.authCode.count({ where: { userId: user.id } })).toBe(0);
+    });
+
+    it('answers 503 code_not_sent on resend and leaves no usable code', async () => {
+      const user = await createUser(app);
+      const { pendingToken } = await startLogin(user);
+      await backdate(user.id, { createdAt: new Date(Date.now() - 31_000) });
+      failDelivery();
+      const response = await post('resend-code', { pendingToken }).expect(503);
+      expect(response.body.code).toBe('code_not_sent');
+      expect(await prisma.authCode.count({ where: { userId: user.id } })).toBe(0);
+    });
+  });
+
+  it('rejects a second session after the password changes and keeps the current one', async () => {
+    const user = await createUser(app);
+    const current = await signIn(user);
+    const other = await signIn(user);
+    await post('change-password', { newPassword: 'a brand new passphrase' })
+      .set('Cookie', current)
+      .expect(204);
+    await request(server()).get('/api/v1/auth/me').set('Cookie', other).expect(401);
+    await request(server()).get('/api/v1/auth/me').set('Cookie', current).expect(200);
   });
 });
