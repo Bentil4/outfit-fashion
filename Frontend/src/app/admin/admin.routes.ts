@@ -21,6 +21,11 @@ export const adminRoutes: Routes = [
         loadComponent: () => import('./overview/overview').then((m) => m.Overview),
         title: 'Admin | Outfit Fashion',
       },
+      {
+        path: '**',
+        loadComponent: () => import('./not-found/not-found').then((m) => m.NotFound),
+        title: 'Page not found | Outfit Fashion',
+      },
     ],
   },
 ];
