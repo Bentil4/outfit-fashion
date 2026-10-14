@@ -2,7 +2,7 @@
 title: '1-5b Sign-in Pages, Route Guard and Client Plumbing'
 type: 'feature'
 created: '2026-10-14'
-status: 'in-progress'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '64deb01c179b77067ceb34149df84b621da56e83'
@@ -64,14 +64,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Frontend/package.json` + `src/app/api-client/` -- switch `api:generate` to `@hey-api/client-angular`, regenerate, commit generated code separately
-- [ ] `Frontend/src/app/core/http/` -- CSRF interceptor, `HttpContext` activity token and interceptor, providers in `app.config.ts`, dev proxy for `/api`
-- [ ] `Frontend/src/app/admin/auth/` -- auth service (signals, `me`, login, verify, resend, logout), pending-login storage with in-memory fallback, models
-- [ ] `Frontend/src/app/admin/auth/login/` and `verify/` -- pages, forms, banners, error summary, countdown, focus handling
-- [ ] `Frontend/src/app/admin/` -- auth guard with safe redirect-after-login; routes wired, login routes unguarded
-- [ ] `Frontend/src/app/shared/constants/microcopy.ts` -- sign-in strings
-- [ ] Tests -- unit tests for guard, interceptors, auth service and pending storage; page tests with a fake service; Playwright with mocked API and axe on both pages at 320px; matrix rows
-- [ ] `README.md` / `Frontend/README.md` -- note the `/api` proxy and the regenerated client
+- [x] `Frontend/package.json` + `src/app/api-client/` -- switch `api:generate` to `@hey-api/client-angular`, regenerate, commit generated code separately
+- [x] `Frontend/src/app/core/http/` -- CSRF interceptor, `HttpContext` activity token and interceptor, providers in `app.config.ts`, dev proxy for `/api`
+- [x] `Frontend/src/app/admin/auth/` -- auth service (signals, `me`, login, verify, resend, logout), pending-login storage with in-memory fallback, models
+- [x] `Frontend/src/app/admin/auth/login/` and `verify/` -- pages, forms, banners, error summary, countdown, focus handling
+- [x] `Frontend/src/app/admin/` -- auth guard with safe redirect-after-login; routes wired, login routes unguarded
+- [x] `Frontend/src/app/shared/constants/microcopy.ts` -- sign-in strings
+- [x] Tests -- unit tests for guard, interceptors, auth service and pending storage; page tests with a fake service; Playwright with mocked API and axe on both pages at 320px; matrix rows
+- [x] `README.md` / `Frontend/README.md` -- note the `/api` proxy and the regenerated client
 
 **Acceptance Criteria:**
 - Given an unauthenticated visitor, when they open `/admin`, then they land on `/admin/login` and return to `/admin` after signing in
@@ -87,6 +87,24 @@ Commit as you go, one logical change per commit in dependency order (generator s
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Finding | Verdict | Route | Evidence |
+|---|---|---|---|
+| Guard covers only the `''` child, so an unknown `/admin/**` URL never reaches it | medium | patch | `admin.routes.ts` attaches `authGuard` to one group with one child; an unmatched URL falls out of the router instead of redirecting to sign in |
+| Resend failing with `login_expired` or `restartRequired` leaves the user on a dead code step | medium | patch | `handleVerifyFailure` restarts sign-in, `resend()` only shows a banner |
+| Double click on "Send a new code" sends two resend calls | low | patch | no in-flight guard in `resend()` |
+| Wrong-code message is not linked to the field and stays after editing | medium | patch | the story requires errors linked through `aria-describedby`; the alert `<p>` has no id reference |
+| Tests: successful resend (component and service), `login_expired` and restart paths, sign-in notice banner, navigate options, odd redirect inputs | medium | patch | verification-gap evidence; each branch can be deleted with no test failing |
+| `SdkOutcome` declared in `auth-result.ts` instead of a model file | low | patch | CLAUDE.md folder rule |
+| `signOut` is untested and leaves the remembered identifier in memory | low | patch | the singleton keeps an email or phone after sign-out |
+| `submitting` stuck after a rejected call | low | rejected | the generated client returns an error outcome for HTTP failures; a rejection is a programming error |
+| A failed `/me` (offline or 5xx) is treated as signed out | low | rejected | redirecting to sign in is the safe failure |
+| SSR and hydration problems with the cooldown timer and guard | false | rejected | the admin group is `RenderMode.Client`, so neither runs on the server |
+| Signed-in users can reach the login pages | low | rejected | harmless; the spec does not ask for a redirect |
+| Countdown drift in background tabs, 30s restarts on reload | low | rejected | reload restart is logged in `deferred-work.md`; API 429 corrects early resends |
+| "Forgot password?" link has no route yet | low | rejected | the story requires the link; Story 1.6 adds the page (logged in `deferred-work.md`) |
+| Banner and summary repeat the message, title and heading differ, password toggle label swap, no busy state, duplicate `/me` calls | low | rejected | required by the story's acceptance criteria or cosmetic |
+| Generated client and dependency change missing from the diff | false | rejected | the diff excludes `*.gen.ts` and the lockfile by design; `api:generate` leaves no diff |
 
 ## Verification
 
