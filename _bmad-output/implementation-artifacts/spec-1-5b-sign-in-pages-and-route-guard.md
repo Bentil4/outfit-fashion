@@ -2,7 +2,7 @@
 title: '1-5b Sign-in Pages, Route Guard and Client Plumbing'
 type: 'feature'
 created: '2026-10-14'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '64deb01c179b77067ceb34149df84b621da56e83'
