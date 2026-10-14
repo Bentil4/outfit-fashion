@@ -12,6 +12,8 @@ interface WindowCounter {
   attempts: number;
 }
 
+const SWEEP_THRESHOLD = 1000;
+
 export class FixedWindowRateLimiter implements RateLimiter {
   private readonly counters = new Map<string, WindowCounter>();
 
@@ -24,6 +26,7 @@ export class FixedWindowRateLimiter implements RateLimiter {
   }
 
   private currentCounter(key: string, nowMilliseconds: number): WindowCounter {
+    this.dropExpiredWhenLarge(nowMilliseconds);
     const existing = this.counters.get(key);
     if (existing && existing.windowEndsAt > nowMilliseconds) {
       return existing;
@@ -31,5 +34,16 @@ export class FixedWindowRateLimiter implements RateLimiter {
     const fresh = { windowEndsAt: nowMilliseconds + this.policy.windowSeconds * 1000, attempts: 0 };
     this.counters.set(key, fresh);
     return fresh;
+  }
+
+  private dropExpiredWhenLarge(nowMilliseconds: number): void {
+    if (this.counters.size < SWEEP_THRESHOLD) {
+      return;
+    }
+    for (const [key, counter] of this.counters) {
+      if (counter.windowEndsAt <= nowMilliseconds) {
+        this.counters.delete(key);
+      }
+    }
   }
 }

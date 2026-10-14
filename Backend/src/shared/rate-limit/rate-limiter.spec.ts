@@ -21,4 +21,14 @@ describe('FixedWindowRateLimiter', () => {
     const later = new Date(start.getTime() + 61_000);
     expect(limiter.isAllowed('a', later)).toBe(true);
   });
+
+  it('drops expired windows once many keys have accumulated', () => {
+    const limiter = new FixedWindowRateLimiter(policy);
+    for (let index = 0; index < 1000; index += 1) {
+      limiter.isAllowed(`key-${index}`, start);
+    }
+    const later = new Date(start.getTime() + 61_000);
+    limiter.isAllowed('fresh', later);
+    expect((limiter as unknown as { counters: Map<string, unknown> }).counters.size).toBe(1);
+  });
 });
