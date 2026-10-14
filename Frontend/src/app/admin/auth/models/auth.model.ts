@@ -12,3 +12,8 @@ export interface AuthFailure {
 
 export type AuthResult<T> =
   { readonly ok: true; readonly value: T } | { readonly ok: false; readonly failure: AuthFailure };
+
+export interface SdkOutcome<T> {
+  readonly data?: T;
+  readonly error?: unknown;
+}

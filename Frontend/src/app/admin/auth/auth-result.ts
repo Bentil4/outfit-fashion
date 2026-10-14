@@ -1,10 +1,5 @@
 import { SIGN_IN_COPY } from '../../shared/constants/microcopy';
-import { AuthFailure, AuthResult } from './models/auth.model';
-
-interface SdkOutcome<T> {
-  readonly data?: T;
-  readonly error?: unknown;
-}
+import { AuthFailure, AuthResult, SdkOutcome } from './models/auth.model';
 
 export function toAuthResult<T>(outcome: SdkOutcome<T>): AuthResult<T> {
   return outcome.data !== undefined
