@@ -223,6 +223,35 @@ Never make a big-bang commit. A story, feature or fix reaches a PR as a series o
 - Each commit message follows Conventional Commits (see PR requirements) and says what changed and why in the subject line, in the imperative mood.
 - Implementation specs and subagent runs (for example `/implement` and `bmad-build`) must commit per layer or feature as they go. They must not leave all changes uncommitted for a single commit at the end.
 
+## Stacked PRs
+
+Use stacked PRs when a feature or story is too big to review well as one PR. Small PRs get faster, better reviews.
+
+**When to stack**
+
+- The change is more than about 400 changed lines of hand-written code (generated, vendored and lockfile changes do not count), or it spans more than one layer that a reviewer would read separately (for example schema and API, then UI).
+- The story has independently reviewable slices, where each one builds, passes lint and tests, and makes sense on its own.
+- Do not stack unrelated work, and do not stack a change that is already small. One focused PR is better than a stack of two.
+
+**How to stack**
+
+- Split along the same dependency order as the commits: for example (1) schema, shared helpers and generated contract, (2) the module or API, (3) the UI, (4) docs and config that did not fit earlier. Each PR carries its own tests.
+- Branch each PR from the one below it. The first PR targets `develop`; every later PR targets the branch of the PR below it, so its diff shows only its own slice. Name the branches `feat/<story>-1-<slice>`, `feat/<story>-2-<slice>`, and so on.
+- Each PR must build and pass lint and tests on its own, and its title follows Conventional Commits.
+- Put the stack in every PR description: a short list of all PRs in order, with links, and a line saying which one is this PR and what it depends on. Say "merge bottom first" in each.
+- Mark a PR as a draft until the PR below it is approved, if it depends on changes still under discussion.
+- Update `sprint-status.yaml` only in the last PR of the stack, so a half-merged story never looks done.
+
+**Keeping a stack healthy**
+
+- Merge from the bottom up. After the bottom PR merges into `develop`, retarget the next PR to `develop` (GitHub does this when the base branch is deleted) and rebase it onto `develop`. Repeat up the stack.
+- When a lower PR changes after review, rebase every PR above it onto the new tip and force-push those branches with `--force-with-lease`. Only force-push your own stack branches, never `main`, `develop`, `testing` or `staging`.
+- Keep review fixes as their own commits on the PR they belong to, and rebase the PRs above onto them.
+- Never open two PRs that change the same lines without stacking them, and never merge a PR out of order.
+- Do not add AI attribution to stacked PR titles, descriptions or commits (see PR requirements).
+
+Specs and subagent runs (`/implement`, `bmad-build`) that produce more than one stackable slice must propose the stack at planning time, with each slice's scope and its place in the order, and ask the human to approve it before implementing.
+
 ## Folder or component structure
 
 - Never put an html file or code inside a component file, have a separate file for components and templates
