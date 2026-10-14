@@ -132,6 +132,15 @@ describe('AuthService', () => {
     expect(auth.pending()).toBeNull();
   });
 
+  it('still clears the session when the logout call fails', async () => {
+    await signInAndWait();
+    const signOut = auth.signOut();
+    await respond('/api/v1/auth/logout', { code: 'server_error', message: 'Down.' }, 500);
+    await signOut;
+    expect(auth.user()).toBeNull();
+    expect(auth.isSignedIn()).toBe(false);
+  });
+
   it('asks for a reset code and remembers the identifier for the reset page', async () => {
     const result = auth.requestPasswordReset('ama@example.com');
     const request = await respond(
