@@ -1,0 +1,46 @@
+<section class="mx-auto flex w-full max-w-md flex-col gap-6 p-4">
+  <h1 class="type-headline-lg">{{ copy.resetTitle }}</h1>
+  <p class="type-body-lg">{{ copy.resetIntro }}</p>
+  @if (failureMessage(); as message) {
+    <app-banner variant="alert">{{ message }}</app-banner>
+  }
+  <app-error-summary [errors]="errors()" [focusRequest]="focusRequest()" />
+  <form class="flex flex-col gap-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
+    <app-text-input
+      [inputId]="ids.code"
+      [label]="signInCopy.codeLabel"
+      [control]="form.controls.code"
+      [required]="true"
+      [inputmode]="'numeric'"
+      [pattern]="'[0-9]*'"
+      [autocomplete]="'one-time-code'"
+      [error]="fieldError(ids.code)"
+    />
+    <app-password-field
+      [inputId]="ids.newPassword"
+      [label]="copy.newPasswordLabel"
+      [control]="form.controls.newPassword"
+      [hint]="copy.passwordRules"
+      [showLabel]="copy.showNewPassword"
+      [hideLabel]="copy.hideNewPassword"
+      [error]="fieldError(ids.newPassword)"
+    />
+    <app-password-field
+      [inputId]="ids.confirm"
+      [label]="copy.confirmPasswordLabel"
+      [control]="form.controls.confirmPassword"
+      [showLabel]="copy.showConfirmation"
+      [hideLabel]="copy.hideConfirmation"
+      [error]="fieldError(ids.confirm)"
+    />
+    <app-button [type]="'submit'">{{ copy.submit }}</app-button>
+  </form>
+  <app-button variant="secondary" [disabledReason]="cooldown.blockedReason()" (click)="resend()">
+    {{ signInCopy.resendLabel }}
+  </app-button>
+  <a
+    class="inline-flex min-h-11 items-center font-semibold text-primary underline"
+    routerLink="/admin/login"
+    >{{ signInCopy.backToSignIn }}</a
+  >
+</section>
