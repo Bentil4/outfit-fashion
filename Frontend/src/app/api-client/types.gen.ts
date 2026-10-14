@@ -21,6 +21,45 @@ export type ErrorEnvelopeDto = {
     };
 };
 
+export type LoginDto = {
+    /**
+     * Email address or Ghana phone number
+     */
+    identifier: string;
+    password: string;
+};
+
+export type PendingLoginDto = {
+    /**
+     * Short-lived token for the code step; never a session
+     */
+    pendingToken: string;
+    maskedPhone: string;
+};
+
+export type VerifyCodeDto = {
+    pendingToken: string;
+    code: string;
+};
+
+export type SessionUserDto = {
+    id: string;
+    name: string;
+    role: 'admin' | 'staff';
+};
+
+export type ResendCodeDto = {
+    pendingToken: string;
+};
+
+export type ResendCodeResultDto = {
+    maskedPhone: string;
+};
+
+export type ChangePasswordDto = {
+    newPassword: string;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -39,3 +78,112 @@ export type GetHealthResponses = {
 };
 
 export type GetHealthResponse = GetHealthResponses[keyof GetHealthResponses];
+
+export type LoginData = {
+    body: LoginDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/login';
+};
+
+export type LoginErrors = {
+    401: ErrorEnvelopeDto;
+};
+
+export type LoginError = LoginErrors[keyof LoginErrors];
+
+export type LoginResponses = {
+    200: PendingLoginDto;
+};
+
+export type LoginResponse = LoginResponses[keyof LoginResponses];
+
+export type VerifyLoginCodeData = {
+    body: VerifyCodeDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/verify';
+};
+
+export type VerifyLoginCodeErrors = {
+    401: ErrorEnvelopeDto;
+};
+
+export type VerifyLoginCodeError = VerifyLoginCodeErrors[keyof VerifyLoginCodeErrors];
+
+export type VerifyLoginCodeResponses = {
+    200: SessionUserDto;
+};
+
+export type VerifyLoginCodeResponse = VerifyLoginCodeResponses[keyof VerifyLoginCodeResponses];
+
+export type ResendLoginCodeData = {
+    body: ResendCodeDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/resend-code';
+};
+
+export type ResendLoginCodeErrors = {
+    401: ErrorEnvelopeDto;
+};
+
+export type ResendLoginCodeError = ResendLoginCodeErrors[keyof ResendLoginCodeErrors];
+
+export type ResendLoginCodeResponses = {
+    200: ResendCodeResultDto;
+};
+
+export type ResendLoginCodeResponse = ResendLoginCodeResponses[keyof ResendLoginCodeResponses];
+
+export type LogoutData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/logout';
+};
+
+export type LogoutResponses = {
+    204: void;
+};
+
+export type LogoutResponse = LogoutResponses[keyof LogoutResponses];
+
+export type GetCurrentUserData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/me';
+};
+
+export type GetCurrentUserResponses = {
+    200: SessionUserDto;
+};
+
+export type GetCurrentUserResponse = GetCurrentUserResponses[keyof GetCurrentUserResponses];
+
+export type KeepAliveData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/keepalive';
+};
+
+export type KeepAliveResponses = {
+    204: void;
+};
+
+export type KeepAliveResponse = KeepAliveResponses[keyof KeepAliveResponses];
+
+export type ChangePasswordData = {
+    body: ChangePasswordDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/change-password';
+};
+
+export type ChangePasswordResponses = {
+    204: void;
+};
+
+export type ChangePasswordResponse = ChangePasswordResponses[keyof ChangePasswordResponses];

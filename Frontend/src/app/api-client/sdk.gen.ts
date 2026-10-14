@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { GetHealthData, GetHealthErrors, GetHealthResponses } from './types.gen';
+import type { ChangePasswordData, ChangePasswordResponses, GetCurrentUserData, GetCurrentUserResponses, GetHealthData, GetHealthErrors, GetHealthResponses, KeepAliveData, KeepAliveResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, ResendLoginCodeData, ResendLoginCodeErrors, ResendLoginCodeResponses, VerifyLoginCodeData, VerifyLoginCodeErrors, VerifyLoginCodeResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -22,3 +22,66 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * Liveness and database reachability
  */
 export const getHealth = <ThrowOnError extends boolean = false>(options?: Options<GetHealthData, ThrowOnError>): RequestResult<GetHealthResponses, GetHealthErrors, ThrowOnError> => (options?.client ?? client).get<GetHealthResponses, GetHealthErrors, ThrowOnError>({ url: '/api/v1/health', ...options });
+
+/**
+ * Check the password and send a one-time code
+ */
+export const login = <ThrowOnError extends boolean = false>(options: Options<LoginData, ThrowOnError>): RequestResult<LoginResponses, LoginErrors, ThrowOnError> => (options.client ?? client).post<LoginResponses, LoginErrors, ThrowOnError>({
+    url: '/api/v1/auth/login',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Check the code and start a session
+ */
+export const verifyLoginCode = <ThrowOnError extends boolean = false>(options: Options<VerifyLoginCodeData, ThrowOnError>): RequestResult<VerifyLoginCodeResponses, VerifyLoginCodeErrors, ThrowOnError> => (options.client ?? client).post<VerifyLoginCodeResponses, VerifyLoginCodeErrors, ThrowOnError>({
+    url: '/api/v1/auth/verify',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Send a fresh one-time code
+ */
+export const resendLoginCode = <ThrowOnError extends boolean = false>(options: Options<ResendLoginCodeData, ThrowOnError>): RequestResult<ResendLoginCodeResponses, ResendLoginCodeErrors, ThrowOnError> => (options.client ?? client).post<ResendLoginCodeResponses, ResendLoginCodeErrors, ThrowOnError>({
+    url: '/api/v1/auth/resend-code',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * End the current session
+ */
+export const logout = <ThrowOnError extends boolean = false>(options?: Options<LogoutData, ThrowOnError>): RequestResult<LogoutResponses, unknown, ThrowOnError> => (options?.client ?? client).post<LogoutResponses, unknown, ThrowOnError>({ url: '/api/v1/auth/logout', ...options });
+
+/**
+ * Who is signed in
+ */
+export const getCurrentUser = <ThrowOnError extends boolean = false>(options?: Options<GetCurrentUserData, ThrowOnError>): RequestResult<GetCurrentUserResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetCurrentUserResponses, unknown, ThrowOnError>({ url: '/api/v1/auth/me', ...options });
+
+/**
+ * Stay signed in (contract stub)
+ */
+export const keepAlive = <ThrowOnError extends boolean = false>(options?: Options<KeepAliveData, ThrowOnError>): RequestResult<KeepAliveResponses, unknown, ThrowOnError> => (options?.client ?? client).post<KeepAliveResponses, unknown, ThrowOnError>({ url: '/api/v1/auth/keepalive', ...options });
+
+/**
+ * Choose a new password
+ */
+export const changePassword = <ThrowOnError extends boolean = false>(options: Options<ChangePasswordData, ThrowOnError>): RequestResult<ChangePasswordResponses, unknown, ThrowOnError> => (options.client ?? client).post<ChangePasswordResponses, unknown, ThrowOnError>({
+    url: '/api/v1/auth/change-password',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
