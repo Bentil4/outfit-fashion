@@ -82,4 +82,19 @@ describe('Forgot', () => {
     expect(root.textContent).not.toContain('we sent a code');
     expect(field().value).toBe('ama@example.com');
   });
+
+  it('treats a whitespace-only identifier as missing', async () => {
+    await submit('   ');
+    expect(requestPasswordReset).not.toHaveBeenCalled();
+    expect(root.querySelector('app-error-summary section')).not.toBeNull();
+  });
+
+  it('clears the old errors once a valid request starts', async () => {
+    requestPasswordReset.mockResolvedValue({ ok: true, value: { message: CONFIRMATION } });
+    await submit('');
+    expect(root.querySelector('app-error-summary section')).not.toBeNull();
+    await submit('ama@example.com');
+    expect(root.querySelector('app-error-summary section')).toBeNull();
+    expect(root.querySelector('#forgot-identifier-error')).toBeNull();
+  });
 });

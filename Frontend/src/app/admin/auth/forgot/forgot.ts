@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AnnouncerService } from '../../../core/announcer.service';
 import { Banner } from '../../../shared/components/banner/banner';
@@ -9,6 +9,7 @@ import { TextInput } from '../../../shared/components/text-input/text-input';
 import { RESET_PASSWORD_COPY, SIGN_IN_COPY } from '../../../shared/constants/microcopy';
 import { FormError } from '../../../shared/models/form-error.model';
 import { AuthService } from '../auth.service';
+import { requiredText } from '../required-text.validator';
 
 const IDENTIFIER_ID = 'forgot-identifier';
 
@@ -28,7 +29,7 @@ export class Forgot {
   protected readonly form = new FormGroup({
     identifier: new FormControl(this.auth.identifier(), {
       nonNullable: true,
-      validators: [Validators.required],
+      validators: [requiredText],
     }),
   });
   protected readonly submitting = signal(false);
@@ -45,6 +46,7 @@ export class Forgot {
     if (this.form.invalid) {
       return this.showRequiredError();
     }
+    this.errors.set([]);
     this.submitting.set(true);
     const result = await this.auth.requestPasswordReset(this.form.controls.identifier.value.trim());
     this.submitting.set(false);
