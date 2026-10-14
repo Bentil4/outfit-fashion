@@ -82,6 +82,20 @@ Build the two stack slices in order, committing as you go: one logical change pe
 
 ## Review Triage Log
 
+| Finding | Verdict | Route | Evidence |
+|---------|---------|-------|----------|
+| Role check runs once inside `loadComponent`; Angular caches the loaded component per route, so a role switch in one tab (sign out, sign in as another role) reuses the first role's page or access-denied screen, and the title resolver disagrees with it | high | patch | `access/role-access.ts` `loadPageForRole` reads `auth.user()` only when the loader first runs |
+| `AuthService.signOut` awaits `logout` before clearing state; a network failure that throws leaves the user signed in and on the page | medium | patch | `auth.service.ts` `signOut`; matrix row "Logout failure still clears local state" |
+| More-sheet links have no active state or `aria-current` for Stock and Settings on mobile | medium | patch | `more-sheet.html` links have no `routerLinkActive`; spec requires `aria-current="page"` on the active item |
+| Keyboard e2e test uses `.focus()` and never presses Tab | medium | patch | `e2e/admin-shell.spec.ts` keyboard test |
+| No test that a More-sheet link click or Sign out closes the sheet | low | patch | `more-sheet.spec.ts` and the e2e More test never assert the dialog is gone |
+| `sign-out` icon added but unused | low | patch | only `icon.model.ts` and `icon-paths.ts` mention it |
+| Skip link lands before the navigation because the shell sits inside the root `<main>` | medium | defer | already recorded in `deferred-work.md`; the fix is a root layout change |
+| 1.6 status flip in `sprint-status.yaml` | false | rejected | uncommitted working-tree change that predates this work; no commit in the stack touches it |
+| Sheet stays open when the viewport grows past 768px; double sign-out; hard-coded route count 16; nav paths not linked to the matrix at compile time; sheet has no description; nav landmark holds account text; two icon systems; redundant `data-state` effect | low | rejected | unlikely in everyday use and the fix adds branches, or lives in vendored Spartan code |
+| Placeholder `h1` empty without `data.heading` | false | rejected | every route in `admin-page.routes.ts` sets `data.heading` from the matrix |
+| Vendored sheet mixed into feature commits | false | rejected | vendored in its own commits `chore(frontend): vendor the Spartan sheet component` and `add ng-icons` |
+
 ## Verification
 
 **Commands:**
