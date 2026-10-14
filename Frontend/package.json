@@ -16,7 +16,7 @@
     "lint:size": "node scripts/check-file-length.mjs",
     "e2e": "npm run build && npm run build:dev && playwright test",
     "postinstall": "node scripts/copy-fonts.mjs",
-    "api:generate": "openapi-ts -i ../Backend/openapi/openapi.json -o src/app/api-client -c @hey-api/client-fetch"
+    "api:generate": "openapi-ts -i ../Backend/openapi/openapi.json -o src/app/api-client -c @hey-api/client-angular"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
