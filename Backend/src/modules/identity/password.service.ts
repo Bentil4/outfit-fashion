@@ -9,6 +9,10 @@ import type { PasswordRuleViolation } from './domain/password-rules.js';
 export class PasswordService {
   constructor(private readonly config: AppConfigService) {}
 
+  get minimumLength(): number {
+    return this.config.values.auth.passwordMinLength;
+  }
+
   hashNewPassword(password: string): Promise<string> {
     const minimum = this.config.values.auth.passwordMinLength;
     const violation = findLengthViolation(password, minimum);

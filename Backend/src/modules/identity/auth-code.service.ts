@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { AuthCodePurpose } from '../../generated/prisma/client.js';
 import { AppConfigService } from '../../shared/config/index.js';
+import { NotificationsService } from '../notifications/index.js';
 import type { DatabaseClient } from '../../shared/database/index.js';
 import { generateUuidV7 } from '../../shared/ids/index.js';
 import { AuthCodeRepository } from './data/auth-code.repository.js';
@@ -43,6 +44,7 @@ export class AuthCodeService {
   constructor(
     private readonly codes: AuthCodeRepository,
     private readonly config: AppConfigService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   async issue(request: IssueRequest, now: Date = new Date()): Promise<IssuedCode> {
@@ -50,6 +52,16 @@ export class AuthCodeService {
     const code = generateCode();
     await this.storeReplacing(request, { code, pendingToken }, now);
     return { code, pendingToken };
+  }
+
+  async issueAndSend(
+    request: IssueRequest & { phone: string },
+    now: Date = new Date(),
+  ): Promise<{ pendingToken: string; delivered: boolean }> {
+    const { code, pendingToken } = await this.issue(request, now);
+    const template = request.purpose === 'login' ? 'auth.login-code' : 'auth.reset-code';
+    const result = await this.notifications.send(template, { phone: request.phone }, { code });
+    return { pendingToken, delivered: result.queued };
   }
 
   async findPending(
