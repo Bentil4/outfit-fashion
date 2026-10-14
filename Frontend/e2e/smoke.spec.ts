@@ -3,7 +3,7 @@ import { findViolations } from './axe';
 
 const pages = [
   { path: '/', heading: 'Outfit Fashion' },
-  { path: '/admin', heading: 'Admin' },
+  { path: '/admin/login', heading: 'Sign in' },
 ];
 
 for (const { path, heading } of pages) {
@@ -28,9 +28,9 @@ test('the skip link is the first Tab stop and moves focus to main', async ({ pag
 });
 
 test('first load does not move focus and the page declares en-GH', async ({ page }) => {
-  await page.goto('/admin');
+  await page.goto('/admin/login');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en-GH');
-  await expect(page).toHaveTitle('Admin | Outfit Fashion');
+  await expect(page).toHaveTitle('Sign in | Outfit Fashion');
   expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('BODY');
 });
 
@@ -56,10 +56,10 @@ test('client-side navigation sets the title and moves focus to the heading', asy
   await page.goto('/');
   await expect(page.locator('main h1')).toHaveText('Outfit Fashion');
   await page.evaluate(() => {
-    history.pushState({}, '', '/admin');
+    history.pushState({}, '', '/admin/login');
     dispatchEvent(new PopStateEvent('popstate'));
   });
-  await expect(page.locator('main h1')).toHaveText('Admin');
+  await expect(page.locator('main h1')).toHaveText('Sign in');
   await expect(page.locator('main h1')).toBeFocused();
-  await expect(page).toHaveTitle('Admin | Outfit Fashion');
+  await expect(page).toHaveTitle('Sign in | Outfit Fashion');
 });
