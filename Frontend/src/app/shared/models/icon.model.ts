@@ -9,5 +9,4 @@ export type IconName =
   | 'today'
   | 'more'
   | 'stock'
-  | 'settings'
-  | 'sign-out';
+  | 'settings';
