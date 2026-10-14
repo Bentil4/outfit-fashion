@@ -1,0 +1,32 @@
+<section class="mx-auto flex w-full max-w-md flex-col gap-6 p-4">
+  <h1 class="type-headline-lg">{{ copy.forgotTitle }}</h1>
+  <p class="type-body-lg">{{ copy.forgotIntro }}</p>
+  @if (confirmation(); as message) {
+    <app-banner variant="notice">{{ message }}</app-banner>
+  }
+  @if (failureMessage(); as message) {
+    <app-banner variant="alert">{{ message }}</app-banner>
+  }
+  <app-error-summary [errors]="errors()" [focusRequest]="focusRequest()" />
+  <form class="flex flex-col gap-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
+    <app-text-input
+      [inputId]="identifierId"
+      [label]="signInCopy.identifierLabel"
+      [control]="form.controls.identifier"
+      [required]="true"
+      [error]="fieldError()"
+      [autocomplete]="'username'"
+    />
+    <app-button [type]="'submit'">{{ copy.forgotSubmit }}</app-button>
+  </form>
+  <a
+    class="inline-flex min-h-11 items-center font-semibold text-primary underline"
+    routerLink="/admin/login/reset"
+    >{{ copy.haveCode }}</a
+  >
+  <a
+    class="inline-flex min-h-11 items-center font-semibold text-primary underline"
+    routerLink="/admin/login"
+    >{{ signInCopy.backToSignIn }}</a
+  >
+</section>

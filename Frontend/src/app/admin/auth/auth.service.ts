@@ -1,30 +1,40 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import {
+  forgotPassword,
+  ForgotPasswordResultDto,
   getCurrentUser,
   login,
   logout,
   resendLoginCode,
+  resetPassword,
   SessionUserDto,
   verifyLoginCode,
 } from '../../api-client';
+import { AnnouncerService } from '../../core/announcer.service';
 import { asUserActivity } from '../../core/http/user-activity';
-import { toAuthResult } from './auth-result';
-import { AuthResult, PendingLogin } from './models/auth.model';
+import { RESET_PASSWORD_COPY } from '../../shared/constants/microcopy';
+import { toAuthFailure, toAuthResult } from './auth-result';
+import { AuthResult, PasswordResetEntry, PendingLogin } from './models/auth.model';
 import { PendingLoginStorage } from './pending-login-storage';
+import { ResetIdentifierStorage } from './reset-identifier-storage';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly storage = inject(PendingLoginStorage);
+  private readonly resetStorage = inject(ResetIdentifierStorage);
+  private readonly announcer = inject(AnnouncerService);
   private readonly currentUser = signal<SessionUserDto | null | undefined>(undefined);
   private readonly pendingLogin = signal<PendingLogin | null>(this.storage.read());
   private readonly rememberedIdentifier = signal('');
   private readonly pendingNotice = signal<string | null>(null);
+  private readonly resetIdentifier = signal(this.resetStorage.read());
 
   readonly user = this.currentUser.asReadonly();
   readonly isSignedIn = computed(() => !!this.currentUser());
   readonly pending = this.pendingLogin.asReadonly();
   readonly identifier = this.rememberedIdentifier.asReadonly();
   readonly notice = this.pendingNotice.asReadonly();
+  readonly identifierForReset = this.resetIdentifier.asReadonly();
 
   async restoreSession(): Promise<boolean> {
     if (this.currentUser() === undefined) {
@@ -68,6 +78,25 @@ export class AuthService {
     return { ok: true, value: renewed };
   }
 
+  async requestPasswordReset(identifier: string): Promise<AuthResult<ForgotPasswordResultDto>> {
+    if (identifier.trim() === '') {
+      return { ok: false, failure: toAuthFailure(undefined) };
+    }
+    this.resetStorage.save(identifier);
+    this.resetIdentifier.set(identifier);
+    return toAuthResult(await forgotPassword(asUserActivity({ body: { identifier } })));
+  }
+
+  async resetPassword(entry: PasswordResetEntry): Promise<AuthResult<void>> {
+    const identifier = this.resetIdentifier();
+    const outcome = await resetPassword(asUserActivity({ body: { identifier, ...entry } }));
+    if (outcome.error !== undefined) {
+      return toAuthResult(outcome);
+    }
+    this.finishPasswordReset();
+    return { ok: true, value: undefined };
+  }
+
   async signOut(): Promise<void> {
     await logout(asUserActivity({ body: undefined }));
     this.currentUser.set(null);
@@ -84,5 +113,12 @@ export class AuthService {
   private startPendingLogin(pending: PendingLogin): void {
     this.storage.save(pending);
     this.pendingLogin.set(pending);
+  }
+
+  private finishPasswordReset(): void {
+    this.resetStorage.clear();
+    this.resetIdentifier.set('');
+    this.pendingNotice.set(RESET_PASSWORD_COPY.success);
+    this.announcer.announcePolite(RESET_PASSWORD_COPY.success);
   }
 }

@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ChangePasswordData, ChangePasswordResponses, GetCurrentUserData, GetCurrentUserResponses, GetHealthData, GetHealthErrors, GetHealthResponses, KeepAliveData, KeepAliveResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, ResendLoginCodeData, ResendLoginCodeErrors, ResendLoginCodeResponses, VerifyLoginCodeData, VerifyLoginCodeErrors, VerifyLoginCodeResponses } from './types.gen';
+import type { ChangePasswordData, ChangePasswordResponses, ForgotPasswordData, ForgotPasswordResponses, GetCurrentUserData, GetCurrentUserResponses, GetHealthData, GetHealthErrors, GetHealthResponses, KeepAliveData, KeepAliveResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, ResendLoginCodeData, ResendLoginCodeErrors, ResendLoginCodeResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, VerifyLoginCodeData, VerifyLoginCodeErrors, VerifyLoginCodeResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -79,6 +79,30 @@ export const keepAlive = <ThrowOnError extends boolean = false>(options?: Option
  */
 export const changePassword = <ThrowOnError extends boolean = false>(options: Options<ChangePasswordData, ThrowOnError>): RequestResult<ChangePasswordResponses, unknown, ThrowOnError> => (options.client ?? client).post<ChangePasswordResponses, unknown, ThrowOnError>({
     url: '/api/v1/auth/change-password',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Send a password reset code
+ */
+export const forgotPassword = <ThrowOnError extends boolean = false>(options: Options<ForgotPasswordData, ThrowOnError>): RequestResult<ForgotPasswordResponses, unknown, ThrowOnError> => (options.client ?? client).post<ForgotPasswordResponses, unknown, ThrowOnError>({
+    url: '/api/v1/auth/forgot',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Choose a new password with a code
+ */
+export const resetPassword = <ThrowOnError extends boolean = false>(options: Options<ResetPasswordData, ThrowOnError>): RequestResult<ResetPasswordResponses, ResetPasswordErrors, ThrowOnError> => (options.client ?? client).post<ResetPasswordResponses, ResetPasswordErrors, ThrowOnError>({
+    url: '/api/v1/auth/reset',
     ...options,
     headers: {
         'Content-Type': 'application/json',

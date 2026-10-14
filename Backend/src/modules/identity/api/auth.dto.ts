@@ -75,3 +75,36 @@ export class ChangePasswordDto {
   @MaxLength(PASSWORD_MAX_LENGTH * 2)
   newPassword!: string;
 }
+
+export class ForgotPasswordDto {
+  @ApiProperty({ description: 'Email address or Ghana phone number' })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(MAX_IDENTIFIER_LENGTH)
+  identifier!: string;
+}
+
+export class ForgotPasswordResultDto {
+  @ApiProperty({ example: 'If that account exists, we sent a code on WhatsApp.' })
+  message!: string;
+}
+
+export class ResetPasswordDto {
+  @ApiProperty({ description: 'Email address or Ghana phone number' })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(MAX_IDENTIFIER_LENGTH)
+  identifier!: string;
+
+  @ApiProperty({ example: '482913' })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(MAX_CODE_INPUT_LENGTH)
+  code!: string;
+
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(PASSWORD_MAX_LENGTH * 2)
+  newPassword!: string;
+}
