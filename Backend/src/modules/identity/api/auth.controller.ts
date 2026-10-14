@@ -24,6 +24,7 @@ import {
   SessionUserDto,
   VerifyCodeDto,
 } from './auth.dto.js';
+import { RateLimitedPerIp } from './rate-limit.guard.js';
 import { clearSessionCookie, setSessionCookie } from './session-cookie.js';
 
 @ApiTags('auth')
@@ -36,6 +37,7 @@ export class AuthController {
   ) {}
 
   @Public()
+  @RateLimitedPerIp('login')
   @Post('login')
   @HttpCode(200)
   @ApiOperation({ operationId: 'login', summary: 'Check the password and send a one-time code' })
@@ -46,6 +48,7 @@ export class AuthController {
   }
 
   @Public()
+  @RateLimitedPerIp('verify')
   @Post('verify')
   @HttpCode(200)
   @ApiOperation({ operationId: 'verifyLoginCode', summary: 'Check the code and start a session' })
@@ -61,6 +64,7 @@ export class AuthController {
   }
 
   @Public()
+  @RateLimitedPerIp('resend-code')
   @Post('resend-code')
   @HttpCode(200)
   @ApiOperation({ operationId: 'resendLoginCode', summary: 'Send a fresh one-time code' })
