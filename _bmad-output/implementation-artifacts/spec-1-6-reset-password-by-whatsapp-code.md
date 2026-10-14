@@ -2,7 +2,7 @@
 title: '1-6 Reset Password by WhatsApp Code'
 type: 'feature'
 created: '2026-10-14'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '6bdd7e86df4d651f725f3c8c0cc56dcd1a632316'
