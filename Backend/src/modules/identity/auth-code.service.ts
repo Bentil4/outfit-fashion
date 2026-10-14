@@ -20,6 +20,7 @@ import {
   loginExpired,
   resendTooSoon,
 } from './domain/auth-errors.js';
+import type { UserIdentifier } from './domain/identifier.js';
 import { generateSessionToken, hashSessionToken } from './domain/session-token.js';
 
 export interface IssuedCode {
@@ -30,6 +31,8 @@ export interface IssuedCode {
 export interface IssueRequest {
   userId: string;
   purpose: AuthCodePurpose;
+  // Reset codes have no client-held token, so the user id keys their hash instead.
+  codeKey?: string;
   // Keeps the same pending token when a code is resent.
   resend?: { pendingToken: string; replacing: AuthCodeWithUser };
 }
@@ -69,6 +72,10 @@ export class AuthCodeService {
     return { pendingToken };
   }
 
+  findActiveReset(identifier: UserIdentifier): Promise<AuthCodeWithUser | null> {
+    return this.codes.findActiveResetForUser(identifier);
+  }
+
   async findPending(
     pendingToken: string,
     purpose: AuthCodePurpose,
@@ -97,7 +104,7 @@ export class AuthCodeService {
     const { codeMaxAttempts } = this.config.values.auth;
     const attempt = await this.codes.recordAttempt(submission.pending.id, codeMaxAttempts);
     if (!attempt) {
-      throw loginExpired();
+      throw submission.pending.purpose === 'reset' ? invalidCode(true) : loginExpired();
     }
     const correct = codeMatchesHash({
       code: submission.code,
@@ -133,7 +140,7 @@ export class AuthCodeService {
           id: generateUuidV7(),
           userId: request.userId,
           purpose: request.purpose,
-          codeHash: hashCode(issued.code, issued.pendingToken),
+          codeHash: hashCode(issued.code, request.codeKey ?? issued.pendingToken),
           pendingTokenHash: hashSessionToken(issued.pendingToken),
           expiresAt: addMinutes(now, this.config.values.auth.codeExpiryMinutes),
           loginStartedAt: request.resend?.replacing.loginStartedAt ?? now,

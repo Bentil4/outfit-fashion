@@ -4,6 +4,7 @@ import type { AuthCode, AuthCodePurpose, User } from '../../../generated/prisma/
 import type { DatabaseClient } from '../../../shared/database/index.js';
 import { PrismaService } from '../../../shared/database/index.js';
 import { AuthCodeConflictError } from '../domain/auth-errors.js';
+import type { UserIdentifier } from '../domain/identifier.js';
 
 export interface NewAuthCode {
   id: string;
@@ -24,6 +25,13 @@ export class AuthCodeRepository {
   findByPendingTokenHash(pendingTokenHash: string): Promise<AuthCodeWithUser | null> {
     return this.prisma.authCode.findUnique({
       where: { pendingTokenHash },
+      include: { user: true },
+    });
+  }
+
+  findActiveResetForUser(identifier: UserIdentifier): Promise<AuthCodeWithUser | null> {
+    return this.prisma.authCode.findFirst({
+      where: { purpose: 'reset', consumedAt: null, user: { ...identifier, isActive: true } },
       include: { user: true },
     });
   }
