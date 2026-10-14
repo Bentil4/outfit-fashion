@@ -79,4 +79,24 @@ describe('TextInput', () => {
     expect(root.querySelector(`#${prefixId}`)?.textContent?.trim()).toBe('GH₵');
     expect(input().value).toBe('');
   });
+
+  it('links an external alert and marks the input invalid while it shows', () => {
+    const { fixture, input } = create({ alertId: 'code-alert' });
+    expect(input().getAttribute('aria-describedby')).toBe('code-alert');
+    expect(input().getAttribute('aria-invalid')).toBe('true');
+    fixture.componentRef.setInput('alertId', null);
+    fixture.detectChanges();
+    expect(input().hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('passes pattern, inputmode and autocomplete to the native input', () => {
+    const { input } = create({
+      pattern: '[0-9]*',
+      inputmode: 'numeric',
+      autocomplete: 'one-time-code',
+    });
+    expect(input().getAttribute('pattern')).toBe('[0-9]*');
+    expect(input().getAttribute('inputmode')).toBe('numeric');
+    expect(input().getAttribute('autocomplete')).toBe('one-time-code');
+  });
 });
