@@ -71,6 +71,8 @@ export class AuthService {
   async signOut(): Promise<void> {
     await logout(asUserActivity({ body: undefined }));
     this.currentUser.set(null);
+    this.rememberedIdentifier.set('');
+    this.abandonPendingLogin();
   }
 
   abandonPendingLogin(notice: string | null = null): void {
