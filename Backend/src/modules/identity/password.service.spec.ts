@@ -27,4 +27,15 @@ describe('PasswordService', () => {
     await expect(service.verify(hash, 'long enough password')).resolves.toBe(true);
     await expect(service.verify(hash, 'another password!!')).resolves.toBe(false);
   });
+
+  it('reports a short password, a too long password and a reused password', async () => {
+    const current = await service.hashNewPassword('long enough password');
+    await expect(service.findViolation('short', current)).resolves.toBe('too_short');
+    await expect(service.findViolation('x'.repeat(200), current)).resolves.toBe('too_long');
+    await expect(service.findViolation('long enough password', current)).resolves.toBe(
+      'same_as_current',
+    );
+    await expect(service.findViolation('a different password', current)).resolves.toBeNull();
+    await expect(service.findViolation('a different password')).resolves.toBeNull();
+  });
 });

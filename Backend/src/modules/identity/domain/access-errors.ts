@@ -5,7 +5,7 @@ export function invalidCredentials(): AppException {
   return new AppException({
     status: HttpStatus.UNAUTHORIZED,
     code: 'invalid_credentials',
-    message: 'The details you entered are not correct.',
+    message: 'That email, phone or password did not match.',
   });
 }
 

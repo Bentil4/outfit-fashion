@@ -4,7 +4,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
 import { IdentityService, SESSION_COOKIE_NAME } from '../../src/modules/identity/index.js';
 import { PrismaService } from '../../src/shared/database/index.js';
-import { Public, Roles } from '../../src/shared/http/index.js';
+import { AllowDuringPasswordChange, Public, Roles } from '../../src/shared/http/index.js';
 import { createTestApp } from '../support/create-test-app.js';
 import { createUser } from '../support/user-factory.js';
 
@@ -24,6 +24,25 @@ class FixtureController {
   @Roles('admin')
   @Get('admin-only')
   adminOnly(): { ok: true } {
+    return { ok: true };
+  }
+
+  @Public()
+  @Post('open-write')
+  openWrite(): { ok: true } {
+    return { ok: true };
+  }
+
+  @AllowDuringPasswordChange()
+  @Roles('admin', 'staff')
+  @Get('allowed-while-restricted')
+  allowedWhileRestricted(): { ok: true } {
+    return { ok: true };
+  }
+
+  @Roles('admin', 'staff')
+  @Get('anyone')
+  anyone(): { ok: true } {
     return { ok: true };
   }
 
@@ -126,6 +145,35 @@ describe('access guard (real PostgreSQL)', () => {
       .set('Cookie', cookie)
       .set('X-Requested-With', 'fetch')
       .expect(201);
+  });
+
+  it('requires the CSRF header on a public state-changing request too', async () => {
+    const rejected = await request(server()).post('/api/v1/fixture/open-write').expect(403);
+    expect(rejected.body.code).toBe('csrf_header_missing');
+    await request(server())
+      .post('/api/v1/fixture/open-write')
+      .set('X-Requested-With', 'fetch')
+      .expect(201);
+  });
+
+  it('restricts a mustChangePassword session to the allowed routes', async () => {
+    const staff = await createUser(app, { mustChangePassword: true });
+    const cookie = await signedInCookie(staff);
+    const blocked = await request(server()).get('/api/v1/fixture/anyone').set('Cookie', cookie);
+    expect(blocked.status).toBe(403);
+    expect(blocked.body.code).toBe('password_change_required');
+    await request(server())
+      .get('/api/v1/fixture/allowed-while-restricted')
+      .set('Cookie', cookie)
+      .expect(200);
+  });
+
+  it('restores normal access once the flag is cleared', async () => {
+    const staff = await createUser(app, { mustChangePassword: true });
+    const cookie = await signedInCookie(staff);
+    await request(server()).get('/api/v1/fixture/anyone').set('Cookie', cookie).expect(403);
+    await prisma.user.update({ where: { id: staff.id }, data: { mustChangePassword: false } });
+    await request(server()).get('/api/v1/fixture/anyone').set('Cookie', cookie).expect(200);
   });
 
   it('rejects a state-changing request with no session as 401, not a CSRF error', async () => {

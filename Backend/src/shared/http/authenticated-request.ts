@@ -5,6 +5,7 @@ export interface SessionPrincipal {
   sessionId: string;
   userId: string;
   role: AppRole;
+  mustChangePassword: boolean;
 }
 
 export type AuthenticatedRequest = Request & { principal?: SessionPrincipal };

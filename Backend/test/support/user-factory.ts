@@ -13,7 +13,7 @@ export function randomGhanaPhone(): string {
 
 export async function createUser(
   app: INestApplication,
-  overrides: { role?: UserRole; isActive?: boolean } = {},
+  overrides: { role?: UserRole; isActive?: boolean; mustChangePassword?: boolean } = {},
 ): Promise<User> {
   const passwordHash = await app.get(PasswordService).hashNewPassword(TEST_PASSWORD);
   return app.get(PrismaService).user.create({
@@ -24,6 +24,7 @@ export async function createUser(
       passwordHash,
       role: overrides.role ?? 'staff',
       isActive: overrides.isActive ?? true,
+      mustChangePassword: overrides.mustChangePassword ?? false,
     },
   });
 }

@@ -29,3 +29,25 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-4-notification-delivery-foundation.md`
   summary: `NotificationsService.send` has no per-recipient throttle or de-duplication window, so a buggy or abusive caller can enqueue unbounded paid messages.
   evidence: Edge-case review. Add abuse control with the login-code endpoint and its rate limiter in Story 1.5.
+
+- source_spec: none
+  summary: Story 1.5 frontend: `/admin/login` and `/admin/login/verify` pages (UX-DR27, 77, 78, 87), sessionStorage pending-login state, resend countdown, admin route guard with redirect-after-login, HttpContext `X-User-Activity` flag.
+  evidence: Split from Story 1.5 on 2026-10-13 so the backend auth API can ship and be reviewed first; the pages need the generated client from that API.
+- source_spec: none
+  summary: Story 1.5 admin shell: bottom tab bar and left rail, role-hidden navigation from `auth/me`, "You do not have access to this page." screen, lazy placeholder admin routes (UX-DR82, UX-DR83), shared permission matrix on the client.
+  evidence: Split from Story 1.5 on 2026-10-13; depends on the `auth/me` endpoint and the login pages.
+- source_spec: none
+  summary: Story 1.5 forced-password-change screen ("Choose a new password") for users with `mustChangePassword`.
+  evidence: Split from Story 1.5 on 2026-10-13; the backend restricted-session enforcement ships first, the screen follows with the login pages.
+
+## Deferred from: build of story 1.5 backend (2026-10-14)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-auth-api-password-and-code.md`
+  summary: The per-IP rate limiter keys on `request.ip` with no `trust proxy` setting, so behind a reverse proxy all clients share one bucket.
+  evidence: `RateLimitGuard` uses `request.ip`. Set `trust proxy` for the chosen host at deployment and add a test of the forwarded-address behaviour. The same in-memory limits (IP limiter and the unknown-identifier lockout counters) reset on restart and are not shared across instances; move them to the database if more than one API instance runs.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-auth-api-password-and-code.md`
+  summary: Public state-changing routes now require the `X-Requested-With` header, so the future Paystack webhook would be rejected.
+  evidence: `AccessGuard` applies the CSRF check to `@Public()` writes. Exempt the webhook route explicitly when it is added (Epic 4) and test it.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-auth-api-password-and-code.md`
+  summary: Consumed and expired `auth_codes` rows are never purged, and the user foreign key is `ON DELETE RESTRICT`.
+  evidence: No cleanup exists. Add a scheduled purge when job ownership moves to a shared infrastructure module (see the Story 1.4 health-layering item).

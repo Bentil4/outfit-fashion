@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { AppConfigService } from '../../shared/config/index.js';
+import type { DatabaseClient } from '../../shared/database/index.js';
 import { generateUuidV7 } from '../../shared/ids/index.js';
 import type { SessionPrincipal } from '../../shared/http/index.js';
 import { SessionRepository } from './data/session.repository.js';
@@ -20,17 +21,19 @@ export class SessionService {
     private readonly config: AppConfigService,
   ) {}
 
-  async createSession(userId: string, now: Date = new Date()): Promise<CreatedSession> {
+  async createSession(
+    userId: string,
+    now: Date = new Date(),
+    db?: DatabaseClient,
+  ): Promise<CreatedSession> {
     const token = generateSessionToken();
     const lifetimeMilliseconds =
       this.config.values.auth.sessionLifetimeMinutes * MILLISECONDS_PER_MINUTE;
     const expiresAt = new Date(now.getTime() + lifetimeMilliseconds);
-    await this.sessions.create({
-      id: generateUuidV7(),
-      userId,
-      tokenHash: hashSessionToken(token),
-      expiresAt,
-    });
+    await this.sessions.create(
+      { id: generateUuidV7(), userId, tokenHash: hashSessionToken(token), expiresAt },
+      db,
+    );
     return { token, expiresAt };
   }
 
@@ -39,7 +42,12 @@ export class SessionService {
     if (!session || !isUsable(session, now)) {
       return null;
     }
-    return { sessionId: session.id, userId: session.userId, role: session.user.role };
+    return {
+      sessionId: session.id,
+      userId: session.userId,
+      role: session.user.role,
+      mustChangePassword: session.user.mustChangePassword,
+    };
   }
 
   revokeSession(token: string, now: Date = new Date()): Promise<void> {

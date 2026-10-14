@@ -64,7 +64,10 @@ describe('credential checks and lockout (real PostgreSQL)', () => {
 
     const verifySpy = jest.spyOn(app.get(PasswordService), 'verify');
     await expect(identity.verifyCredentials(user.phone, TEST_PASSWORD)).rejects.toMatchObject({
-      envelope: { code: 'invalid_credentials' },
+      envelope: {
+        code: 'account_locked',
+        message: 'Too many tries. Wait 15 minutes or call the owner.',
+      },
     });
     expect(verifySpy).not.toHaveBeenCalled();
     verifySpy.mockRestore();
@@ -107,5 +110,53 @@ describe('credential checks and lockout (real PostgreSQL)', () => {
     for (const secret of [TEST_PASSWORD, 'wrong password!!', user.phone, user.phone.slice(4)]) {
       expect(output).not.toContain(secret);
     }
+  });
+  describe('uniform lockout reply', () => {
+    async function collectReplies(identifiers: string[], password: string) {
+      return Promise.all(
+        identifiers.map((identifier) =>
+          identity.verifyCredentials(identifier, password).catch((error) => ({
+            status: error.getStatus(),
+            ...error.envelope,
+          })),
+        ),
+      );
+    }
+
+    async function threeAccounts() {
+      const real = await createUser(app);
+      const inactive = await createUser(app, { isActive: false });
+      return [real.phone, inactive.phone, `024${String(Date.now()).slice(-7)}`];
+    }
+
+    it('gives unknown, deactivated and real identifiers the same generic reply below the threshold', async () => {
+      const identifiers = await threeAccounts();
+      for (let attempt = 0; attempt < THRESHOLD; attempt += 1) {
+        const replies = await collectReplies(identifiers, 'wrong password!!');
+        expect(new Set(replies.map((reply) => JSON.stringify(reply))).size).toBe(1);
+        expect(replies[0]).toMatchObject({ status: 401, code: 'invalid_credentials' });
+      }
+    });
+
+    it('gives unknown, deactivated and real identifiers the same lockout reply at the threshold', async () => {
+      const identifiers = await threeAccounts();
+      for (let attempt = 0; attempt < THRESHOLD; attempt += 1) {
+        await collectReplies(identifiers, 'wrong password!!');
+      }
+      const replies = await collectReplies(identifiers, TEST_PASSWORD);
+      expect(new Set(replies.map((reply) => JSON.stringify(reply))).size).toBe(1);
+      expect(replies[0]).toMatchObject({ status: 401, code: 'account_locked' });
+    });
+
+    it('does not let counters for other identifiers affect a successful login', async () => {
+      const [, , unknown] = await threeAccounts();
+      for (let attempt = 0; attempt < THRESHOLD; attempt += 1) {
+        await collectReplies([unknown], 'wrong password!!');
+      }
+      const user = await createUser(app);
+      await expect(identity.verifyCredentials(user.phone, TEST_PASSWORD)).resolves.toMatchObject({
+        id: user.id,
+      });
+    });
   });
 });

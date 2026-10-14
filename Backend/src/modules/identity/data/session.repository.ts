@@ -16,8 +16,8 @@ export type SessionWithUser = Session & { user: User };
 export class SessionRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(data: NewSession): Promise<void> {
-    await this.prisma.session.create({ data });
+  async create(data: NewSession, db: DatabaseClient = this.prisma): Promise<void> {
+    await db.session.create({ data });
   }
 
   findByTokenHash(tokenHash: string): Promise<SessionWithUser | null> {
@@ -31,6 +31,10 @@ export class SessionRepository {
     });
   }
 
+  async revokeById(id: string, now: Date, db: DatabaseClient = this.prisma): Promise<void> {
+    await db.session.updateMany({ where: { id, revokedAt: null }, data: { revokedAt: now } });
+  }
+
   async revokeAllForUser(
     userId: string,
     now: Date,
@@ -41,5 +45,15 @@ export class SessionRepository {
       data: { revokedAt: now },
     });
     return result.count;
+  }
+
+  async revokeOthersForUser(
+    keep: { userId: string; sessionId: string; now: Date },
+    db: DatabaseClient = this.prisma,
+  ): Promise<void> {
+    await db.session.updateMany({
+      where: { userId: keep.userId, revokedAt: null, id: { not: keep.sessionId } },
+      data: { revokedAt: keep.now },
+    });
   }
 }

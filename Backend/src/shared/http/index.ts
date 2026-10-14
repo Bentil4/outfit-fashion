@@ -1,5 +1,7 @@
 export {
   ALLOWED_ROLES_KEY,
+  ALLOW_PASSWORD_CHANGE_KEY,
+  AllowDuringPasswordChange,
   IS_PUBLIC_KEY,
   Public,
   Roles,

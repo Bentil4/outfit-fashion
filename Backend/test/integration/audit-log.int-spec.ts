@@ -36,6 +36,7 @@ describe('audit_logs (real PostgreSQL)', () => {
       ORDER BY table_name`;
     expect(tables.map((row) => row.table_name)).toEqual([
       'audit_logs',
+      'auth_codes',
       'notification_logs',
       'sessions',
       'users',
