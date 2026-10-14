@@ -41,4 +41,18 @@ describe('auth endpoint rate limits', () => {
     await post('verify', bodies.verify).expect(401);
     await post('resend-code', bodies['resend-code']).expect(401);
   });
+
+  it('answers 429 rate_limited past the limit on forgot and reset', async () => {
+    for (let attempt = 0; attempt < LIMIT; attempt += 1) {
+      await post('forgot', { identifier: `02000000${attempt}0` }).expect(202);
+    }
+    const limited = await post('forgot', { identifier: '0200000099' }).expect(429);
+    expect(limited.body).toMatchObject({ code: 'rate_limited' });
+    for (let attempt = 0; attempt < LIMIT; attempt += 1) {
+      await post('reset', { identifier: '0200000000', code: '123456', newPassword: 'x' }).expect(
+        401,
+      );
+    }
+    await post('reset', { identifier: '0200000000', code: '123456', newPassword: 'x' }).expect(429);
+  });
 });
