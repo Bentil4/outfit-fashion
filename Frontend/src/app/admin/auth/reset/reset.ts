@@ -8,6 +8,7 @@ import { TextInput } from '../../../shared/components/text-input/text-input';
 import { RESET_PASSWORD_COPY, SIGN_IN_COPY } from '../../../shared/constants/microcopy';
 import { FormError } from '../../../shared/models/form-error.model';
 import { AuthService } from '../auth.service';
+import { requiredText } from '../required-text.validator';
 import { PasswordField } from '../components/password-field/password-field';
 import { AuthFailure } from '../models/auth.model';
 import { ResendCooldown } from '../verify/resend-cooldown';
@@ -15,8 +16,8 @@ import { ResendCooldown } from '../verify/resend-cooldown';
 const CODE_ID = 'reset-code';
 const NEW_PASSWORD_ID = 'reset-new-password';
 const CONFIRM_ID = 'reset-confirm-password';
-const requiredControl = () =>
-  new FormControl('', { nonNullable: true, validators: [Validators.required] });
+const requiredControl = (validator = Validators.required) =>
+  new FormControl('', { nonNullable: true, validators: [validator] });
 
 @Component({
   imports: [
@@ -42,7 +43,7 @@ export class Reset {
   protected readonly signInCopy = SIGN_IN_COPY;
   protected readonly ids = { code: CODE_ID, newPassword: NEW_PASSWORD_ID, confirm: CONFIRM_ID };
   protected readonly form = new FormGroup({
-    code: requiredControl(),
+    code: requiredControl(requiredText),
     newPassword: requiredControl(),
     confirmPassword: requiredControl(),
   });
@@ -69,6 +70,7 @@ export class Reset {
     if (problems.length > 0) {
       return this.showErrors(problems);
     }
+    this.errors.set([]);
     this.submitting.set(true);
     const { code, newPassword } = this.form.getRawValue();
     const result = await this.auth.resetPassword({ code: code.trim(), newPassword });
@@ -80,7 +82,7 @@ export class Reset {
   }
 
   protected async resend(): Promise<void> {
-    if (this.resending()) {
+    if (this.resending() || this.cooldown.secondsLeft() > 0) {
       return;
     }
     this.failureMessage.set(null);

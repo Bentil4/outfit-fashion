@@ -180,4 +180,35 @@ describe('Reset', () => {
     fixture.detectChanges();
     expect(announcer.announceResendReady).toHaveBeenCalledTimes(1);
   });
+
+  it('treats a whitespace-only code as missing', async () => {
+    create();
+    fill('   ');
+    await submit();
+    expect(resetPassword).not.toHaveBeenCalled();
+    expect(root.querySelector('#reset-code-error')?.textContent).toContain(
+      'Enter the code we sent you.',
+    );
+  });
+
+  it('clears stale field errors when a banner-level failure is shown', async () => {
+    resetPassword.mockResolvedValue({
+      ok: false,
+      failure: { code: 'rate_limited', message: 'Too many requests.' },
+    });
+    create();
+    await submit();
+    expect(root.querySelector('app-error-summary section')).not.toBeNull();
+    fill();
+    await submit();
+    expect(root.querySelector('app-error-summary section')).toBeNull();
+    expect(root.querySelector('#reset-code-error')).toBeNull();
+    expect(root.querySelector('app-banner')?.textContent).toContain('Too many requests.');
+  });
+
+  it('ignores a resend while the cooldown is running', async () => {
+    create();
+    await (fixture.componentInstance as unknown as { resend(): Promise<void> }).resend();
+    expect(requestPasswordReset).not.toHaveBeenCalled();
+  });
 });
