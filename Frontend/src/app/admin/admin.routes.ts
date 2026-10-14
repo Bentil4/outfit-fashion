@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminPageRoutes } from './admin-page.routes';
 import { authGuard } from './auth/auth.guard';
 
 export const adminRoutes: Routes = [
@@ -25,12 +26,14 @@ export const adminRoutes: Routes = [
   {
     path: '',
     canActivate: [authGuard],
+    loadComponent: () => import('./shell/admin-shell').then((m) => m.AdminShell),
     children: [
       {
         path: '',
         loadComponent: () => import('./overview/overview').then((m) => m.Overview),
         title: 'Admin | Outfit Fashion',
       },
+      ...adminPageRoutes,
       {
         path: '**',
         loadComponent: () => import('./not-found/not-found').then((m) => m.NotFound),

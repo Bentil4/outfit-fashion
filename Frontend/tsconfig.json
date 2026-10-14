@@ -18,7 +18,8 @@
       "@spartan-ng/helm/tooltip": ["./src/app/shared/ui/tooltip/src/index.ts"],
       "@spartan-ng/helm/alert": ["./src/app/shared/ui/alert/src/index.ts"],
       "@spartan-ng/helm/label": ["./src/app/shared/ui/label/src/index.ts"],
-      "@spartan-ng/helm/skeleton": ["./src/app/shared/ui/skeleton/src/index.ts"]
+      "@spartan-ng/helm/skeleton": ["./src/app/shared/ui/skeleton/src/index.ts"],
+      "@spartan-ng/helm/sheet": ["./src/app/shared/ui/sheet/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

@@ -34,9 +34,6 @@
   summary: Story 1.5 frontend: `/admin/login` and `/admin/login/verify` pages (UX-DR27, 77, 78, 87), sessionStorage pending-login state, resend countdown, admin route guard with redirect-after-login, HttpContext `X-User-Activity` flag.
   evidence: Split from Story 1.5 on 2026-10-13 so the backend auth API can ship and be reviewed first; the pages need the generated client from that API.
 - source_spec: none
-  summary: Story 1.5 admin shell: bottom tab bar and left rail, role-hidden navigation from `auth/me`, "You do not have access to this page." screen, lazy placeholder admin routes (UX-DR82, UX-DR83), shared permission matrix on the client.
-  evidence: Split from Story 1.5 on 2026-10-13; depends on the `auth/me` endpoint and the login pages.
-- source_spec: none
   summary: Story 1.5 forced-password-change screen ("Choose a new password") for users with `mustChangePassword`.
   evidence: Split from Story 1.5 on 2026-10-13; the backend restricted-session enforcement ships first, the screen follows with the login pages.
 
@@ -69,3 +66,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-6-reset-password-by-whatsapp-code.md`
   summary: `forgot` pads every response to a 400 ms minimum, so a slow send for a known account could exceed it and show a timing difference.
   evidence: The send only enqueues a job today, so it stays well under the floor. If it ever approaches it, queue the send without awaiting it or pad to a higher ceiling.
+
+## Deferred from: build of admin shell navigation (2026-10-14)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-admin-shell-navigation.md`
+  summary: The shell sits inside `<main id="main-content">`, so the skip link lands before the navigation instead of after it.
+  evidence: The root `app.html` owns `<main>`. Moving the shell outside it needs the root layout to hand `<main>` to the routed page.
+- source_spec: `_bmad-output/implementation-artifacts/spec-admin-shell-navigation.md`
+  summary: Epic 1 context says the left rail starts at 1024px, the spec and UX behavior table say 768px; the shell follows the spec.
+  evidence: Rail breakpoint is the Tailwind `md` (768px). Reconcile the epic context text.
+- source_spec: `_bmad-output/implementation-artifacts/spec-admin-shell-navigation.md`
+  summary: Staff see the Today page; the owner has not confirmed whether it hides money totals from staff.
+  evidence: The permission matrix in `admin/access/access-matrix.ts` is marked [OPEN]. Revisit when the Daily review story builds the page.
