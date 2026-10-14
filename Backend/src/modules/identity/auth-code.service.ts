@@ -15,6 +15,7 @@ import {
 } from './domain/auth-code.js';
 import {
   AuthCodeConflictError,
+  codeNotSent,
   invalidCode,
   loginExpired,
   resendTooSoon,
@@ -57,11 +58,15 @@ export class AuthCodeService {
   async issueAndSend(
     request: IssueRequest & { phone: string },
     now: Date = new Date(),
-  ): Promise<{ pendingToken: string; delivered: boolean }> {
+  ): Promise<{ pendingToken: string }> {
     const { code, pendingToken } = await this.issue(request, now);
     const template = request.purpose === 'login' ? 'auth.login-code' : 'auth.reset-code';
     const result = await this.notifications.send(template, { phone: request.phone }, { code });
-    return { pendingToken, delivered: result.queued };
+    if (!result.queued) {
+      await this.codes.deleteByPendingTokenHash(hashSessionToken(pendingToken));
+      throw codeNotSent();
+    }
+    return { pendingToken };
   }
 
   async findPending(

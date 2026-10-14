@@ -59,6 +59,10 @@ export class AuthCodeRepository {
     await this.prisma.authCode.deleteMany({ where: { id } });
   }
 
+  async deleteByPendingTokenHash(pendingTokenHash: string): Promise<void> {
+    await this.prisma.authCode.deleteMany({ where: { pendingTokenHash } });
+  }
+
   async consume(id: string, now: Date, db: DatabaseClient): Promise<boolean> {
     const result = await db.authCode.updateMany({
       where: { id, consumedAt: null },

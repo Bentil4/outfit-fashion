@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { AuthCodeService } from './auth-code.service.js';
 import { CredentialsService } from './credentials.service.js';
 import type { PendingLogin, SignedIn } from './domain/auth-results.js';
@@ -12,8 +12,6 @@ export interface CodeEntry {
 
 @Injectable()
 export class LoginService {
-  private readonly logger = new Logger(LoginService.name);
-
   constructor(
     private readonly credentials: CredentialsService,
     private readonly codes: AuthCodeService,
@@ -26,14 +24,13 @@ export class LoginService {
       { userId: user.id, purpose: 'login', phone: user.phone },
       now,
     );
-    this.warnWhenNotQueued(user.id, sent.delivered);
     return { pendingToken: sent.pendingToken, maskedPhone: maskPhoneForDisplay(user.phone) };
   }
 
   async resendCode(pendingToken: string, now = new Date()): Promise<{ maskedPhone: string }> {
     const pending = await this.codes.findPending(pendingToken, 'login', now);
     this.codes.assertResendAllowed(pending, now);
-    const sent = await this.codes.issueAndSend(
+    await this.codes.issueAndSend(
       {
         userId: pending.userId,
         purpose: 'login',
@@ -42,7 +39,6 @@ export class LoginService {
       },
       now,
     );
-    this.warnWhenNotQueued(pending.userId, sent.delivered);
     return { maskedPhone: maskPhoneForDisplay(pending.user.phone) };
   }
 
@@ -51,11 +47,5 @@ export class LoginService {
     const code = entry.code.replace(/\s+/g, '');
     await this.codes.assertCodeAccepted({ pending, pendingToken: entry.pendingToken, code }, now);
     return this.starter.startFromAcceptedCode(pending, now);
-  }
-
-  private warnWhenNotQueued(userId: string, delivered: boolean): void {
-    if (!delivered) {
-      this.logger.warn(`login userId=${userId} outcome=code_not_queued`);
-    }
   }
 }

@@ -44,6 +44,14 @@ export function resendTooSoon(retryAfterSeconds: number): AppException {
   });
 }
 
+export function codeNotSent(): AppException {
+  return new AppException({
+    status: HttpStatus.SERVICE_UNAVAILABLE,
+    code: 'code_not_sent',
+    message: 'We could not send a code. Try again in a moment.',
+  });
+}
+
 export function tooManyRequests(): AppException {
   return new AppException({
     status: HttpStatus.TOO_MANY_REQUESTS,
