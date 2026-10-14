@@ -40,8 +40,8 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 Before writing inline template logic or duplicating markup, ask:
 
-1. **Is this used in more than one feature?** → extract to `src/app/shared/components/` or `src/app/shared/pipes/`.
-2. **Is this used only within one feature but appears in multiple pages of that feature?** → extract to `src/app/features/<name>/components/`.
+1. **Is this used in more than one feature?** → extract to `Frontend/src/app/shared/components/` or `Frontend/src/app/shared/pipes/`.
+2. **Is this used only within one feature but appears in multiple pages of that feature?** → extract to `Frontend/src/app/features/<name>/components/`.
 3. **Is this a self-contained piece of a single page?** → extract to a sub-component co-located with that page.
 
 ## State Management

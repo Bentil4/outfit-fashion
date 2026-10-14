@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "dev": "ng serve",
     "build:dev": "ng build --configuration development --output-path dist-dev/outfits-fashion-web",
     "verify:no-dev-chunks": "node scripts/check-no-dev-chunks.mjs",
     "watch": "ng build --watch --configuration development",

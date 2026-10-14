@@ -9,6 +9,7 @@
   "scripts": {
     "build": "prisma generate && nest build",
     "start": "nest start --exec \"node --env-file-if-exists=../.env\"",
+    "dev": "npm run start:dev",
     "start:dev": "nest start --watch --exec \"node --env-file-if-exists=../.env\"",
     "start:debug": "nest start --debug --watch --exec \"node --env-file-if-exists=../.env\"",
     "start:prod": "node dist/main.js",
@@ -17,8 +18,8 @@
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.mjs\" \"*.{ts,js,json}\"",
     "lint": "eslint .",
     "lint:size": "node scripts/check-file-length.mjs",
-    "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.config.integration.js",
+    "test:unit": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:integration": "NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.integration.js",
     "migrate": "prisma migrate deploy",
     "migrate:dev": "prisma migrate dev",
     "openapi:generate": "npm run build && node dist/openapi/generate-openapi.js",

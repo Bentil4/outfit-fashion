@@ -22,7 +22,7 @@ jobs:
           POSTGRES_USER: outfits
           POSTGRES_PASSWORD: outfits_ci
           POSTGRES_DB: outfits
-        ports: ['5432:5432']
+        ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U outfits -d outfits"
           --health-interval 5s --health-timeout 5s --health-retries 10
@@ -46,8 +46,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: Backend/package-lock.json
-      - run: npm ci
+          cache-dependency-path: package-lock.json
+      - name: Install workspace dependencies
+        run: npm ci
+        working-directory: .
       - run: npm run lint
       - run: npm run lint:size
       - run: npm run build
@@ -80,8 +82,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: Frontend/package-lock.json
-      - run: npm ci
+          cache-dependency-path: package-lock.json
+      - name: Install workspace dependencies
+        run: npm ci
+        working-directory: .
       - run: npm run lint
       - run: npm run lint:size
       - run: npm test -- --no-watch
