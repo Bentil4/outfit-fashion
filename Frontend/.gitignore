@@ -50,3 +50,6 @@ Thumbs.db
 # Nx cache
 .nx/
 /dist-dev
+
+# Copied from @fontsource by scripts/copy-fonts.mjs after install
+public/fonts/
