@@ -36,6 +36,12 @@ test('an unauthenticated visitor is sent to sign in and returns to /admin afterw
   await expect(page.getByRole('heading', { level: 1, name: 'Admin' })).toBeVisible();
 });
 
+test('an unauthenticated visit to an unknown admin URL is sent to sign in', async ({ page }) => {
+  await mockAuthApi(page);
+  await page.goto('/admin/nope');
+  await expect(page).toHaveURL(/\/admin\/login\?redirect=%2Fadmin%2Fnope$/);
+});
+
 test('the code step survives a reload with the masked phone shown', async ({ page }) => {
   await mockAuthApi(page);
   await page.goto('/admin/login');
