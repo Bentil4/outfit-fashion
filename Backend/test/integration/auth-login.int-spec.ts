@@ -13,7 +13,9 @@ describe('sign in with password and code (real PostgreSQL)', () => {
   let prisma: PrismaService;
 
   beforeAll(async () => {
-    app = await createTestApp({ environment: { NOTIFICATION_WORKER_ENABLED: 'true' } });
+    app = await createTestApp({
+      environment: { NOTIFICATION_WORKER_ENABLED: 'true', LOGIN_RATE_LIMIT_ATTEMPTS: '1000' },
+    });
     prisma = app.get(PrismaService);
   });
 
