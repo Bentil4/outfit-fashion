@@ -2,9 +2,10 @@
 title: '1-6 Reset Password by WhatsApp Code'
 type: 'feature'
 created: '2026-10-14'
-status: 'draft'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: '6bdd7e86df4d651f725f3c8c0cc56dcd1a632316'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
   - '{project-root}/_bmad-output/planning-artifacts/ux-designs/ux-outfits-fashion-2026-10-09/EXPERIENCE.md'
