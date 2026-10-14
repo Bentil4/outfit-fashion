@@ -14,17 +14,21 @@ Needs Node 24, npm 11 and Docker.
 cp .env.example .env            # then fill in the placeholder values
 docker compose up -d            # PostgreSQL on 5433, MinIO on 9000/9001
 
-cd Backend
-npm ci
-npm run migrate                 # apply migrations
-npm run start:dev               # API on http://localhost:3000/api/v1/health
-
-cd ../Frontend
-npm ci
-npm start                       # http://localhost:4200
+npm ci                          # one install at the root covers both apps
+cd Backend && npm run migrate   # apply migrations
+cd ..
+npm run dev                     # API on http://localhost:3000/api/v1/health, web on http://localhost:4200
 ```
 
+`npm run dev` runs both apps through [Turborepo](https://turborepo.dev). Each app can still be run on its own from its folder (`npm run start:dev` in `Backend/`, `npm start` in `Frontend/`).
+
 ## Checks (the same ones CI runs)
+
+From the repo root, Turborepo runs a task in both apps and caches the results:
+
+```bash
+npm run lint && npm run build && npm test
+```
 
 | Where    | Command                                                                                               |
 | -------- | ----------------------------------------------------------------------------------------------------- |
