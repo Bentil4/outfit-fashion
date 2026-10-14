@@ -1,9 +1,31 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './auth/auth.guard';
 
 export const adminRoutes: Routes = [
   {
+    path: 'login',
+    loadComponent: () => import('./auth/login/login').then((m) => m.Login),
+    title: 'Sign in | Outfit Fashion',
+  },
+  {
+    path: 'login/verify',
+    loadComponent: () => import('./auth/verify/verify').then((m) => m.Verify),
+    title: 'Enter your code | Outfit Fashion',
+  },
+  {
     path: '',
-    loadComponent: () => import('./overview/overview').then((m) => m.Overview),
-    title: 'Admin | Outfit Fashion',
+    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./overview/overview').then((m) => m.Overview),
+        title: 'Admin | Outfit Fashion',
+      },
+      {
+        path: '**',
+        loadComponent: () => import('./not-found/not-found').then((m) => m.NotFound),
+        title: 'Page not found | Outfit Fashion',
+      },
+    ],
   },
 ];

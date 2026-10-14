@@ -46,6 +46,8 @@ cd ../Frontend && npm run api:generate
 
 CI fails when either generated output is out of date.
 
+The client is generated with `@hey-api/client-angular`, so every call goes through Angular's `HttpClient` and the interceptors in `Frontend/src/app/core/http/`: state-changing requests get `X-Requested-With`, and only calls wrapped in `asUserActivity(...)` get `X-User-Activity`. The dev server (`ng serve`) proxies `/api` to the API on `http://localhost:3000` (`Frontend/proxy.conf.json`), so the session cookie stays same-origin.
+
 ## Decisions to know
 
 - **NestJS 12** was chosen at scaffold because it is the current stable line and 11.x is marked legacy. Backend tests use Jest (Story 1.1 requires it); the Angular app uses Vitest.

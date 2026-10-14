@@ -1,0 +1,38 @@
+<section class="mx-auto flex w-full max-w-md flex-col gap-6 p-4">
+  <h1 class="type-headline-lg">{{ copy.loginTitle }}</h1>
+  @if (notice(); as noticeText) {
+    <app-banner variant="notice">{{ noticeText }}</app-banner>
+  }
+  @if (failureMessage(); as message) {
+    <app-banner variant="alert">{{ message }}</app-banner>
+  }
+  <app-error-summary [errors]="errors()" [focusRequest]="focusRequest()" />
+  <form class="flex flex-col gap-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
+    <app-text-input
+      [inputId]="identifierId"
+      [label]="copy.identifierLabel"
+      [control]="form.controls.identifier"
+      [required]="true"
+      [error]="fieldError(identifierId)"
+      [autocomplete]="'username'"
+    />
+    <app-text-input
+      [inputId]="passwordId"
+      [label]="copy.passwordLabel"
+      [control]="form.controls.password"
+      [type]="passwordType()"
+      [required]="true"
+      [error]="fieldError(passwordId)"
+      [autocomplete]="'current-password'"
+    />
+    <app-button variant="secondary" (click)="togglePasswordVisibility()">
+      {{ passwordToggleLabel() }}
+    </app-button>
+    <a
+      class="inline-flex min-h-11 items-center font-semibold text-primary underline"
+      routerLink="/admin/login/forgot"
+      >{{ copy.forgotPassword }}</a
+    >
+    <app-button [type]="'submit'">{{ copy.submit }}</app-button>
+  </form>
+</section>

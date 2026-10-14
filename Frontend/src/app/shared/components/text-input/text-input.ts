@@ -26,12 +26,14 @@ export class TextInput {
   readonly placeholder = input('');
   readonly inputmode = input<string | null>(null);
   readonly autocomplete = input<string | null>(null);
+  readonly pattern = input<string | null>(null);
+  readonly alertId = input<string | null>(null);
 
   protected readonly requiredLabel = REQUIRED_LABEL;
   protected readonly hintId = computed(() => `${this.inputId()}-hint`);
   protected readonly errorId = computed(() => `${this.inputId()}-error`);
   protected readonly prefixId = computed(() => `${this.inputId()}-prefix`);
-  protected readonly hasError = computed(() => !!this.error());
+  protected readonly hasError = computed(() => !!this.error() || !!this.alertId());
   protected readonly describedBy = computed(() => this.joinDescribedByIds());
 
   private joinDescribedByIds(): string | null {
@@ -39,6 +41,7 @@ export class TextInput {
       this.prefix() ? this.prefixId() : null,
       this.hint() ? this.hintId() : null,
       this.error() ? this.errorId() : null,
+      this.alertId(),
     ].filter((id): id is string => id !== null);
     return ids.length > 0 ? ids.join(' ') : null;
   }

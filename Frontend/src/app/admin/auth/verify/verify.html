@@ -1,0 +1,39 @@
+<section class="mx-auto flex w-full max-w-md flex-col gap-6 p-4">
+  <h1 class="type-headline-lg">{{ copy.verifyTitle }}</h1>
+  @if (pending(); as login) {
+    <p class="type-body-lg">{{ copy.sentTo(login.maskedPhone) }}</p>
+  }
+  @if (resendError(); as message) {
+    <app-banner variant="alert">{{ message }}</app-banner>
+  }
+  <form class="flex flex-col gap-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
+    <div #field>
+      <app-text-input
+        [inputId]="codeId"
+        [label]="copy.codeLabel"
+        [control]="form.controls.code"
+        [required]="true"
+        [inputmode]="'numeric'"
+        [pattern]="'[0-9]*'"
+        [autocomplete]="'one-time-code'"
+        [alertId]="codeError() ? codeAlertId : null"
+      />
+    </div>
+    @if (codeError(); as message) {
+      <p role="alert" [id]="codeAlertId" class="type-body-md flex items-start gap-2 text-error">
+        <app-icon name="error" />
+        <span>{{ message }}</span>
+      </p>
+    }
+    <app-button [type]="'submit'">{{ copy.verifySubmit }}</app-button>
+  </form>
+  <app-button variant="secondary" [disabledReason]="cooldown.blockedReason()" (click)="resend()">
+    {{ copy.resendLabel }}
+  </app-button>
+  <a
+    class="inline-flex min-h-11 items-center font-semibold text-primary underline"
+    routerLink="/admin/login"
+    queryParamsHandling="preserve"
+    >{{ copy.backToSignIn }}</a
+  >
+</section>
