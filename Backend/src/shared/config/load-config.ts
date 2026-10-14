@@ -54,6 +54,10 @@ function readAuth(context: ReaderContext, siteUrl: string): AppConfig['auth'] {
       maxAttempts: readPositiveInteger(context, 'LOGIN_RATE_LIMIT_ATTEMPTS', '10'),
       windowSeconds: readPositiveInteger(context, 'LOGIN_RATE_LIMIT_WINDOW_SECONDS', '600'),
     },
+    resetRequestRateLimit: {
+      maxAttempts: readPositiveInteger(context, 'RESET_REQUEST_RATE_LIMIT_ATTEMPTS', '5'),
+      windowSeconds: readPositiveInteger(context, 'RESET_REQUEST_RATE_LIMIT_WINDOW_SECONDS', '600'),
+    },
     sessionLifetimeMinutes: readPositiveInteger(context, 'SESSION_LIFETIME_MINUTES', '720'),
     passwordMinLength: readPositiveInteger(context, 'PASSWORD_MIN_LENGTH', '12'),
     codeExpiryMinutes: readPositiveInteger(context, 'AUTH_CODE_EXPIRY_MINUTES', '10'),

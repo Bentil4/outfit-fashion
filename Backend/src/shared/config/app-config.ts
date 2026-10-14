@@ -50,6 +50,7 @@ export interface AuthConfig {
   lockoutThreshold: number;
   lockoutMinutes: number;
   loginRateLimit: { maxAttempts: number; windowSeconds: number };
+  resetRequestRateLimit: { maxAttempts: number; windowSeconds: number };
   sessionLifetimeMinutes: number;
   passwordMinLength: number;
   codeExpiryMinutes: number;

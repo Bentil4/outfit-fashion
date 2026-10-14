@@ -9,7 +9,7 @@ const ENV = {
   S3_BUCKET: 'b',
   S3_ACCESS_KEY: 'k',
   S3_SECRET_KEY: 's',
-  LOGIN_RATE_LIMIT_ATTEMPTS: '2',
+  RESET_REQUEST_RATE_LIMIT_ATTEMPTS: '2',
 };
 
 describe('ResetRequestThrottle', () => {
