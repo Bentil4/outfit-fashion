@@ -13,7 +13,7 @@ import {
 import { AnnouncerService } from '../../core/announcer.service';
 import { asUserActivity } from '../../core/http/user-activity';
 import { RESET_PASSWORD_COPY } from '../../shared/constants/microcopy';
-import { toAuthResult } from './auth-result';
+import { toAuthFailure, toAuthResult } from './auth-result';
 import { AuthResult, PasswordResetEntry, PendingLogin } from './models/auth.model';
 import { PendingLoginStorage } from './pending-login-storage';
 import { ResetIdentifierStorage } from './reset-identifier-storage';
@@ -79,12 +79,12 @@ export class AuthService {
   }
 
   async requestPasswordReset(identifier: string): Promise<AuthResult<ForgotPasswordResultDto>> {
-    const result = toAuthResult(await forgotPassword(asUserActivity({ body: { identifier } })));
-    if (result.ok) {
-      this.resetStorage.save(identifier);
-      this.resetIdentifier.set(identifier);
+    if (identifier.trim() === '') {
+      return { ok: false, failure: toAuthFailure(undefined) };
     }
-    return result;
+    this.resetStorage.save(identifier);
+    this.resetIdentifier.set(identifier);
+    return toAuthResult(await forgotPassword(asUserActivity({ body: { identifier } })));
   }
 
   async resetPassword(entry: PasswordResetEntry): Promise<AuthResult<void>> {

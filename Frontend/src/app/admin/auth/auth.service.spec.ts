@@ -145,11 +145,24 @@ describe('AuthService', () => {
     expect(sessionStorage.getItem('outfit.reset-identifier')).toBe('ama@example.com');
   });
 
-  it('does not remember the identifier when the request is rate limited', async () => {
-    const result = auth.requestPasswordReset('ama@example.com');
+  it('never leaves an earlier identifier in storage when a request for another one fails', async () => {
+    const first = auth.requestPasswordReset('a@example.com');
+    await respond('/api/v1/auth/forgot', { message: 'ok' }, 202);
+    await first;
+    const second = auth.requestPasswordReset('b@example.com');
     await respond('/api/v1/auth/forgot', { code: 'rate_limited', message: 'Slow down.' }, 429);
-    expect((await result).ok).toBe(false);
-    expect(auth.identifierForReset()).toBe('');
+    expect((await second).ok).toBe(false);
+    expect(auth.identifierForReset()).toBe('b@example.com');
+    expect(sessionStorage.getItem('outfit.reset-identifier')).toBe('b@example.com');
+  });
+
+  it('does not post an empty identifier and returns the generic failure', async () => {
+    const result = await auth.requestPasswordReset('   ');
+    expect(result).toEqual({
+      ok: false,
+      failure: expect.objectContaining({ message: 'Something went wrong. Try again in a moment.' }),
+    });
+    http.expectNone('/api/v1/auth/forgot');
   });
 
   it('sends identifier, code and password, then sets the sign-in notice without signing in', async () => {
