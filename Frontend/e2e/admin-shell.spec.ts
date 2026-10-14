@@ -72,15 +72,33 @@ test('the tab bar sits at the bottom below 768px and becomes a left rail from it
   expect(rail?.width).toBeLessThan(300);
 });
 
-test('keyboard only: Tab reaches a nav item and Enter opens it', async ({ page }) => {
+test('keyboard only: Tab walks the skip link then the nav items and Enter opens one', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await mockSignedInSession(page, 'staff');
   await page.goto('/admin/orders');
-  await nav(page).getByRole('link', { name: 'Products' }).focus();
+  await expect(page.getByRole('heading', { level: 1, name: 'Orders' })).toBeVisible();
+  const visited: string[] = [];
+  for (let step = 0; step < 6 && !visited.includes('Products'); step++) {
+    await page.keyboard.press('Tab');
+    visited.push(await page.evaluate(() => document.activeElement?.textContent?.trim() ?? ''));
+  }
+  expect(visited).toEqual(['Skip to main content', 'Orders', 'Products']);
   await expect(nav(page).getByRole('link', { name: 'Products' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/admin\/products$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Products' })).toBeFocused();
+});
+
+test('choosing a link in the More sheet closes it and opens the page', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await mockSignedInSession(page, 'staff');
+  await page.goto('/admin/orders');
+  await page.getByRole('button', { name: 'More' }).click();
+  await page.getByRole('dialog').getByRole('link', { name: 'Stock' }).click();
+  await expect(page).toHaveURL(/\/admin\/stock$/);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
 test('the More sheet lists Stock, passes axe and signs out', async ({ page }) => {
@@ -93,6 +111,7 @@ test('the More sheet lists Stock, passes axe and signs out', async ({ page }) =>
   expect(await findViolations(page)).toEqual([]);
   await sheet.getByRole('button', { name: 'Sign out' }).click();
   await expect(page).toHaveURL(/\/admin\/login$/);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
 test('signing out lands on sign in and /admin then needs a new sign in', async ({ page }) => {
