@@ -46,4 +46,14 @@ export class SessionRepository {
     });
     return result.count;
   }
+
+  async revokeOthersForUser(
+    keep: { userId: string; sessionId: string; now: Date },
+    db: DatabaseClient = this.prisma,
+  ): Promise<void> {
+    await db.session.updateMany({
+      where: { userId: keep.userId, revokedAt: null, id: { not: keep.sessionId } },
+      data: { revokedAt: keep.now },
+    });
+  }
 }

@@ -37,8 +37,8 @@ export class AccountService {
     });
   }
 
-  async changePassword(userId: string, newPassword: string): Promise<void> {
-    const user = await this.users.findById(userId);
+  async changePassword(principal: SessionPrincipal, newPassword: string): Promise<void> {
+    const user = await this.users.findById(principal.userId);
     if (!user?.isActive) {
       throw notSignedIn();
     }
@@ -49,6 +49,10 @@ export class AccountService {
     const passwordHash = await this.passwords.hashWithoutRules(newPassword);
     await this.users.runInTransaction(async (transaction) => {
       await this.users.replacePassword(user.id, passwordHash, transaction);
+      await this.sessions.revokeOthersForUser(
+        { userId: user.id, sessionId: principal.sessionId, now: new Date() },
+        transaction,
+      );
       await writeAuditLog(transaction, {
         actorUserId: user.id,
         action: 'auth.password_changed',

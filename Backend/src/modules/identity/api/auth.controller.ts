@@ -114,7 +114,7 @@ export class AuthController {
     @Req() request: AuthenticatedRequest,
     @Body() body: ChangePasswordDto,
   ): Promise<void> {
-    await this.account.changePassword(requirePrincipal(request).userId, body.newPassword);
+    await this.account.changePassword(requirePrincipal(request), body.newPassword);
   }
 }
 
