@@ -2,6 +2,7 @@ import type { INestApplication } from '@nestjs/common';
 import { Logger } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
+import { FORGOT_MINIMUM_RESPONSE_MS } from '../../src/modules/identity/domain/response-timing.js';
 import { StubOutbox } from '../../src/modules/notifications/adapters/stub-outbox.js';
 import { PrismaService } from '../../src/shared/database/index.js';
 import { createTestApp } from '../support/create-test-app.js';
@@ -89,7 +90,7 @@ describe('reset password by code (real PostgreSQL)', () => {
       await forgot(identifier).expect(202);
     }
     await new Promise((resolve) => setTimeout(resolve, 500));
-    expect(outbox.list().filter((item) => silent.includes(item.recipient.phone))).toEqual([]);
+    expect(outbox.list().filter((item) => silent.includes(item.recipient.phone ?? ''))).toEqual([]);
     expect(await prisma.authCode.count({ where: { userId: inactive.id } })).toBe(0);
   });
 
@@ -101,8 +102,8 @@ describe('reset password by code (real PostgreSQL)', () => {
       return Date.now() - started;
     };
     const [knownMs, unknownMs] = [await timed(known.phone), await timed('0200000002')];
-    expect(knownMs).toBeGreaterThanOrEqual(390);
-    expect(unknownMs).toBeGreaterThanOrEqual(390);
+    expect(knownMs).toBeGreaterThanOrEqual(FORGOT_MINIMUM_RESPONSE_MS - 10);
+    expect(unknownMs).toBeGreaterThanOrEqual(FORGOT_MINIMUM_RESPONSE_MS - 10);
   });
 
   it('finds the account by email as well', async () => {
@@ -221,6 +222,77 @@ describe('reset password by code (real PostgreSQL)', () => {
       reset({ identifier: user.phone, code }),
     ]);
     expect(responses.map((response) => response.status).sort()).toEqual([204, 401]);
+  });
+
+  const replySequence = async (identifier: string, code: string) => {
+    const replies = [];
+    for (let attempt = 1; attempt <= 7; attempt += 1) {
+      const { status, body } = await reset({ identifier, code });
+      replies.push({ status, ...body });
+    }
+    return replies;
+  };
+
+  it('replies to wrong codes the same way for a known user and an unknown identifier', async () => {
+    const user = await createUser(app);
+    const code = await requestCode(user);
+    const wrong = code === '000000' ? '000001' : '000000';
+    const known = await replySequence(user.phone, wrong);
+    const unknown = await replySequence('0200000077', wrong);
+    expect(known).toEqual(unknown);
+    expect(known.map((reply) => reply.details?.restartRequired === true)).toEqual([
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+    ]);
+  });
+
+  it('replies the same for a deactivated or code-less account as for an unknown one', async () => {
+    const inactive = await createUser(app, { isActive: false });
+    const codeless = await createUser(app);
+    const unknown = await replySequence('0200000078', '123456');
+    expect(await replySequence(inactive.phone, '123456')).toEqual(unknown);
+    expect(await replySequence(codeless.phone, '123456')).toEqual(unknown);
+  });
+
+  it('keeps the code usable through three weak passwords, then accepts a strong one', async () => {
+    const user = await createUser(app);
+    const code = await requestCode(user);
+    for (const newPassword of ['short', 'tiny', TEST_PASSWORD]) {
+      await reset({ identifier: user.phone, code, newPassword }).expect(400);
+    }
+    const row = await prisma.authCode.findFirstOrThrow({ where: { userId: user.id } });
+    expect(row.attempts).toBe(0);
+    await reset({ identifier: user.phone, code }).expect(204);
+  });
+
+  it('still spends an attempt on a wrong code when the password is weak', async () => {
+    const user = await createUser(app);
+    const code = await requestCode(user);
+    const wrong = code === '000000' ? '000001' : '000000';
+    for (let attempt = 1; attempt <= 5; attempt += 1) {
+      await reset({ identifier: user.phone, code: wrong, newPassword: 'short' }).expect(401);
+    }
+    await reset({ identifier: user.phone, code }).expect(401);
+  });
+
+  it('replaces the code on a second forgot and gives the new one a fresh attempt count', async () => {
+    const user = await createUser(app);
+    const older = await requestCode(user);
+    const wrong = older === '000000' ? '000001' : '000000';
+    await reset({ identifier: user.phone, code: wrong }).expect(401);
+    await reset({ identifier: user.phone, code: wrong }).expect(401);
+    const newer = await requestCode(user);
+    const row = await prisma.authCode.findFirstOrThrow({ where: { userId: user.id } });
+    expect(row.attempts).toBe(0);
+    if (older !== newer) {
+      await reset({ identifier: user.phone, code: older }).expect(401);
+    }
+    await reset({ identifier: user.phone, code: newer }).expect(204);
   });
 
   it('requires the CSRF header on forgot and reset', async () => {
