@@ -17,3 +17,8 @@ export interface SdkOutcome<T> {
   readonly data?: T;
   readonly error?: unknown;
 }
+
+export interface PasswordResetEntry {
+  readonly code: string;
+  readonly newPassword: string;
+}

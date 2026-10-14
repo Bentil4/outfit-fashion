@@ -131,4 +131,60 @@ describe('AuthService', () => {
     expect(auth.identifier()).toBe('');
     expect(auth.pending()).toBeNull();
   });
+
+  it('asks for a reset code and remembers the identifier for the reset page', async () => {
+    const result = auth.requestPasswordReset('ama@example.com');
+    const request = await respond(
+      '/api/v1/auth/forgot',
+      { message: 'If that account exists.' },
+      202,
+    );
+    expect(request.body).toEqual({ identifier: 'ama@example.com' });
+    expect(await result).toEqual({ ok: true, value: { message: 'If that account exists.' } });
+    expect(auth.identifierForReset()).toBe('ama@example.com');
+    expect(sessionStorage.getItem('outfit.reset-identifier')).toBe('ama@example.com');
+  });
+
+  it('does not remember the identifier when the request is rate limited', async () => {
+    const result = auth.requestPasswordReset('ama@example.com');
+    await respond('/api/v1/auth/forgot', { code: 'rate_limited', message: 'Slow down.' }, 429);
+    expect((await result).ok).toBe(false);
+    expect(auth.identifierForReset()).toBe('');
+  });
+
+  it('sends identifier, code and password, then sets the sign-in notice without signing in', async () => {
+    const forgot = auth.requestPasswordReset('ama@example.com');
+    await respond('/api/v1/auth/forgot', { message: 'ok' }, 202);
+    await forgot;
+    const result = auth.resetPassword({ code: '123456', newPassword: 'a brand new passphrase' });
+    const request = await respond('/api/v1/auth/reset', null as unknown as object, 204);
+    expect(request.body).toEqual({
+      identifier: 'ama@example.com',
+      code: '123456',
+      newPassword: 'a brand new passphrase',
+    });
+    expect((await result).ok).toBe(true);
+    expect(auth.notice()).toBe('Your password was changed. Sign in with the new password.');
+    expect(auth.identifierForReset()).toBe('');
+    expect(sessionStorage.getItem('outfit.reset-identifier')).toBeNull();
+    expect(auth.isSignedIn()).toBe(false);
+  });
+
+  it('keeps the reset state and returns the API failure for a wrong code', async () => {
+    const forgot = auth.requestPasswordReset('ama@example.com');
+    await respond('/api/v1/auth/forgot', { message: 'ok' }, 202);
+    await forgot;
+    const result = auth.resetPassword({ code: '000000', newPassword: 'a brand new passphrase' });
+    await respond(
+      '/api/v1/auth/reset',
+      { code: 'invalid_code', message: 'That code is not right.' },
+      401,
+    );
+    expect(await result).toEqual({
+      ok: false,
+      failure: expect.objectContaining({ code: 'invalid_code' }),
+    });
+    expect(auth.identifierForReset()).toBe('ama@example.com');
+    expect(auth.notice()).toBeNull();
+  });
 });
