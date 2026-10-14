@@ -6,6 +6,7 @@ import { Login } from './login';
 
 describe('Login', () => {
   const signIn = vi.fn();
+  const notice = signal<string | null>(null);
   let fixture: ComponentFixture<Login>;
   let root: HTMLElement;
   let navigate: ReturnType<typeof vi.spyOn>;
@@ -23,12 +24,13 @@ describe('Login', () => {
 
   beforeEach(async () => {
     signIn.mockReset();
+    notice.set(null);
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
         {
           provide: AuthService,
-          useValue: { signIn, identifier: signal('ama@example.com'), notice: signal(null) },
+          useValue: { signIn, identifier: signal('ama@example.com'), notice },
         },
       ],
     });
@@ -48,6 +50,15 @@ describe('Login', () => {
       'Email or phone',
     );
     expect(root.querySelectorAll('button[type="submit"]')).toHaveLength(1);
+  });
+
+  it('shows the notice banner text from the auth service', () => {
+    expect(root.querySelector('app-banner')).toBeNull();
+    notice.set('Your sign-in timed out. Sign in again.');
+    fixture.detectChanges();
+    expect(root.querySelector('app-banner')?.textContent).toContain(
+      'Your sign-in timed out. Sign in again.',
+    );
   });
 
   it('toggles the password between hidden and visible', () => {

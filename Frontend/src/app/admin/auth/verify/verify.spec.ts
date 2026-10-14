@@ -106,7 +106,9 @@ describe('Verify', () => {
     create();
     await submit('000000');
     expect(abandonPendingLogin).toHaveBeenCalledWith('Sign in again.');
-    expect(router.navigate).toHaveBeenCalledWith(['/admin/login'], expect.objectContaining({}));
+    expect(router.navigate).toHaveBeenCalledWith(['/admin/login'], {
+      queryParamsHandling: 'preserve',
+    });
   });
 
   it('disables resend for 30 seconds, announcing once, then enables it', () => {
@@ -136,5 +138,79 @@ describe('Verify', () => {
     fixture.detectChanges();
     expect(announcer.announceResendCountdown).toHaveBeenLastCalledWith(12);
     expect(resendButton().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  const waitOutCooldown = () => {
+    vi.advanceTimersByTime(30_000);
+    fixture.detectChanges();
+  };
+
+  it('restarts sign in when the login expired without restartRequired', async () => {
+    verifyCode.mockResolvedValue({
+      ok: false,
+      failure: { code: 'login_expired', message: 'Your sign-in timed out.' },
+    });
+    create();
+    await submit('123456');
+    expect(abandonPendingLogin).toHaveBeenCalledWith('Your sign-in timed out.');
+    expect(router.navigate).toHaveBeenCalledWith(['/admin/login'], {
+      queryParamsHandling: 'preserve',
+    });
+  });
+
+  it('restarts sign in when a resend finds the login expired', async () => {
+    resendCode.mockResolvedValue({
+      ok: false,
+      failure: { code: 'login_expired', message: 'Your sign-in timed out.' },
+    });
+    create();
+    waitOutCooldown();
+    resendButton().click();
+    await fixture.whenStable();
+    expect(abandonPendingLogin).toHaveBeenCalledWith('Your sign-in timed out.');
+    expect(router.navigate).toHaveBeenCalledWith(['/admin/login'], {
+      queryParamsHandling: 'preserve',
+    });
+  });
+
+  it('restarts the cooldown and confirms a successful resend without an error', async () => {
+    resendCode.mockResolvedValue({ ok: true, value: PENDING });
+    create();
+    waitOutCooldown();
+    resendButton().click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(announcer.announcePolite).toHaveBeenCalledWith('A new code was sent.');
+    expect(resendButton().getAttribute('aria-disabled')).toBe('true');
+    expect(root.querySelector('app-banner')).toBeNull();
+  });
+
+  it('ignores a second resend click while one is in flight', async () => {
+    let finish: (value: unknown) => void = () => undefined;
+    resendCode.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+    create();
+    waitOutCooldown();
+    resendButton().click();
+    resendButton().click();
+    expect(resendCode).toHaveBeenCalledTimes(1);
+    finish({ ok: true, value: PENDING });
+    await fixture.whenStable();
+  });
+
+  it('links the wrong-code alert to the input and clears it on edit', async () => {
+    verifyCode.mockResolvedValue({
+      ok: false,
+      failure: { code: 'invalid_code', message: 'That code is not right.' },
+    });
+    create();
+    await submit('000000');
+    const alert = root.querySelector('[role="alert"]')!;
+    expect(code().getAttribute('aria-describedby')).toBe(alert.id);
+    expect(code().getAttribute('aria-invalid')).toBe('true');
+    code().value = '00000';
+    code().dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+    expect(code().hasAttribute('aria-describedby')).toBe(false);
   });
 });

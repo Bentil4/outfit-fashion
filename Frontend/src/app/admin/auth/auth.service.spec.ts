@@ -96,4 +96,39 @@ describe('AuthService', () => {
     expect(request.headers.has('X-User-Activity')).toBe(false);
     expect(auth.user()).toBeNull();
   });
+
+  const signInAndWait = async () => {
+    const signIn = auth.signIn('ama@example.com', 'secret');
+    await respond('/api/v1/auth/login', PENDING);
+    await signIn;
+  };
+
+  it('keeps the pending token, updates the masked phone and re-saves on resend', async () => {
+    await signInAndWait();
+    const result = auth.resendCode();
+    await respond('/api/v1/auth/resend-code', { maskedPhone: '020 *** 1111' });
+    expect((await result).ok).toBe(true);
+    const renewed = { pendingToken: 'token-1', maskedPhone: '020 *** 1111' };
+    expect(auth.pending()).toEqual(renewed);
+    expect(JSON.parse(sessionStorage.getItem('outfit.pending-login')!)).toEqual(renewed);
+  });
+
+  it('sets the notice and clears storage when the pending login is abandoned', async () => {
+    await signInAndWait();
+    auth.abandonPendingLogin('x');
+    expect(auth.notice()).toBe('x');
+    expect(auth.pending()).toBeNull();
+    expect(sessionStorage.getItem('outfit.pending-login')).toBeNull();
+  });
+
+  it('forgets the identifier and pending state on sign out', async () => {
+    await signInAndWait();
+    const signOut = auth.signOut();
+    const request = await respond('/api/v1/auth/logout', {}, 200);
+    await signOut;
+    expect(request.headers.get('X-User-Activity')).toBe('1');
+    expect(auth.user()).toBeNull();
+    expect(auth.identifier()).toBe('');
+    expect(auth.pending()).toBeNull();
+  });
 });
