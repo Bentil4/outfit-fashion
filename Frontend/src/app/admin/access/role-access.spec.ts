@@ -1,48 +1,63 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { AccessDenied } from '../access-denied/access-denied';
 import { AuthService } from '../auth/auth.service';
-import { loadPageForRole, titleForRole } from './role-access';
+import { roleCanOpen } from './role-access';
 
-@Component({ template: '' })
+@Component({ template: '<h1>Users page</h1>' })
 class Page {}
 
-describe('role access', () => {
-  const user = vi.fn();
-  const loadPage = vi.fn(() => Promise.resolve(Page));
+@Component({ template: '' })
+class Elsewhere {}
+
+describe('roleCanOpen', () => {
+  const user = signal<{ role: string } | null>(null);
+  const restoreSession = vi.fn(() => Promise.resolve(true));
 
   beforeEach(() => {
-    loadPage.mockClear();
-    TestBed.configureTestingModule({ providers: [{ provide: AuthService, useValue: { user } }] });
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: AuthService, useValue: { user: user.asReadonly(), restoreSession } },
+        provideRouter([
+          { path: 'users', canMatch: [roleCanOpen('users')], component: Page },
+          { path: 'users', component: AccessDenied },
+          { path: 'orders', component: Elsewhere },
+        ]),
+      ],
+    });
   });
 
-  const load = (path: string) =>
-    TestBed.runInInjectionContext(() => loadPageForRole(path, loadPage));
+  const open = async (url: string) => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(url);
+    return harness;
+  };
 
-  const title = (path: string) =>
-    TestBed.runInInjectionContext(() =>
-      titleForRole(path, 'Users | Outfit Fashion')(
-        {} as ActivatedRouteSnapshot,
-        {} as RouterStateSnapshot,
-      ),
-    );
-
-  it('loads the page for an admin on an admin-only route', async () => {
-    user.mockReturnValue({ role: 'admin' });
-    expect(await load('users')).toBe(Page);
-    expect(title('users')).toBe('Users | Outfit Fashion');
+  it('opens the page for an admin', async () => {
+    user.set({ role: 'admin' });
+    const harness = await open('/users');
+    expect(harness.routeNativeElement?.textContent).toContain('Users page');
   });
 
-  it('shows the access-denied page to staff without loading the page', async () => {
-    user.mockReturnValue({ role: 'staff' });
-    expect(await load('users')).toBe(AccessDenied);
-    expect(loadPage).not.toHaveBeenCalled();
-    expect(title('users')).toBe('No access | Outfit Fashion');
+  it('shows staff the access-denied page on the same URL', async () => {
+    user.set({ role: 'staff' });
+    const harness = await open('/users');
+    expect(harness.routeNativeElement?.textContent).toContain('You do not have access');
+    expect(TestBed.inject(Router).url).toBe('/users');
   });
 
-  it('loads a staff route for staff', async () => {
-    user.mockReturnValue({ role: 'staff' });
-    expect(await load('orders')).toBe(Page);
+  it('decides again when the role changes after the route has loaded once', async () => {
+    user.set({ role: 'admin' });
+    const harness = await open('/users');
+    await harness.navigateByUrl('/orders');
+    user.set({ role: 'staff' });
+    await harness.navigateByUrl('/users');
+    expect(harness.routeNativeElement?.textContent).toContain('You do not have access');
+    await harness.navigateByUrl('/orders');
+    user.set({ role: 'admin' });
+    await harness.navigateByUrl('/users');
+    expect(harness.routeNativeElement?.textContent).toContain('Users page');
   });
 });
