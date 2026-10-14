@@ -26,6 +26,7 @@ export const adminRoutes: Routes = [
   {
     path: '',
     canActivate: [authGuard],
+    loadComponent: () => import('./shell/admin-shell').then((m) => m.AdminShell),
     children: [
       {
         path: '',

@@ -1,0 +1,33 @@
+<div class="min-h-dvh pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-60">
+  <nav
+    aria-label="Admin"
+    class="bottom-bar fixed inset-x-0 bottom-0 z-40 flex md:inset-y-0 md:right-auto md:min-h-0 md:w-60 md:flex-col md:border-t-0 md:border-r md:pb-0"
+  >
+    <ul
+      class="flex flex-1 items-center gap-1 px-2 md:flex-none md:flex-col md:items-stretch md:p-4"
+    >
+      @for (item of tabs(); track item.path) {
+        <li class="min-w-0 flex-1 md:flex-none">
+          <app-admin-nav-link [destination]="item" />
+        </li>
+      }
+      @for (item of more(); track item.path) {
+        <li class="hidden md:block">
+          <app-admin-nav-link [destination]="item" />
+        </li>
+      }
+      <li class="min-w-0 flex-1 md:hidden">
+        <app-admin-more-sheet
+          [destinations]="more()"
+          [userName]="userName()"
+          (signOutRequested)="signOut()"
+        />
+      </li>
+    </ul>
+    <div class="mt-auto hidden flex-col gap-3 border-t border-outline-variant p-4 md:flex">
+      <p class="type-body-md text-on-surface-variant">Signed in as {{ userName() }}</p>
+      <app-button variant="secondary" (click)="signOut()">Sign out</app-button>
+    </div>
+  </nav>
+  <router-outlet />
+</div>
