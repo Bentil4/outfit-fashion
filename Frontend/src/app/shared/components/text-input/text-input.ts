@@ -26,6 +26,7 @@ export class TextInput {
   readonly placeholder = input('');
   readonly inputmode = input<string | null>(null);
   readonly autocomplete = input<string | null>(null);
+  readonly pattern = input<string | null>(null);
 
   protected readonly requiredLabel = REQUIRED_LABEL;
   protected readonly hintId = computed(() => `${this.inputId()}-hint`);
