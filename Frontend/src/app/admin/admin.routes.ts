@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './auth/auth.guard';
 
 export const adminRoutes: Routes = [
   {
@@ -13,7 +14,13 @@ export const adminRoutes: Routes = [
   },
   {
     path: '',
-    loadComponent: () => import('./overview/overview').then((m) => m.Overview),
-    title: 'Admin | Outfit Fashion',
+    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./overview/overview').then((m) => m.Overview),
+        title: 'Admin | Outfit Fashion',
+      },
+    ],
   },
 ];
