@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-09-2026 16:50
-last_updated: 10-14-2026 16:00
+last_updated: 10-14-2026 19:00
 project: outfits-fashion
 project_key: NOKEY
 tracking_system: file-system
@@ -41,8 +41,8 @@ development_status:
   1-3-identity-module-sessions-and-first-admin: done
   1-4-notification-delivery-foundation: done
   1-5-sign-in-with-password-and-whatsapp-code: done
-  1-5b-sign-in-pages-and-route-guard: review
-  1-6-reset-password-by-whatsapp-code: backlog
+  1-5b-sign-in-pages-and-route-guard: done
+  1-6-reset-password-by-whatsapp-code: in-progress
   1-7-idle-timeout-and-session-expiry-warning: backlog
   1-8-manage-staff-accounts: backlog
   epic-1-retrospective: optional
