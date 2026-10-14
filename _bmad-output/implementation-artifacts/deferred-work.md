@@ -39,3 +39,18 @@
 - source_spec: none
   summary: Story 1.5 forced-password-change screen ("Choose a new password") for users with `mustChangePassword`.
   evidence: Split from Story 1.5 on 2026-10-13; the backend restricted-session enforcement ships first, the screen follows with the login pages.
+
+## Deferred from: build of story 1.5 backend (2026-10-14)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-auth-api-password-and-code.md`
+  summary: The per-IP rate limiter keys on `request.ip` with no `trust proxy` setting, so behind a reverse proxy all clients share one bucket.
+  evidence: `RateLimitGuard` uses `request.ip`. Set `trust proxy` for the chosen host at deployment and add a test of the forwarded-address behaviour.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-auth-api-password-and-code.md`
+  summary: Public state-changing routes now require the `X-Requested-With` header, so the future Paystack webhook would be rejected.
+  evidence: `AccessGuard` applies the CSRF check to `@Public()` writes. Exempt the webhook route explicitly when it is added (Epic 4) and test it.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-auth-api-password-and-code.md`
+  summary: Consumed and expired `auth_codes` rows are never purged, and the user foreign key is `ON DELETE RESTRICT`.
+  evidence: No cleanup exists. Add a scheduled purge when job ownership moves to a shared infrastructure module (see the Story 1.4 health-layering item).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-auth-api-password-and-code.md`
+  summary: A locked account returns "Too many tries…" while unknown accounts return the generic error, which lets someone find real accounts by locking them.
+  evidence: Required by Story 1.5's acceptance criteria. Revisit with the owner; returning the generic error for locked accounts would be a spec change.

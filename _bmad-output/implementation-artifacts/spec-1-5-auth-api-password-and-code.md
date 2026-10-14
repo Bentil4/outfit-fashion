@@ -2,7 +2,7 @@
 title: '1-5 Sign In with Password and WhatsApp Code (backend API)'
 type: 'feature'
 created: '2026-10-13'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '5dbc6b838e9981163b246977262b698f4a059d5d'
@@ -63,15 +63,15 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Backend/prisma/schema.prisma` + migration -- `AuthCode` with `pendingTokenHash`, one active code per user and purpose
-- [ ] `Backend/src/shared/config/` + `.env.example` -- code expiry, attempt limit, resend cooldown, pending-token lifetime
-- [ ] `Backend/src/modules/identity/` -- auth-code service: generate, hash, verify, consume, invalidate, attempts
-- [ ] `Backend/src/modules/identity/` -- shared password-rule validator, reused by change-password
-- [ ] `Backend/src/modules/identity/api/` -- `login`, `verify`, `resend-code`, `logout`, `me`, `keepalive`, `change-password` controllers and DTOs; masked phone helper
-- [ ] `Backend/src/shared/http/` + guard -- CSRF header on public state-changing requests; restricted-session rule for `mustChangePassword`
-- [ ] Rate limiting with the in-memory limiter per IP and endpoint, returning 429 with the envelope
-- [ ] `Backend/openapi/` + `Frontend/src/app/api-client/` -- regenerate spec and client
-- [ ] Tests -- matrix rows against real PostgreSQL with the stub outbox reading the code; route-declaration test; no secrets in logs or audit
+- [x] `Backend/prisma/schema.prisma` + migration -- `AuthCode` with `pendingTokenHash`, one active code per user and purpose
+- [x] `Backend/src/shared/config/` + `.env.example` -- code expiry, attempt limit, resend cooldown, pending-token lifetime
+- [x] `Backend/src/modules/identity/` -- auth-code service: generate, hash, verify, consume, invalidate, attempts
+- [x] `Backend/src/modules/identity/` -- shared password-rule validator, reused by change-password
+- [x] `Backend/src/modules/identity/api/` -- `login`, `verify`, `resend-code`, `logout`, `me`, `keepalive`, `change-password` controllers and DTOs; masked phone helper
+- [x] `Backend/src/shared/http/` + guard -- CSRF header on public state-changing requests; restricted-session rule for `mustChangePassword`
+- [x] Rate limiting with the in-memory limiter per IP and endpoint, returning 429 with the envelope
+- [x] `Backend/openapi/` + `Frontend/src/app/api-client/` -- regenerate spec and client
+- [x] Tests -- matrix rows against real PostgreSQL with the stub outbox reading the code; route-declaration test; no secrets in logs or audit
 
 **Acceptance Criteria:**
 - Given correct credentials, when login then verify succeed, then exactly one session exists, the code is consumed and an `auth.login` audit row exists
@@ -85,6 +85,23 @@ Commit as you go, one logical change per commit in dependency order (migration, 
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Finding | Verdict | Route | Evidence |
+|---|---|---|---|
+| Resending a code restarts the pending-token lifetime, so the token can be kept alive indefinitely | medium | patch | `findPending` measures lifetime from the current row's `createdAt`, which each resend resets; the spec requires a short-lived token |
+| Login returns success and a pending token when the code was not queued | medium | patch | `issueAndSend` returns `delivered: false` and the caller ignores it; the user is told a code was sent |
+| Password change leaves the user's other sessions valid | medium | patch | `changePassword` never calls `revokeAllForUser`; a stolen session survives the change |
+| Rate limiter map grows without bound | low | patch | `FixedWindowRateLimiter` never evicts expired counters and is now keyed by client IP on public endpoints |
+| Tests: verify and resend rate limits, pending lifetime, deactivated user holding a pending token, parallel correct-code verify, parallel resend, logout and password-change audit rows, spaced code, conditional old-code assertion | medium | patch | verification-gap evidence; each guard can be deleted with no test failing |
+| Locked account returns a distinct message, enabling account enumeration by locking | low | rejected | the spec requires the "Too many tries" message once locked; locking needs 5 failed tries per target |
+| Expired code burns an attempt and says "not right" | low | rejected | the spec requires this message for a wrong or expired code |
+| Stale user snapshot between `findPending` and verify | low | rejected | both happen within one request |
+| `reset` purpose and template unused | low | rejected | the spec reuses `auth_codes` for Story 1.6 |
+| Partial unique index missing from `schema.prisma` causes drift | false | rejected | `prisma migrate diff` against the migrated database reports an empty migration |
+| `request.ip` behind a proxy needs `trust proxy` | medium | defer | a deployment setting; no proxy exists yet |
+| Public state-changing routes now need the CSRF header (future Paystack webhook) | medium | defer | exempt the webhook route explicitly when it is added |
+| `auth_codes` rows are never purged | low | defer | add a cleanup job when job ownership moves to a shared module |
+| `me()` ignores `isActive`, malformed phone masking, OpenAPI error responses, config cross-validation, DTO length cap, `maxWorkers: 1`, timing from DB writes, import order | low | rejected | the guard already rejects inactive users; the rest are cosmetic or speculative |
 
 ## Verification
 
