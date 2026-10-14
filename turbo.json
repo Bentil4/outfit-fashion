@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
+    "lint": {},
+    "lint:size": {},
+    "test": { "dependsOn": ["build"] },
+    "dev": { "cache": false, "persistent": true },
+    "openapi:generate": { "outputs": ["openapi/openapi.json"] },
+    "api:generate": {
+      "dependsOn": ["backend#openapi:generate"],
+      "outputs": ["src/app/api-client/**"]
+    }
+  }
+}
