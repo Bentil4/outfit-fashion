@@ -51,3 +51,12 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-5-auth-api-password-and-code.md`
   summary: Consumed and expired `auth_codes` rows are never purged, and the user foreign key is `ON DELETE RESTRICT`.
   evidence: No cleanup exists. Add a scheduled purge when job ownership moves to a shared infrastructure module (see the Story 1.4 health-layering item).
+
+## Deferred from: build of story 1.5b (2026-10-14)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5b-sign-in-pages-and-route-guard.md`
+  summary: The "Forgot password?" link on `/admin/login` points at `/admin/login/forgot`, which has no route until Story 1.6.
+  evidence: The login page renders the link as specified; following it before 1.6 lands does not reach a page. Add the forgot and reset routes in Story 1.6.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5b-sign-in-pages-and-route-guard.md`
+  summary: The resend countdown restarts at 30 seconds on every visit to the code step, including after a reload.
+  evidence: Pending state stores only the token and masked phone, so the sent time is unknown. The API's 429 `retryAfterSeconds` corrects the countdown on the first early resend.

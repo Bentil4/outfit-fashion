@@ -41,7 +41,7 @@ development_status:
   1-3-identity-module-sessions-and-first-admin: done
   1-4-notification-delivery-foundation: done
   1-5-sign-in-with-password-and-whatsapp-code: done
-  1-5b-sign-in-pages-and-route-guard: in-progress
+  1-5b-sign-in-pages-and-route-guard: review
   1-6-reset-password-by-whatsapp-code: backlog
   1-7-idle-timeout-and-session-expiry-warning: backlog
   1-8-manage-staff-accounts: backlog
