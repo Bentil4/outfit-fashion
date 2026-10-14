@@ -60,6 +60,26 @@ export type ChangePasswordDto = {
     newPassword: string;
 };
 
+export type ForgotPasswordDto = {
+    /**
+     * Email address or Ghana phone number
+     */
+    identifier: string;
+};
+
+export type ForgotPasswordResultDto = {
+    message: string;
+};
+
+export type ResetPasswordDto = {
+    /**
+     * Email address or Ghana phone number
+     */
+    identifier: string;
+    code: string;
+    newPassword: string;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -187,3 +207,36 @@ export type ChangePasswordResponses = {
 };
 
 export type ChangePasswordResponse = ChangePasswordResponses[keyof ChangePasswordResponses];
+
+export type ForgotPasswordData = {
+    body: ForgotPasswordDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/forgot';
+};
+
+export type ForgotPasswordResponses = {
+    202: ForgotPasswordResultDto;
+};
+
+export type ForgotPasswordResponse = ForgotPasswordResponses[keyof ForgotPasswordResponses];
+
+export type ResetPasswordData = {
+    body: ResetPasswordDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/reset';
+};
+
+export type ResetPasswordErrors = {
+    400: ErrorEnvelopeDto;
+    401: ErrorEnvelopeDto;
+};
+
+export type ResetPasswordError = ResetPasswordErrors[keyof ResetPasswordErrors];
+
+export type ResetPasswordResponses = {
+    204: void;
+};
+
+export type ResetPasswordResponse = ResetPasswordResponses[keyof ResetPasswordResponses];
