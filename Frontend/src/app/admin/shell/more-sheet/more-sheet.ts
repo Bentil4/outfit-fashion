@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { HlmSheetImports } from '@spartan-ng/helm/sheet';
 import { Button } from '../../../shared/components/button/button';
 import { Icon } from '../../../shared/components/icon/icon';
 import { NavDestination } from '../models/nav-destination.model';
 
 @Component({
-  imports: [Button, HlmSheetImports, Icon, RouterLink],
+  imports: [Button, HlmSheetImports, Icon, RouterLink, RouterLinkActive],
   selector: 'app-admin-more-sheet',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './more-sheet.html',

@@ -20,6 +20,8 @@
         <li>
           <a
             class="flex min-h-11 items-center gap-3 rounded-md px-2 font-semibold text-on-surface hover:bg-surface-container-high"
+            routerLinkActive="bg-primary-fixed text-on-primary-fixed"
+            ariaCurrentWhenActive="page"
             [routerLink]="'/admin/' + destination.path"
             (click)="sheet.close()"
           >
