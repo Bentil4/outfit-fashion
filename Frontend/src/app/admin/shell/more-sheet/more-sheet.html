@@ -1,0 +1,39 @@
+<hlm-sheet side="bottom">
+  <button
+    hlmSheetTrigger
+    side="bottom"
+    type="button"
+    class="flex min-h-11 w-full flex-col items-center justify-center gap-1 rounded-md px-2 py-1 text-sm font-semibold text-on-surface hover:bg-surface-container-high"
+  >
+    <app-icon name="more" />
+    <span>More</span>
+  </button>
+  <hlm-sheet-content
+    *hlmSheetPortal="let sheet"
+    class="gap-2 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
+  >
+    <hlm-sheet-header>
+      <h2 hlmSheetTitle class="type-title-lg">More</h2>
+    </hlm-sheet-header>
+    <ul class="flex flex-col">
+      @for (destination of destinations(); track destination.path) {
+        <li>
+          <a
+            class="flex min-h-11 items-center gap-3 rounded-md px-2 font-semibold text-on-surface hover:bg-surface-container-high"
+            [routerLink]="'/admin/' + destination.path"
+            (click)="sheet.close()"
+          >
+            <app-icon [name]="destination.icon" />
+            {{ destination.label }}
+          </a>
+        </li>
+      }
+    </ul>
+    <hlm-sheet-footer class="border-t border-outline-variant pt-4">
+      <p class="type-body-md text-on-surface-variant">Signed in as {{ userName() }}</p>
+      <app-button variant="secondary" (click)="sheet.close(); signOutRequested.emit()"
+        >Sign out</app-button
+      >
+    </hlm-sheet-footer>
+  </hlm-sheet-content>
+</hlm-sheet>

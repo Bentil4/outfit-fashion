@@ -1,0 +1,9 @@
+<a
+  class="flex min-h-11 flex-col items-center justify-center gap-1 rounded-md px-2 py-1 text-sm font-semibold text-on-surface hover:bg-surface-container-high md:flex-row md:justify-start md:gap-3 md:px-4"
+  routerLinkActive="bg-primary-fixed text-on-primary-fixed"
+  ariaCurrentWhenActive="page"
+  [routerLink]="link()"
+>
+  <app-icon [name]="destination().icon" />
+  <span>{{ destination().label }}</span>
+</a>
