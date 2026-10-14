@@ -63,6 +63,13 @@ export class AuthCodeRepository {
     }
   }
 
+  async refundAttempt(id: string): Promise<void> {
+    await this.prisma.authCode.updateMany({
+      where: { id, consumedAt: null, attempts: { gt: 0 } },
+      data: { attempts: { decrement: 1 } },
+    });
+  }
+
   async deleteById(id: string): Promise<void> {
     await this.prisma.authCode.deleteMany({ where: { id } });
   }

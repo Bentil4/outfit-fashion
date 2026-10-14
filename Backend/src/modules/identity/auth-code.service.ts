@@ -121,6 +121,11 @@ export class AuthCodeService {
     throw invalidCode(limitReached);
   }
 
+  // A correct code that met a weak password must not wear down the attempt limit.
+  refundAttempt(id: string): Promise<void> {
+    return this.codes.refundAttempt(id);
+  }
+
   consume(id: string, now: Date, db: DatabaseClient): Promise<boolean> {
     return this.codes.consume(id, now, db);
   }

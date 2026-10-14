@@ -36,4 +36,11 @@ describe('AnonymousLockout', () => {
     lockout.recordFailure('fresh', new Date(start.getTime() + 16 * 60_000));
     expect((lockout as unknown as { windows: Map<string, unknown> }).windows.size).toBe(1);
   });
+
+  it('forgets an identifier when cleared', () => {
+    const lockout = new AnonymousLockout(policy);
+    failTimes(lockout, 'a', 3);
+    lockout.clear('a');
+    expect(lockout.isLocked('a', start)).toBe(false);
+  });
 });

@@ -16,6 +16,7 @@ import { LoginService } from './login.service.js';
 import { ForgotPasswordService } from './forgot-password.service.js';
 import { PasswordReplacementService } from './password-replacement.service.js';
 import { PasswordResetService } from './password-reset.service.js';
+import { ResetCodeService } from './reset-code.service.js';
 import { ResetRequestThrottle } from './reset-request-throttle.js';
 import { PasswordResetController } from './api/password-reset.controller.js';
 import { PasswordService } from './password.service.js';
@@ -42,6 +43,7 @@ import { SessionService } from './session.service.js';
     PasswordResetService,
     PasswordReplacementService,
     ResetRequestThrottle,
+    ResetCodeService,
   ],
   exports: [IdentityService],
 })

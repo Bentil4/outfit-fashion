@@ -25,6 +25,10 @@ export class AnonymousLockout {
     );
   }
 
+  clear(identifierKey: string): void {
+    this.windows.delete(hashKey(identifierKey));
+  }
+
   recordFailure(identifierKey: string, now: Date): void {
     this.dropExpiredWhenLarge(now.getTime());
     const key = hashKey(identifierKey);
