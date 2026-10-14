@@ -5,7 +5,12 @@ const LOGIN_PATH = /^\/admin\/login(\/|$)/;
 export const ADMIN_HOME = '/admin';
 
 export function safeRedirectTarget(candidate: string | null | undefined): string {
-  if (!candidate || hasUnsafeCharacter(candidate) || !candidate.startsWith('/')) {
+  if (
+    !candidate ||
+    hasUnsafeCharacter(candidate) ||
+    candidate.includes('//') ||
+    !candidate.startsWith('/')
+  ) {
     return ADMIN_HOME;
   }
   const parsed = new URL(candidate, ADMIN_ORIGIN);
