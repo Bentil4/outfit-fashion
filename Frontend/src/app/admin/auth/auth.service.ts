@@ -98,7 +98,11 @@ export class AuthService {
   }
 
   async signOut(): Promise<void> {
-    await logout(asUserActivity({ body: undefined }));
+    try {
+      await logout(asUserActivity({ body: undefined }));
+    } catch {
+      // The client is signed out locally even when the server could not be reached.
+    }
     this.currentUser.set(null);
     this.rememberedIdentifier.set('');
     this.abandonPendingLogin();

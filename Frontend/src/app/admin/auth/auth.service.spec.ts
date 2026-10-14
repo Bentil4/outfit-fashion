@@ -141,6 +141,20 @@ describe('AuthService', () => {
     expect(auth.isSignedIn()).toBe(false);
   });
 
+  it('still clears the session when the logout call throws', async () => {
+    await signInAndWait();
+    client.setConfig({ throwOnError: true });
+    const signOut = auth.signOut();
+    const request = await vi.waitFor(() => http.expectOne('/api/v1/auth/logout'));
+    request.error(new ProgressEvent('error'));
+    await expect(signOut)
+      .resolves.toBeUndefined()
+      .finally(() => {
+        client.setConfig({ throwOnError: false });
+      });
+    expect(auth.user()).toBeNull();
+  });
+
   it('asks for a reset code and remembers the identifier for the reset page', async () => {
     const result = auth.requestPasswordReset('ama@example.com');
     const request = await respond(
